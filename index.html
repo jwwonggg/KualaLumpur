@@ -21,8 +21,8 @@
   --yellow:#FFC72C;    /* 國旗黃 */
   --green:#1F7A55;     /* 斑蘭綠 */
   --pink:#E0115F;      /* JW */
-  --cyan:#1FA6A3;      /* A：娘惹藍綠 */
-  --orange:#F08A24;    /* B */
+  --cyan:#1FA6A3;      /* J：娘惹藍綠 */
+  --orange:#F08A24;    /* H */
   --sea:#EFE6D2; --landc:#F8F1E3; --roadc:#DCCBAA; --riverc:#9CC9DA;
   --night:#1B1838;
   --soft:#F3E4CB;
@@ -432,8 +432,8 @@ footer .plate{font-size:15px;color:var(--ink)}
         <div class="hero-dates">
           <span class="plate"><span class="r">1/19</span><span class="b">二 抵達</span></span>
           <span class="plate"><span class="r">1/23</span><span class="b">六 馬六甲</span></span>
-          <span class="plate"><span class="r">1/24</span><span class="b">日 A 回</span></span>
-          <span class="plate"><span class="r">1/26</span><span class="b">二 B 回</span></span>
+          <span class="plate"><span class="r">1/24</span><span class="b">日 J 回</span></span>
+          <span class="plate"><span class="r">1/26</span><span class="b">二 H 回</span></span>
         </div>
         <div class="countdown" id="countdown" aria-live="polite">
           <div class="cd"><div class="n" id="cd-d">—</div><div class="l">日</div></div>
@@ -455,7 +455,7 @@ footer .plate{font-size:15px;color:var(--ink)}
     <div class="people">
       <article class="pcard">
         <div class="pcard-head">
-          <h3>A</h3>
+          <h3>J</h3>
           <span class="tag who-xk">星宇 JX</span>
           <span class="who tag tr-plane">台北 ⇄ 吉隆坡</span>
         </div>
@@ -478,7 +478,7 @@ footer .plate{font-size:15px;color:var(--ink)}
       </article>
       <article class="pcard">
         <div class="pcard-head">
-          <h3>B</h3>
+          <h3>H</h3>
           <span class="tag who-xh">馬航 MH</span>
           <span class="who tag tr-plane">首爾 ⇄ 吉隆坡</span>
         </div>
@@ -526,8 +526,8 @@ footer .plate{font-size:15px;color:var(--ink)}
     <div class="filter" role="group" aria-label="篩選誰的行程">
       <span>看誰的：</span>
       <button type="button" data-who="all" aria-pressed="true">全部</button>
-      <button type="button" data-who="xk" aria-pressed="false">A</button>
-      <button type="button" data-who="xh" aria-pressed="false">B</button>
+      <button type="button" data-who="xk" aria-pressed="false">J</button>
+      <button type="button" data-who="xh" aria-pressed="false">H</button>
       <button type="button" data-who="jw" aria-pressed="false">JW</button>
     </div>
     <div class="mapbox">
@@ -545,8 +545,8 @@ footer .plate{font-size:15px;color:var(--ink)}
         </div>
         <div class="map-svg" id="map-svg"></div>
         <div class="map-legend">
-          <span><i style="border-color:var(--cyan)"></i>A</span>
-          <span><i style="border-color:var(--orange)"></i>B</span>
+          <span><i style="border-color:var(--cyan)"></i>J</span>
+          <span><i style="border-color:var(--orange)"></i>H</span>
           <span><i style="border-color:var(--pink)"></i>JW</span>
           <span><i style="border-color:var(--ink)"></i>一起</span>
           <span><i class="dash" style="border-color:var(--ink-2)"></i>坐車</span>
@@ -606,8 +606,8 @@ footer .plate{font-size:15px;color:var(--ink)}
     <form class="mform" id="m-form" autocomplete="off">
       <div class="mrow"><span>金額</span><input id="m-amt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" required></div>
       <div class="mrow"><span>幣別</span><div class="seg" data-f="c"><button type="button" data-v="MYR" aria-pressed="true">RM</button><button type="button" data-v="TWD" aria-pressed="false">NT$</button><button type="button" data-v="KRW" aria-pressed="false">₩</button></div></div>
-      <div class="mrow"><span>誰付</span><div class="seg" data-f="by"><button type="button" data-v="xk" aria-pressed="true">A</button><button type="button" data-v="xh" aria-pressed="false">B</button><button type="button" data-v="jw" aria-pressed="false">JW</button></div></div>
-      <div class="mrow"><span>分攤</span><div class="seg" data-f="sp"><button type="button" data-v="all" aria-pressed="true">兩人平分</button><button type="button" data-v="trio" aria-pressed="false">三人平分</button><button type="button" data-v="xk" aria-pressed="false">只算 A</button><button type="button" data-v="xh" aria-pressed="false">只算 B</button><button type="button" data-v="jw" aria-pressed="false">只算 JW</button></div></div>
+      <div class="mrow"><span>誰付</span><div class="seg" data-f="by"><button type="button" data-v="xk" aria-pressed="true">J</button><button type="button" data-v="xh" aria-pressed="false">H</button><button type="button" data-v="jw" aria-pressed="false">JW</button></div></div>
+      <div class="mrow"><span>分攤</span><div class="seg" data-f="sp"><button type="button" data-v="all" aria-pressed="true">兩人平分</button><button type="button" data-v="trio" aria-pressed="false">三人平分</button><button type="button" data-v="xk" aria-pressed="false">只算 J</button><button type="button" data-v="xh" aria-pressed="false">只算 H</button><button type="button" data-v="jw" aria-pressed="false">只算 JW</button></div></div>
       <div class="mrow"><span>付款</span><div class="seg" data-f="pm"><button type="button" data-v="cash" aria-pressed="true">現金</button><button type="button" data-v="card" aria-pressed="false">刷卡</button><button type="button" data-v="tng" aria-pressed="false">TNG</button><button type="button" data-v="grab" aria-pressed="false">Grab</button></div></div>
       <div class="mrow"><span>分類</span><select id="m-cat"></select></div>
       <div class="mrow"><span>日期</span><select id="m-day"></select></div>
@@ -675,14 +675,14 @@ footer .plate{font-size:15px;color:var(--ink)}
           <dt>地址</dt><dd>Bangsar South，Kerinchi 站步行約 5 分鐘</dd>
           <dt>LRT</dt><dd>Kelana Jaya 線 Kerinchi 站約 300 公尺，Universiti 站約 400 公尺</dd>
           <dt>入住</dt><dd>1/19（二）14:00 起，預計 18:45 到，要先告訴飯店幾點到</dd>
-          <dt>退房</dt><dd>12:00 前。A 1/24 先走，房間給 B 繼續住到 1/26 早上</dd>
-          <dt>B 上班</dt><dd>Kerinchi → Bangsar 兩站約 5 分鐘，出站走 5 分鐘到辦公室；Grab 約 10 分鐘</dd>
+          <dt>退房</dt><dd>12:00 前。J 1/24 先走，房間給 H 繼續住到 1/26 早上</dd>
+          <dt>H 上班</dt><dd>Kerinchi → Bangsar 兩站約 5 分鐘，出站走 5 分鐘到辦公室；Grab 約 10 分鐘</dd>
           <dt>去機場</dt><dd>Grab 直接到第一航廈，約 50–60 分鐘</dd>
           <dt>市中心</dt><dd>LRT 直達茨廠街（Pasar Seni，5 站）、佔美清真寺、甘榜峇魯、KLCC 雙子塔</dd>
           <dt>附近</dt><dd>Mid Valley 商場、Bangsar Baru 餐廳和夜市都是 Grab 10 分鐘</dd>
         </dl>
         <div class="verdict">
-          <div class="ok"><b>可以住。</b>B 上班只要坐兩站，兩個人去機場都是 Grab 直達，舊城和雙子塔一條線直達。</div>
+          <div class="ok"><b>可以住。</b>H 上班只要坐兩站，兩個人去機場都是 Grab 直達，舊城和雙子塔一條線直達。</div>
           <div class="meh"><b>要注意：</b>到武吉免登、亞羅街要轉車或 Grab 約 20 分鐘；Bangsar South 是辦公區，晚上比較安靜，宵夜要叫車去 Bangsar。</div>
         </div>
       </div>
@@ -716,7 +716,7 @@ footer .plate{font-size:15px;color:var(--ink)}
 
 <footer>
   <span class="plate"><span class="r">KJ18</span><span class="b">KERINCHI</span></span>
-  <p style="margin-top:12px">2027.01.19 – 01.26 · A、B</p>
+  <p style="margin-top:12px">2027.01.19 – 01.26 · J、H</p>
 </footer>
 
 <script>
@@ -725,7 +725,7 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
 <script>
 (function(){
   'use strict';
-  var NAME = {xk:'A', xh:'B', jw:'JW'};
+  var NAME = {xk:'J', xh:'H', jw:'JW'};
   var EVERY = ['xk','xh'];
   var ALLP = ['xk','xh','jw'];
   var TR = {
@@ -740,13 +740,13 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
     {
       d:'1/19', w:'二', k:'抵達 · JW 晚餐',
       title:'抵達日（晚上 JW 一起）',
-      note:'A 15:15、B 16:45 先後到吉隆坡第一航廈，在入境大廳會合，一起坐 Grab 直接到飯店，約 50–60 分鐘。到飯店大約 19:00，只剩晚上，不排景點，到 Mid Valley 跟 JW 會合，JW 先換錢，再一起吃肉骨茶，最後到 Bangsar 吃 mamak 宵夜。',
+      note:'J 15:15、H 16:45 先後到吉隆坡第一航廈，在入境大廳會合，一起坐 Grab 直接到飯店，約 50–60 分鐘。到飯店大約 19:00，只剩晚上，不排景點，到 Mid Valley 跟 JW 會合，JW 先換錢，再一起吃肉骨茶，最後到 Bangsar 吃 mamak 宵夜。',
       items:[
         {t:'10:15', who:'xk', tr:'plane', name:'桃園 T2 起飛', p:'星宇 A330-900neo，15:15 到吉隆坡第一航廈。'},
         {t:'11:05', who:'xh', tr:'plane', name:'仁川 T1 起飛', p:'馬航 A330-300，含 25 公斤托運，16:45 到吉隆坡第一航廈。'},
         {split:'機場會合'},
-        {t:'15:15', who:'xk', tr:'plane', name:'A 抵達 KLIA T1', p:'入境前要先在網路上填好 MDAC 數位入境卡。領行李後在入境大廳辦 SIM 卡或開 eSIM，換一點令吉現金，等 B。', q:'KLIA Terminal 1'},
-        {t:'16:45', who:'xh', tr:'plane', name:'B 抵達 KLIA T1', p:'入境、領行李約 40 分鐘。先跟 A 約好在入境大廳哪個出口等。', q:'KLIA Terminal 1'},
+        {t:'15:15', who:'xk', tr:'plane', name:'J 抵達 KLIA T1', p:'入境前要先在網路上填好 MDAC 數位入境卡。領行李後在入境大廳辦 SIM 卡或開 eSIM，換一點令吉現金，等 H。', q:'KLIA Terminal 1'},
+        {t:'16:45', who:'xh', tr:'plane', name:'H 抵達 KLIA T1', p:'入境、領行李約 40 分鐘。先跟 J 約好在入境大廳哪個出口等。', q:'KLIA Terminal 1'},
         {t:'17:40', who:'two', tr:'grab', must:true, name:'KLIA T1 → 住處', p:'入境大廳照 Grab 指標到上車處，直接坐到 Bangsar South 的飯店，約 50–60 分鐘，下班時間會塞。', q:'KLIA Terminal 1'},
         {t:'18:45', who:'two', tr:'walk', name:'住處入住', p:'14:00 後可入住。放好行李，洗把臉。', pt:'home'},
         {split:'第一頓晚餐'},
@@ -834,25 +834,25 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
       ]
     },
     {
-      d:'1/24', w:'日', k:'A 回台北',
-      title:'A 回台北',
-      note:'早上睡晚一點，吃點心當早午餐。A 13:00 出發去機場。B 下午在 Bangsar 晃晃，傍晚逛 Bangsar 週日夜市。',
+      d:'1/24', w:'日', k:'J 回台北',
+      title:'J 回台北',
+      note:'早上睡晚一點，吃點心當早午餐。J 13:00 出發去機場。H 下午在 Bangsar 晃晃，傍晚逛 Bangsar 週日夜市。',
       items:[
-        {t:'09:30', who:'all', tr:'grab', must:true, name:'點心 dim sum 早午餐', p:'A 中午要出發，在 Bangsar 或 Mid Valley 附近吃。蝦餃、燒賣、腸粉配一壺茶。', q:'dim sum Bangsar'},
-        {t:'11:30', who:'xk', tr:'walk', name:'A 收行李', p:'房間 B 繼續住，不用辦退房。', pt:'home'},
+        {t:'09:30', who:'all', tr:'grab', must:true, name:'點心 dim sum 早午餐', p:'J 中午要出發，在 Bangsar 或 Mid Valley 附近吃。蝦餃、燒賣、腸粉配一壺茶。', q:'dim sum Bangsar'},
+        {t:'11:30', who:'xk', tr:'walk', name:'J 收行李', p:'房間 H 繼續住，不用辦退房。', pt:'home'},
         {t:'13:00', who:'xk', tr:'grab', name:'住處 → 機場 KLIA T1', p:'從住處直接 Grab 到第一航廈，約 50–60 分鐘。', q:'KLIA Terminal 1'},
         {t:'14:00', who:'xk', tr:'plane', name:'抵達 KLIA T1', p:'星宇櫃台大約起飛前 1 小時關。機場也買得到 Beryl\'s 和白咖啡，但超市比較便宜。', q:'KLIA Terminal 1'},
         {t:'16:25', who:'xk', tr:'plane', name:'回台北班機起飛', p:'21:15 到桃園第二航廈。'},
         {t:'13:00', who:'xh', tr:'grab', name:'Bangsar 咖啡店、Bangsar Village', p:'Telawi 一帶的咖啡店、選物店。', q:'Bangsar Village'},
-        {t:'15:30', who:'xh', tr:'grab', name:'B 回飯店休息', p:'明天開始上班。', pt:'home'},
+        {t:'15:30', who:'xh', tr:'grab', name:'H 回飯店休息', p:'明天開始上班。', pt:'home'},
         {t:'18:00', who:'xh', tr:'grab', must:true, name:'Bangsar 週日夜市', p:'週日傍晚在 Bangsar Baru 擺攤，炒粿條、沙爹、椰子水、水果。', q:'Bangsar Sunday Night Market', pend:'確切位置和時間出發前再查一次。'},
         {t:'20:30', who:'xh', tr:'grab', name:'回住處', p:'Grab 約 10 分鐘。', pt:'home'}
       ]
     },
     {
-      d:'1/25', w:'一', k:'B 上班',
-      title:'B 上班第一天',
-      note:'B 到 Bangsar 辦公室上班，從 Kerinchi 坐 LRT 兩站。下班後在附近吃晚餐。週一很多老店公休，吃之前先查。',
+      d:'1/25', w:'一', k:'H 上班',
+      title:'H 上班第一天',
+      note:'H 到 Bangsar 辦公室上班，從 Kerinchi 坐 LRT 兩站。下班後在附近吃晚餐。週一很多老店公休，吃之前先查。',
       items:[
         {t:'08:30', who:'xh', tr:'lrt', name:'Kerinchi → Bangsar 上班', p:'LRT 往 Gombak 方向 2 站，約 5 分鐘，出站走約 5 分鐘到辦公室。尖峰很擠，或 Grab 約 10 分鐘。'},
         {t:'09:00', who:'xh', tr:'walk', name:'到辦公室', p:'Bangsar 站附近。', q:'LRT Bangsar'},
@@ -878,9 +878,9 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
   ];
 
   var TODO = [
-    ['填 MDAC 數位入境卡', 'A、B 都要，抵達前 3 天內在馬來西亞移民局官網填，免費'],
-    ['住處訂房確認', '1/19–1/24 兩人，1/24–1/26 B 一人；告訴飯店 19:00 左右到'],
-    ['B 問辦公室能不能放行李', '1/26 下班直接去機場'],
+    ['填 MDAC 數位入境卡', 'J、H 都要，抵達前 3 天內在馬來西亞移民局官網填，免費'],
+    ['住處訂房確認', '1/19–1/24 兩人，1/24–1/26 H 一人；告訴飯店 19:00 左右到'],
+    ['H 問辦公室能不能放行李', '1/26 下班直接去機場'],
     ['買馬六甲來回巴士票（三張）', 'KKKL Express：1/23（六）TBS 10:00 去、Melaka Sentral 20:30 回，每張約 RM 20，在 redBus 買，週末先買'],
     ['下載 Grab', '綁信用卡，吉隆坡叫車主要靠它'],
     ['換令吉現金', '小販、夜市、黑風洞多收現金，每人先準備 RM300–500'],
@@ -1199,7 +1199,7 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
   var M_CATS = ['餐飲','交通','購物','門票','住宿','其他'];
   var M_CATC = {'餐飲':'var(--red)','交通':'var(--blue)','購物':'var(--pink)','門票':'var(--green)','住宿':'var(--cyan)','其他':'var(--ink-2)'};
   var M_PM = {cash:'現金', card:'刷卡', tng:'TNG', grab:'Grab'};
-  var M_SP = {all:'兩人平分', trio:'三人平分', xk:'只算 A', xh:'只算 B', jw:'只算 JW'};
+  var M_SP = {all:'兩人平分', trio:'三人平分', xk:'只算 J', xh:'只算 H', jw:'只算 JW'};
   function mLoad(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
   function mSave(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
   var book = mLoad(M_KEY, {items:[], del:[]});
@@ -1390,7 +1390,7 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
   });
   renderMoney();
 
-  /* 倒數：1/19 10:15 台北時間（A 起飛） */
+  /* 倒數：1/19 10:15 台北時間（J 起飛） */
   var target = new Date('2027-01-19T10:15:00+08:00').getTime();
   var endTrip = new Date('2027-01-27T06:30:00+09:00').getTime();
   function pad(n){ return (n<10?'0':'')+n; }
@@ -1402,7 +1402,7 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
     document.getElementById('cd-d').textContent = Math.floor(diff/86400000);
     document.getElementById('cd-h').textContent = pad(Math.floor(diff%86400000/3600000));
     document.getElementById('cd-m').textContent = pad(Math.floor(diff%3600000/60000));
-    note.textContent = '距離 1/19 10:15 A 起飛';
+    note.textContent = '距離 1/19 10:15 J 起飛';
   }
   tick(); setInterval(tick, 30000);
 
