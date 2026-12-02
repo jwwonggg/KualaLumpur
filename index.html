@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>吉隆坡八天七夜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: kopitiam menu board. One column, fixed top bar, LRT station sign as the recurring motif,
+   dusk-skyline hero (Petronas, KL Tower, Merdeka 118) on a kaya-cream page. */
+:root{
+  --bg:#FBF1E2;        /* 咖椰奶白 */
+  --paper:#FFFFFF;
+  --ink:#1E1A18;
+  --ink-2:#6B5843;     /* 白咖啡啡 */
+  --line:#1E1A18;
+  --red:#C8102E;       /* 國旗紅 */
+  --blue:#14317A;      /* 國旗藍 */
+  --yellow:#FFC72C;    /* 國旗黃 */
+  --green:#1F7A55;     /* 斑蘭綠 */
+  --pink:#E0115F;      /* JW */
+  --cyan:#1FA6A3;      /* A：娘惹藍綠 */
+  --orange:#F08A24;    /* B */
+  --sea:#EFE6D2; --landc:#F8F1E3; --roadc:#DCCBAA; --riverc:#9CC9DA;
+  --night:#1B1838;
+  --soft:#F3E4CB;
+  --shadow:0 4px 0 var(--ink);
+  --display:'LXGW WenKai TC','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16151D; --paper:#23222E; --ink:#F4EDE0; --ink-2:#C6B8A4; --line:#F4EDE0;
+    --soft:#2E2C3C; --night:#0E0C24; --shadow:0 4px 0 #000;
+    --sea:#1C1B26; --landc:#262532; --roadc:#4A4858; --riverc:#2A5466;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16151D; --paper:#23222E; --ink:#F4EDE0; --ink-2:#C6B8A4; --line:#F4EDE0;
+  --soft:#2E2C3C; --night:#0E0C24; --shadow:0 4px 0 #000;
+  --sea:#1C1B26; --landc:#262532; --roadc:#4A4858; --riverc:#2A5466;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:700;line-height:1.2;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding-inline:16px}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--paper);border-bottom:3px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topbar .wrap{display:flex;align-items:center;gap:8px;height:56px;overflow-x:auto;scrollbar-width:none}
+.topbar .wrap::-webkit-scrollbar{display:none}
+.brand{font-family:var(--display);font-weight:700;font-size:22px;white-space:nowrap;padding-right:6px;color:var(--red);letter-spacing:.04em}
+.brand b{color:var(--blue)}
+.topbar nav{display:flex;gap:6px;margin-left:auto}
+.topbar nav a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:700;padding:5px 11px;border:2px solid var(--line);border-radius:999px;background:var(--paper);transition:transform .15s,background .15s}
+.topbar nav a:hover,.topbar nav a:focus-visible{background:var(--yellow);color:#1E1A18;transform:translateY(-1px);outline:none}
+main{padding-top:calc(56px + env(safe-area-inset-top,0px))}
+section{padding-block:40px 8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-head h2{font-size:30px}
+.sec-head .eyebrow{font-size:12px;letter-spacing:.14em;color:var(--ink-2);font-weight:700;text-transform:uppercase}
+.sec-head svg{flex:none}
+
+/* LRT 站牌 */
+.plate{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:3px solid var(--line);border-radius:12px;padding:4px 12px;font-family:var(--display);font-weight:700;box-shadow:var(--shadow);line-height:1.1}
+.plate .r{color:var(--red)} .plate .b{color:var(--blue)}
+
+.hero{padding-top:20px}
+.hero-card{background:var(--night);border:3px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);color:#FFF6E6;position:relative}
+.hero-art{display:block;width:100%;height:auto;max-width:100%}
+.hero-body{padding:8px 20px 22px;text-align:center;position:relative}
+.neon{font-family:var(--display);font-weight:700;font-size:clamp(44px,12vw,76px);color:#FFF1C9;letter-spacing:.06em;text-shadow:0 0 6px #fff,0 0 14px var(--yellow),0 0 30px #F59E0B,0 0 48px #F59E0B;animation:flicker 6s infinite}
+.neon-sub{font-family:var(--display);font-weight:700;font-size:clamp(18px,5vw,26px);color:#FFE3EE;letter-spacing:.16em;text-shadow:0 0 6px #fff,0 0 14px var(--pink),0 0 28px var(--pink);margin-top:-2px}
+.hero-dates{margin-top:14px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.hero-dates .plate{font-size:17px;color:var(--ink)}
+.hero-dates .plate .b{font-size:13px;font-family:var(--body);font-weight:700;color:var(--ink-2)}
+.countdown{margin-top:18px;display:flex;justify-content:center;gap:10px;align-items:stretch}
+.cd{background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:14px;min-width:72px;padding:8px 6px 6px;box-shadow:var(--shadow)}
+.cd .n{font-family:var(--display);font-weight:700;font-size:38px;color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
+.cd .l{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.1em}
+.cd-note{margin-top:10px;font-size:13px;color:#D9D3EE}
+
+/* 航班卡片 */
+.people{display:grid;gap:16px}
+.pcard{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.pcard-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:3px solid var(--line);flex-wrap:wrap}
+.pcard-head h3{font-size:24px}
+.pcard-head .who{margin-left:auto}
+.legs{display:grid}
+.leg{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 10px;padding:14px 16px;align-items:center}
+.leg + .leg{border-top:2px dashed var(--line)}
+.leg .ap{font-family:var(--display);font-weight:700;font-size:28px;line-height:1}
+.leg .tm{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
+.leg .nm{font-size:12px;color:var(--ink-2);font-weight:700}
+.leg .to{text-align:right}
+.leg .mid{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--ink-2);min-width:84px}
+.leg .mid .line{width:100%;height:0;border-top:3px dotted var(--line);position:relative;margin:4px 0}
+.leg .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700}
+.leg .meta span{background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:2px 10px}
+.leg .meta .no{background:var(--yellow);color:#1E1A18}
+.leg .date{font-size:12px;color:var(--ink-2);font-weight:700;grid-column:1/-1;margin-bottom:-6px}
+.local{padding:14px 16px;display:grid;gap:8px;font-size:14px}
+.local b{font-weight:900}
+
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;border:2px solid var(--line);line-height:1.5;white-space:nowrap}
+.who-jw{background:var(--pink);color:#fff;border-color:var(--pink)}
+.who-xk{background:var(--cyan);color:#0E2424;border-color:var(--cyan)}
+.who-xh{background:var(--orange);color:#2A1500;border-color:var(--orange)}
+.who-all{background:var(--yellow);color:#1E1A18;border-color:var(--yellow)}
+.tr-lrt{background:#B5124E;color:#fff;border-color:#B5124E}
+.tr-mrt{background:#047940;color:#fff;border-color:#047940}
+.tr-rail{background:#6B1E8A;color:#fff;border-color:#6B1E8A}
+.tr-ktm{background:#1F4AA8;color:#fff;border-color:#1F4AA8}
+.tr-grab{background:#00B14F;color:#fff;border-color:#00B14F}
+.tr-car{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tr-boat{background:#167A9A;color:#fff;border-color:#167A9A}
+.tr-walk{background:var(--paper);color:var(--ink)}
+.tr-plane{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.must{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* 每日行程 */
+.daytabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.daytab{background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:7px 4px 9px;box-shadow:var(--shadow);text-align:center;transition:transform .15s,background .15s;min-width:0}
+.daytab .d{font-family:var(--display);font-weight:700;font-size:24px;color:var(--red);line-height:1}
+.daytab .w{font-family:var(--display);font-weight:700;font-size:15px;color:var(--blue);margin-top:2px}
+.daytab .k{font-size:11px;font-weight:700;color:var(--ink-2);margin-top:4px;line-height:1.3}
+.daytab:hover{transform:translateY(-2px)}
+.daytab[aria-selected="true"]{background:var(--yellow);color:#1E1A18;animation:bounce .45s cubic-bezier(.3,1.6,.5,1)}
+.daytab[aria-selected="true"] .k{color:#5A4A2E}
+.daytab[aria-selected="true"] .w{color:#14317A}
+.daytab[aria-selected="true"] .d{color:#C8102E}
+.daytab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.filter button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-weight:900;font-size:13px}
+.filter button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.day-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:14px}
+.day-title h3{font-size:26px}
+.day-title p{color:var(--ink-2);font-size:14px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0 0 0 2px;position:relative}
+.tl::before{content:"";position:absolute;left:66px;top:6px;bottom:6px;border-left:3px dashed var(--line);opacity:.5}
+.ev{display:grid;grid-template-columns:52px 1fr;gap:0 26px;padding:8px 0;position:relative;animation:rise .4s both}
+.ev .t{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;text-align:right;padding-top:12px;line-height:1}
+.ev .dot{position:absolute;left:59px;top:17px;width:16px;height:16px;border-radius:50%;border:3px solid var(--line);background:var(--yellow)}
+.ev[data-who="jw"] .dot{background:var(--pink)}
+.ev[data-who="xk"] .dot{background:var(--cyan)}
+.ev[data-who="xh"] .dot{background:var(--orange)}
+.ev[data-who="mix"] .dot{background:linear-gradient(90deg,var(--cyan) 50%,var(--orange) 50%)}
+.ev .card{background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:10px 14px 12px;box-shadow:var(--shadow);min-width:0}
+.ev .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.ev h4{font-size:20px;line-height:1.25}
+.ev p{font-size:14px;color:var(--ink-2);margin-top:4px}
+.ev .alt{margin-top:6px;font-size:13px;color:var(--ink);background:var(--soft);border-radius:8px;padding:4px 8px}
+.ev .alt b{color:var(--blue);font-weight:900}
+.ev .alt.pend{border:1.5px dashed var(--line)}
+.ev .alt.pend b{color:var(--red)}
+.ev .links{margin-top:6px;font-size:13px;font-weight:700}
+.ev .links a{color:var(--blue)}
+.tl-empty{color:var(--ink-2);font-weight:700;padding:16px 0}
+.split{display:flex;align-items:center;gap:10px;margin:14px 0 6px;font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink-2)}
+.split::before,.split::after{content:"";flex:1;border-top:2px dashed var(--line);opacity:.5}
+
+/* 打勾清單 */
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo li{background:var(--paper);border:3px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;cursor:pointer}
+.todo input{appearance:none;flex:none;width:24px;height:24px;margin-top:2px;border:3px solid var(--line);border-radius:7px;background:var(--paper);display:grid;place-items:center;transition:background .15s}
+.todo input:checked{background:var(--green);border-color:var(--green)}
+.todo input:checked::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.todo input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.todo .tx{font-weight:700;font-size:15px}
+.todo .sub{display:block;font-weight:400;font-size:13px;color:var(--ink-2)}
+.todo input:checked ~ .tx{text-decoration:line-through;color:var(--ink-2)}
+.todo-foot{margin-top:10px;font-size:13px;color:var(--ink-2);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.todo-foot button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900}
+
+/* 住宿 */
+.stay{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.stay-art{background:var(--soft);border-bottom:3px solid var(--line);padding:10px 16px 0}
+.stay-art svg{display:block;width:100%;height:auto;max-width:100%}
+.stay-body{padding:14px 16px 16px}
+.stay-body h3{font-size:26px}
+.stay-body .en{font-size:13px;color:var(--ink-2);font-weight:700}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:12px;font-size:14px}
+.kv dt{font-weight:900;color:var(--ink-2);white-space:nowrap}
+.kv dd{margin:0;min-width:0}
+.verdict{margin-top:14px;display:grid;gap:8px}
+.verdict div{border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+.verdict .ok{background:color-mix(in srgb,var(--green) 14%,var(--paper))}
+.verdict .meh{background:color-mix(in srgb,var(--orange) 16%,var(--paper))}
+.verdict b{font-weight:900}
+
+.places{display:flex;flex-wrap:wrap;gap:8px}
+.place{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--paper);font-size:14px;font-weight:700;transition:transform .15s}
+.place:hover{transform:translateY(-2px);background:var(--yellow);color:#1E1A18}
+.place .area{font-size:11px;color:var(--ink-2);font-weight:900}
+.place:hover .area,.place:hover .note{color:#5A4A2E}
+.place .note{font-size:11px;color:var(--ink-2);font-weight:700}
+.opt-group{margin-bottom:16px}
+.opt-group h3{font-size:20px;display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.opt-group h3 .fit{font-family:var(--body);font-size:12px;font-weight:900;color:var(--ink-2);background:var(--soft);border-radius:999px;padding:2px 10px}
+.opt-group .places .place{font-size:13px}
+.lead{margin-bottom:14px;font-size:14px;color:var(--ink-2);font-weight:700}
+footer{padding:40px 0 32px;text-align:center;color:var(--ink-2);font-size:13px;font-weight:700}
+footer .plate{font-size:15px;color:var(--ink)}
+
+/* 地圖 */
+.mapbox{margin-bottom:16px}
+.map-toggle{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--line);background:var(--paper);border-radius:14px;padding:7px 14px;font-weight:900;font-size:14px;box-shadow:var(--shadow)}
+.map-toggle[aria-expanded="true"]{background:var(--blue);color:#fff}
+.map-toggle:focus-visible,.map-views button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.map-wrap{margin-top:12px;background:var(--paper);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.map-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:3px solid var(--line);flex-wrap:wrap}
+.map-bar b{font-family:var(--display);font-weight:700;font-size:18px}
+.map-views{display:flex;gap:6px}
+.map-views button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px}
+.map-views button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.map-svg{background:var(--landc);line-height:0}
+.map-svg svg{display:block;width:100%;height:auto;max-width:100%}
+.map-svg .land{fill:var(--landc)}
+.map-svg .road{fill:none;stroke:var(--roadc);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+.map-svg .river{fill:none;stroke:var(--riverc);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.map-svg .mtr{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;opacity:.45}
+.map-svg .rt{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map-svg .rt.case{stroke:var(--paper);opacity:.9}
+.map-svg .rt.jw{stroke:var(--pink)}
+.map-svg .rt.xk{stroke:var(--cyan)}
+.map-svg .rt.xh{stroke:var(--orange)}
+.map-svg .rt.both{stroke:var(--ink)}
+.map-svg .dot{stroke:var(--ink);fill:var(--paper)}
+.map-svg .dot.on{fill:var(--yellow)}
+.map-svg .dot.home{fill:var(--red)}
+.map-svg .dot.dim{fill:var(--paper);stroke:var(--ink-2);opacity:.55}
+.map-svg .lb{fill:var(--ink);font-family:var(--body);font-weight:900;paint-order:stroke;stroke:var(--paper);stroke-linejoin:round}
+.map-svg .osm{fill:var(--ink-2);font-family:var(--body)}
+.map-svg a:focus-visible .dot{stroke:var(--blue)}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 12px 4px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.map-legend i{display:inline-block;width:18px;height:0;border-top:4px solid;vertical-align:middle;margin-right:5px;border-radius:2px}
+.map-legend i.dash{border-top-style:dashed}
+.map-off{display:flex;flex-wrap:wrap;gap:6px;padding:6px 12px 0}
+.map-off a{font-size:12px;font-weight:900;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.map-note{font-size:12px;color:var(--ink-2);padding:6px 12px 12px;margin:0}
+
+/* 記帳 */
+[hidden]{display:none!important}
+.mnote{font-size:13px;color:var(--ink-2);font-weight:700;margin-bottom:14px}
+.mtotal{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
+.mt-main{padding:14px 16px 12px;border-bottom:3px solid var(--line);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.mt-main .lb{width:100%;font-size:12px;font-weight:900;color:var(--ink-2);letter-spacing:.08em}
+.mt-main .big{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.mt-main .sm{font-size:15px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.mt-split{padding:10px 16px 12px;display:grid;gap:6px;font-size:14px}
+.mt-split .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mt-split b{font-variant-numeric:tabular-nums}
+.settle{margin-top:4px;background:var(--yellow);color:#1E1A18;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:900}
+.mchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.mchips button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-weight:900;font-size:13px}
+.mchips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.mform{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:6px 14px 14px;margin-bottom:18px}
+.mrow{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dashed var(--soft)}
+.mrow:last-of-type{border-bottom:0}
+.mrow > span{font-size:13px;font-weight:900;color:var(--ink-2)}
+.mrow input,.mrow select,.mset input,.mset textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:7px 10px;width:100%;min-width:0}
+.mrow input:focus-visible,.mrow select:focus-visible,.mset input:focus-visible,.mset textarea:focus-visible,.seg button:focus-visible,.mbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#m-amt{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-weight:900;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mbtn{display:block;width:100%;margin-top:12px;border:3px solid var(--line);background:var(--red);color:#fff;border-radius:14px;padding:10px;font-weight:900;font-size:16px;box-shadow:var(--shadow)}
+.mbtn.ghost{background:var(--paper);color:var(--ink);box-shadow:none}
+.mbtn.warn{color:var(--red)}
+.mh{font-family:var(--display);font-weight:700;font-size:20px;margin:6px 0 8px}
+.mbrk{display:grid;gap:8px;margin-bottom:18px}
+.mbrk .b{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.mbrk .bar{height:12px;border:2px solid var(--line);border-radius:999px;background:var(--bg);overflow:hidden}
+.mbrk .bar i{display:block;height:100%;background:var(--cyan)}
+.mbrk .v{font-variant-numeric:tabular-nums}
+.mlist{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.mlist li{background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:8px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.mlist .t{font-weight:900;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.mlist .m{font-size:12px;color:var(--ink-2);font-weight:700;grid-column:1}
+.mlist .a{grid-row:1/3;grid-column:2;text-align:right;font-variant-numeric:tabular-nums}
+.mlist .a b{display:block;font-size:17px}
+.mlist .a small{color:var(--ink-2);font-weight:700}
+.mlist .del{grid-column:1/-1;justify-self:start;border:0;background:none;color:var(--ink-2);font-size:12px;font-weight:900;padding:2px 0;text-decoration:underline}
+.mlist .del.armed{color:var(--red)}
+.mempty{color:var(--ink-2);font-weight:700;padding:8px 0 18px}
+.mset{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);padding:12px 14px 14px;display:grid;gap:10px}
+.mset label{font-size:13px;font-weight:900;color:var(--ink-2)}
+.mset .rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.mset .rate input{width:90px}
+.mset textarea{min-height:64px;font-size:12px;resize:vertical}
+.mmsg{font-size:13px;font-weight:900;color:var(--green);min-height:1.2em}
+
+/* 動畫 */
+.train{animation:train 12s linear infinite}
+.moon{animation:glow 5s ease-in-out infinite}
+.win{animation:blink 3s steps(2) infinite}
+.win.w2{animation-delay:1.1s}.win.w3{animation-delay:2.2s}
+.palm{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes train{0%{transform:translateX(-130px)}100%{transform:translateX(420px)}}
+@keyframes glow{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes blink{0%{opacity:1}100%{opacity:.35}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes flicker{0%,93%,100%{opacity:1}94%{opacity:.6}95%{opacity:1}97%{opacity:.7}98%{opacity:1}}
+@keyframes bounce{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .train,.moon,.win,.palm,.neon,.daytab[aria-selected="true"],.ev{animation:none}
+  .topbar nav a,.daytab,.place,.cd{transition:none}
+}
+@media (min-width:640px){
+  .people{grid-template-columns:1fr 1fr}
+  .tl::before{left:76px}
+  .ev{grid-template-columns:62px 1fr}
+  .ev .dot{left:69px}
+}
+@media (max-width:420px){
+  .leg .ap{font-size:24px}
+  .leg .tm{font-size:19px}
+  .cd{min-width:62px}
+  .cd .n{font-size:32px}
+  .daytab .d{font-size:20px}
+  .daytab .k{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">吉隆坡<b>八天七夜</b></div>
+    <nav aria-label="頁面選單">
+      <a href="#home">首頁</a>
+      <a href="#flights">交通</a>
+      <a href="#days">行程</a>
+      <a href="#money">記帳</a>
+      <a href="#todo">清單</a>
+      <a href="#shop">購物</a>
+      <a href="#stay">住宿</a>
+      <a href="#list">主清單</a>
+      <a href="#options">Plan B</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="wrap">
+    <div class="hero-card">
+      <svg class="hero-art" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="吉隆坡黃昏天際線：雙子塔、吉隆坡塔、默迪卡 118，和一列 LRT 列車">
+        <defs>
+          <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1B1838"/><stop offset=".55" stop-color="#5B2A5E"/><stop offset="1" stop-color="#E0705A"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="190" fill="url(#dusk)"/>
+        <circle class="moon" cx="304" cy="38" r="15" fill="#FFC72C"/>
+        <g fill="#FFF6E6" opacity=".8"><circle cx="30" cy="22" r="1.4"/><circle cx="84" cy="14" r="1.2"/><circle cx="140" cy="30" r="1.3"/><circle cx="226" cy="16" r="1.2"/><circle cx="262" cy="52" r="1.2"/><circle cx="344" cy="70" r="1.1"/></g>
+        <!-- 遠山 -->
+        <path d="M0 126 L30 108 L64 116 L100 98 L140 112 L180 102 L220 114 L262 100 L300 116 L360 104 L360 150 L0 150Z" fill="#2A2350"/>
+        <g stroke="#1E1A18" stroke-width="2.5" stroke-linejoin="round">
+          <!-- 默迪卡 118 -->
+          <path d="M44 150 V64 L52 40 L56 40 L64 64 V150Z" fill="#3B3570"/>
+          <path d="M54 40 V14" stroke-width="2"/>
+          <rect x="12" y="104" width="26" height="46" fill="#2F2A5E"/>
+          <rect x="72" y="96" width="22" height="54" fill="#2F2A5E"/>
+          <!-- 吉隆坡塔 -->
+          <path d="M112 150 L116 70 H120 L124 150Z" fill="#3B3570"/>
+          <ellipse cx="120" cy="66" rx="12" ry="7" fill="#4A4388"/>
+          <path d="M120 59 V30" stroke-width="2"/>
+          <!-- 雙子塔 -->
+          <path d="M178 150 V58 L184 44 L190 58 V150Z" fill="#4A4388"/>
+          <path d="M216 150 V58 L222 44 L228 58 V150Z" fill="#4A4388"/>
+          <path d="M184 44 V18 M222 44 V18" stroke-width="2"/>
+          <rect x="188" y="92" width="30" height="5" fill="#C9C3F0"/>
+          <rect x="242" y="98" width="28" height="52" fill="#2F2A5E"/>
+          <rect x="278" y="84" width="20" height="66" fill="#3B3570"/>
+          <rect x="306" y="106" width="40" height="44" fill="#2F2A5E"/>
+        </g>
+        <!-- 窗燈 -->
+        <g fill="#FFC72C">
+          <rect class="win" x="48" y="72" width="3" height="5"/><rect class="win w2" x="57" y="88" width="3" height="5"/><rect class="win w3" x="48" y="106" width="3" height="5"/><rect class="win" x="57" y="124" width="3" height="5"/>
+          <rect class="win w2" x="18" y="112" width="4" height="5"/><rect class="win" x="28" y="126" width="4" height="5"/>
+          <rect class="win w3" x="78" y="104" width="4" height="5"/><rect class="win" x="84" y="122" width="4" height="5"/>
+          <rect class="win" x="182" y="66" width="3" height="5"/><rect class="win w2" x="182" y="80" width="3" height="5"/><rect class="win w3" x="182" y="108" width="3" height="5"/><rect class="win" x="182" y="124" width="3" height="5"/>
+          <rect class="win w3" x="220" y="66" width="3" height="5"/><rect class="win" x="220" y="82" width="3" height="5"/><rect class="win w2" x="220" y="108" width="3" height="5"/><rect class="win w3" x="220" y="126" width="3" height="5"/>
+          <rect class="win w2" x="248" y="108" width="4" height="5"/><rect class="win" x="260" y="124" width="4" height="5"/>
+          <rect class="win" x="284" y="94" width="4" height="5"/><rect class="win w3" x="284" y="114" width="4" height="5"/>
+          <rect class="win w2" x="314" y="116" width="5" height="5"/><rect class="win" x="330" y="130" width="5" height="5"/>
+        </g>
+        <!-- 高架 LRT -->
+        <rect x="0" y="150" width="360" height="6" fill="#1E1A18"/>
+        <g fill="#1E1A18"><rect x="30" y="156" width="6" height="34"/><rect x="130" y="156" width="6" height="34"/><rect x="230" y="156" width="6" height="34"/><rect x="330" y="156" width="6" height="34"/></g>
+        <g class="train">
+          <g transform="translate(0,132)">
+            <rect x="0" y="0" width="58" height="18" rx="5" fill="#F4EDE0" stroke="#1E1A18" stroke-width="2.5"/>
+            <rect x="0" y="11" width="58" height="4" fill="#E0115F"/>
+            <g fill="#14317A"><rect x="6" y="3" width="8" height="6" rx="1"/><rect x="18" y="3" width="8" height="6" rx="1"/><rect x="30" y="3" width="8" height="6" rx="1"/><rect x="42" y="3" width="8" height="6" rx="1"/></g>
+            <rect x="60" y="0" width="58" height="18" rx="5" fill="#F4EDE0" stroke="#1E1A18" stroke-width="2.5"/>
+            <rect x="60" y="11" width="58" height="4" fill="#E0115F"/>
+            <g fill="#14317A"><rect x="66" y="3" width="8" height="6" rx="1"/><rect x="78" y="3" width="8" height="6" rx="1"/><rect x="90" y="3" width="8" height="6" rx="1"/><rect x="102" y="3" width="8" height="6" rx="1"/></g>
+          </g>
+        </g>
+        <rect x="0" y="156" width="360" height="34" fill="#141129" opacity=".75"/>
+        <!-- 椰子樹 -->
+        <g class="palm" stroke="#1E1A18" stroke-width="2" stroke-linejoin="round">
+          <path d="M150 190 Q152 168 148 150" fill="none" stroke="#3A2A1A" stroke-width="4"/>
+          <path d="M148 150 q-16 -6 -26 4 q12 -2 26 -4Z M148 150 q16 -8 28 0 q-14 -2 -28 0Z M148 150 q-6 -14 -20 -14 q10 4 20 14Z M148 150 q8 -14 22 -12 q-12 4 -22 12Z" fill="#1F7A55"/>
+        </g>
+        <g class="palm" stroke="#1E1A18" stroke-width="2" stroke-linejoin="round" style="animation-delay:1.2s">
+          <path d="M300 190 Q298 172 302 158" fill="none" stroke="#3A2A1A" stroke-width="4"/>
+          <path d="M302 158 q-16 -6 -26 4 q12 -2 26 -4Z M302 158 q16 -8 28 0 q-14 -2 -28 0Z M302 158 q-6 -14 -20 -14 q10 4 20 14Z M302 158 q8 -14 22 -12 q-12 4 -22 12Z" fill="#1F7A55"/>
+        </g>
+        <!-- 扶桑花 -->
+        <g transform="translate(30,178)">
+          <g fill="#E0115F" stroke="#1E1A18" stroke-width="1.5">
+            <ellipse cx="0" cy="-7" rx="5" ry="7"/><ellipse cx="7" cy="-2" rx="7" ry="5"/><ellipse cx="4" cy="6" rx="5" ry="7" transform="rotate(30 4 6)"/><ellipse cx="-5" cy="6" rx="5" ry="7" transform="rotate(-30 -5 6)"/><ellipse cx="-7" cy="-2" rx="7" ry="5"/>
+          </g>
+          <circle r="2.5" fill="#FFC72C"/>
+        </g>
+      </svg>
+      <div class="hero-body">
+        <div class="neon">吉隆坡</div>
+        <div class="neon-sub">八天七夜 · 吃吃喝喝</div>
+        <div class="hero-dates">
+          <span class="plate"><span class="r">1/19</span><span class="b">二 抵達</span></span>
+          <span class="plate"><span class="r">1/23</span><span class="b">六 馬六甲</span></span>
+          <span class="plate"><span class="r">1/24</span><span class="b">日 A 回</span></span>
+          <span class="plate"><span class="r">1/26</span><span class="b">二 B 回</span></span>
+        </div>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="cd"><div class="n" id="cd-d">—</div><div class="l">日</div></div>
+          <div class="cd"><div class="n" id="cd-h">—</div><div class="l">時</div></div>
+          <div class="cd"><div class="n" id="cd-m">—</div><div class="l">分</div></div>
+        </div>
+        <p class="cd-note" id="cd-note">距離 1/19 出發</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flights">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 24 L30 12 L34 14 L22 26 L24 34 L21 34 L17 28 L10 30 L8 28 L13 24Z" fill="#14317A" stroke="#1E1A18" stroke-width="2.5" stroke-linejoin="round"/><circle cx="31" cy="13" r="2" fill="#FFC72C"/></svg>
+      <div><div class="eyebrow">Flights</div><h2>兩個人的去回程</h2></div>
+    </div>
+    <div class="people">
+      <article class="pcard">
+        <div class="pcard-head">
+          <h3>A</h3>
+          <span class="tag who-xk">星宇 JX</span>
+          <span class="who tag tr-plane">台北 ⇄ 吉隆坡</span>
+        </div>
+        <div class="legs">
+          <div class="leg">
+            <div class="date">1/19 二 · 去程</div>
+            <div><div class="ap">TPE</div><div class="tm">10:15</div><div class="nm">桃園第二航廈</div></div>
+            <div class="mid"><span>5h 00m</span><div class="line"></div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 13 L16 6 L19 7 L12 14 L13 18 L11 18 L9 15 L5 16 L4 15 L7 13Z" fill="currentColor"/></svg></div>
+            <div class="to"><div class="ap">KUL</div><div class="tm">15:15</div><div class="nm">吉隆坡第一航廈</div></div>
+            <div class="meta"><span>A330-900neo</span><span>經濟艙</span></div>
+          </div>
+          <div class="leg">
+            <div class="date">1/24 日 · 回程</div>
+            <div><div class="ap">KUL</div><div class="tm">16:25</div><div class="nm">吉隆坡第一航廈</div></div>
+            <div class="mid"><span>4h 50m</span><div class="line"></div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 13 L16 6 L19 7 L12 14 L13 18 L11 18 L9 15 L5 16 L4 15 L7 13Z" fill="currentColor"/></svg></div>
+            <div class="to"><div class="ap">TPE</div><div class="tm">21:15</div><div class="nm">桃園第二航廈</div></div>
+            <div class="meta"><span>A330-900neo</span><span>經濟艙</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="pcard-head">
+          <h3>B</h3>
+          <span class="tag who-xh">馬航 MH</span>
+          <span class="who tag tr-plane">首爾 ⇄ 吉隆坡</span>
+        </div>
+        <div class="legs">
+          <div class="leg">
+            <div class="date">1/19 二 · 去程</div>
+            <div><div class="ap">ICN</div><div class="tm">11:05</div><div class="nm">仁川第一航廈</div></div>
+            <div class="mid"><span>6h 40m</span><div class="line"></div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 13 L16 6 L19 7 L12 14 L13 18 L11 18 L9 15 L5 16 L4 15 L7 13Z" fill="currentColor"/></svg></div>
+            <div class="to"><div class="ap">KUL</div><div class="tm">16:45</div><div class="nm">吉隆坡第一航廈</div></div>
+            <div class="meta"><span>A330-300</span><span>經濟艙</span><span>托運 25kg</span></div>
+          </div>
+          <div class="leg">
+            <div class="date">1/26 二 · 回程（下班直接去機場）</div>
+            <div><div class="ap">KUL</div><div class="tm">23:15</div><div class="nm">吉隆坡第一航廈</div></div>
+            <div class="mid"><span>6h 15m</span><div class="line"></div><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 13 L16 6 L19 7 L12 14 L13 18 L11 18 L9 15 L5 16 L4 15 L7 13Z" fill="currentColor"/></svg></div>
+            <div class="to"><div class="ap">ICN</div><div class="tm">06:30</div><div class="nm">1/27 三 · 仁川第一航廈</div></div>
+            <div class="meta"><span>A330-300</span><span>經濟艙</span><span>托運 25kg</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="pcard-head">
+          <h3>JW</h3>
+          <span class="tag who-jw">在地人</span>
+          <span class="who tag tr-grab">吉隆坡</span>
+        </div>
+        <div class="local">
+          <p><b>1/19（二）</b>晚上在 Mid Valley 會合，JW 先換錢，再一起吃肉骨茶、到 Bangsar 吃 mamak 宵夜。</p>
+          <p><b>1/22（五）</b>大寶森節吉隆坡放假，JW 請假一起玩一整天，09:30 在 Village Park 會合。</p>
+          <p><b>1/23（六）</b>一起坐 KKKL 巴士去馬六甲，09:40 在 TBS 會合坐 10:00 的車；回程 20:30 從 Melaka Sentral 出發，23:06 回到 TBS 解散。</p>
+          <p>其他天還沒定，確定了再加進來。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="days">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="34" height="16" rx="5" fill="#F4EDE0" stroke="#1E1A18" stroke-width="2.5"/><rect x="3" y="22" width="34" height="3" fill="#E0115F"/><g fill="#14317A"><rect x="8" y="15" width="6" height="5" rx="1"/><rect x="17" y="15" width="6" height="5" rx="1"/><rect x="26" y="15" width="6" height="5" rx="1"/></g><rect x="2" y="30" width="36" height="3" fill="#1E1A18"/></svg>
+      <div><div class="eyebrow">Itinerary</div><h2>每日行程</h2></div>
+    </div>
+    <div class="daytabs" role="tablist" aria-label="選擇日期" id="daytabs"></div>
+    <div class="filter" role="group" aria-label="篩選誰的行程">
+      <span>看誰的：</span>
+      <button type="button" data-who="all" aria-pressed="true">全部</button>
+      <button type="button" data-who="xk" aria-pressed="false">A</button>
+      <button type="button" data-who="xh" aria-pressed="false">B</button>
+      <button type="button" data-who="jw" aria-pressed="false">JW</button>
+    </div>
+    <div class="mapbox">
+      <button type="button" class="map-toggle" id="map-toggle" aria-expanded="false" aria-controls="map-wrap">
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10A6 6 0 0 0 4 8c0 4.8 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="8" r="2.2" fill="currentColor"/></svg>
+        <span id="map-toggle-tx">看地圖</span>
+      </button>
+      <div class="map-wrap" id="map-wrap" hidden>
+        <div class="map-bar">
+          <b id="map-title">地圖</b>
+          <div class="map-views" role="group" aria-label="地圖範圍">
+            <button type="button" data-v="core" aria-pressed="false">市中心</button>
+            <button type="button" data-v="all" aria-pressed="true">全部</button>
+          </div>
+        </div>
+        <div class="map-svg" id="map-svg"></div>
+        <div class="map-legend">
+          <span><i style="border-color:var(--cyan)"></i>A</span>
+          <span><i style="border-color:var(--orange)"></i>B</span>
+          <span><i style="border-color:var(--pink)"></i>JW</span>
+          <span><i style="border-color:var(--ink)"></i>一起</span>
+          <span><i class="dash" style="border-color:var(--ink-2)"></i>坐車</span>
+          <span><i style="border-color:var(--ink-2)"></i>走路</span>
+        </div>
+        <div class="map-off" id="map-off"></div>
+        <p class="map-note">照經緯度畫的，距離是真的。軌道用官方路線顏色，藍線是河。點地點會開 Google Maps。不用網路也能看。</p>
+      </div>
+    </div>
+    <div id="daypanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section id="todo">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="22" rx="4" fill="#FFC72C" stroke="#1E1A18" stroke-width="2.5"/><path d="M12 12 V8 a8 4 0 0 1 16 0 V12" fill="none" stroke="#1E1A18" stroke-width="2.5"/><path d="M13 22 l5 5 l9 -10" fill="none" stroke="#1E1A18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="eyebrow">Checklist</div><h2>出發前打勾</h2></div>
+    </div>
+    <ul class="todo" id="todolist"></ul>
+    <div class="todo-foot"><span id="todo-count">0 / 0 完成</span><button type="button" id="todo-reset">全部清除</button></div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14 H32 L30 34 H10Z" fill="#E0115F" stroke="#1E1A18" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 14 V11 a6 6 0 0 1 12 0 V14" fill="none" stroke="#1E1A18" stroke-width="2.5"/></svg>
+      <div><div class="eyebrow">Shopping</div><h2>購物清單</h2></div>
+    </div>
+    <p class="lead">超市手信一次在 Village Grocer（Bangsar Village、Mid Valley 都有）買齊，比機場便宜。</p>
+    <ul class="todo" id="shoplist"></ul>
+    <div class="todo-foot"><span id="shop-count">0 / 0 完成</span><button type="button" id="shop-reset">全部清除</button></div>
+  </div>
+</section>
+
+<section id="money">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="5" width="26" height="30" rx="3" fill="#F4EDE0" stroke="#1E1A18" stroke-width="2.5"/><path d="M12 13 h16 M12 19 h16 M12 25 h9" stroke="#14317A" stroke-width="2.5" stroke-linecap="round"/><circle cx="28" cy="29" r="7" fill="#FFC72C" stroke="#1E1A18" stroke-width="2.5"/><text x="28" y="32.5" font-size="8" font-weight="900" text-anchor="middle" fill="#1E1A18" font-family="Noto Sans TC, sans-serif">RM</text></svg>
+      <div><div class="eyebrow">Expenses</div><h2>記帳</h2></div>
+    </div>
+    <p class="mnote">只存在這支手機。各記各的，再用最下面的帳本代碼合併。1/19 晚上、1/22、1/23 JW 一起的時候選「三人平分」。</p>
+
+    <div class="mtotal" aria-live="polite">
+      <div class="mt-main">
+        <div class="lb" id="m-lb">全部支出</div>
+        <div class="big" id="m-rm">RM0</div>
+        <div class="sm" id="m-twd">NT$0</div>
+        <div class="sm" id="m-krw">₩0</div>
+      </div>
+      <div class="mt-split" id="m-split"></div>
+    </div>
+
+    <div class="mchips" id="m-days" role="group" aria-label="篩選日期"></div>
+
+    <form class="mform" id="m-form" autocomplete="off">
+      <div class="mrow"><span>金額</span><input id="m-amt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" required></div>
+      <div class="mrow"><span>幣別</span><div class="seg" data-f="c"><button type="button" data-v="MYR" aria-pressed="true">RM</button><button type="button" data-v="TWD" aria-pressed="false">NT$</button><button type="button" data-v="KRW" aria-pressed="false">₩</button></div></div>
+      <div class="mrow"><span>誰付</span><div class="seg" data-f="by"><button type="button" data-v="xk" aria-pressed="true">A</button><button type="button" data-v="xh" aria-pressed="false">B</button><button type="button" data-v="jw" aria-pressed="false">JW</button></div></div>
+      <div class="mrow"><span>分攤</span><div class="seg" data-f="sp"><button type="button" data-v="all" aria-pressed="true">兩人平分</button><button type="button" data-v="trio" aria-pressed="false">三人平分</button><button type="button" data-v="xk" aria-pressed="false">只算 A</button><button type="button" data-v="xh" aria-pressed="false">只算 B</button><button type="button" data-v="jw" aria-pressed="false">只算 JW</button></div></div>
+      <div class="mrow"><span>付款</span><div class="seg" data-f="pm"><button type="button" data-v="cash" aria-pressed="true">現金</button><button type="button" data-v="card" aria-pressed="false">刷卡</button><button type="button" data-v="tng" aria-pressed="false">TNG</button><button type="button" data-v="grab" aria-pressed="false">Grab</button></div></div>
+      <div class="mrow"><span>分類</span><select id="m-cat"></select></div>
+      <div class="mrow"><span>日期</span><select id="m-day"></select></div>
+      <div class="mrow"><span>備註</span><input id="m-note" type="text" placeholder="例：亞羅街 雞翅"></div>
+      <button class="mbtn" type="submit">記一筆</button>
+    </form>
+
+    <div id="m-brk-wrap" hidden>
+      <h3 class="mh">分類</h3>
+      <div class="mbrk" id="m-brk"></div>
+    </div>
+
+    <h3 class="mh">明細</h3>
+    <ul class="mlist" id="m-list"></ul>
+
+    <h3 class="mh">設定與合併</h3>
+    <div class="mset">
+      <div class="rate"><label for="m-rate-tw">匯率</label>1 令吉 = <input id="m-rate-tw" type="number" inputmode="decimal" step="0.01" min="0"> 台幣</div>
+      <div class="rate"><label for="m-rate-kr">匯率</label>1 令吉 = <input id="m-rate-kr" type="number" inputmode="decimal" step="1" min="0"> 韓元</div>
+      <div>
+        <label for="m-code">帳本代碼</label>
+        <textarea id="m-code" placeholder="按「複製我的帳本代碼」，傳給對方；把對方傳來的代碼貼在這裡，再按「合併」。"></textarea>
+        <button class="mbtn ghost" type="button" id="m-export">複製我的帳本代碼</button>
+        <button class="mbtn ghost" type="button" id="m-merge">合併貼上的代碼</button>
+      </div>
+      <button class="mbtn ghost" type="button" id="m-tsv">複製成表格</button>
+      <button class="mbtn ghost warn" type="button" id="m-clear">清空所有記帳</button>
+      <p class="mmsg" id="m-msg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="stay">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="24" rx="3" fill="#14317A" stroke="#1E1A18" stroke-width="2.5"/><g fill="#FFC72C"><rect x="11" y="15" width="5" height="5"/><rect x="19" y="15" width="5" height="5"/><rect x="27" y="15" width="3" height="5"/><rect x="11" y="24" width="5" height="5"/><rect x="27" y="24" width="3" height="5"/></g><rect x="18" y="24" width="6" height="10" fill="#C8102E" stroke="#1E1A18" stroke-width="2"/></svg>
+      <div><div class="eyebrow">Stay</div><h2>住宿</h2></div>
+    </div>
+    <article class="stay">
+      <div class="stay-art">
+        <svg viewBox="0 0 360 110" aria-hidden="true">
+          <g stroke="#1E1A18" stroke-width="2.5" stroke-linejoin="round">
+            <rect x="40" y="36" width="70" height="74" fill="#2F2A5E"/>
+            <rect x="120" y="14" width="90" height="96" fill="#1FA6A3"/>
+            <rect x="220" y="40" width="70" height="70" fill="#2F2A5E"/>
+          </g>
+          <rect x="120" y="6" width="90" height="12" rx="3" fill="#FFC72C" stroke="#1E1A18" stroke-width="2.5"/>
+          <text x="165" y="15.5" font-size="8" fill="#1E1A18" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900">STAY</text>
+          <rect x="128" y="22" width="74" height="6" fill="#9FE3E0" stroke="#1E1A18" stroke-width="1.5"/>
+          <g fill="#FFC72C">
+            <rect x="48" y="46" width="8" height="8"/><rect x="64" y="46" width="8" height="8"/><rect x="80" y="62" width="8" height="8"/><rect x="48" y="78" width="8" height="8"/><rect x="94" y="78" width="8" height="8"/>
+            <rect x="132" y="36" width="10" height="8"/><rect x="150" y="36" width="10" height="8"/><rect x="168" y="52" width="10" height="8"/><rect x="186" y="52" width="10" height="8"/><rect x="132" y="68" width="10" height="8"/><rect x="186" y="84" width="10" height="8"/>
+            <rect x="228" y="50" width="8" height="8"/><rect x="260" y="50" width="8" height="8"/><rect x="244" y="68" width="8" height="8"/><rect x="276" y="84" width="8" height="8"/>
+          </g>
+          <rect x="156" y="92" width="18" height="18" fill="#C8102E" stroke="#1E1A18" stroke-width="2.5"/>
+          <rect x="296" y="70" width="60" height="5" fill="#1E1A18"/>
+          <g transform="translate(300,56)"><rect width="50" height="14" rx="4" fill="#F4EDE0" stroke="#1E1A18" stroke-width="2"/><rect y="9" width="50" height="3" fill="#E0115F"/></g>
+          <g transform="translate(6,80)"><rect width="28" height="20" rx="4" fill="#B5124E" stroke="#1E1A18" stroke-width="2.5"/><text x="14" y="14" font-size="8" fill="#fff" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900">KJ18</text></g>
+        </svg>
+      </div>
+      <div class="stay-body">
+        <h3>住處（Bangsar South）</h3>
+        <div class="en">Bangsar South，Kerinchi 站旁</div>
+        <dl class="kv">
+          <dt>地址</dt><dd>Bangsar South，Kerinchi 站步行約 5 分鐘</dd>
+          <dt>LRT</dt><dd>Kelana Jaya 線 Kerinchi 站約 300 公尺，Universiti 站約 400 公尺</dd>
+          <dt>入住</dt><dd>1/19（二）14:00 起，預計 18:45 到，要先告訴飯店幾點到</dd>
+          <dt>退房</dt><dd>12:00 前。A 1/24 先走，房間給 B 繼續住到 1/26 早上</dd>
+          <dt>B 上班</dt><dd>Kerinchi → Bangsar 兩站約 5 分鐘，出站走 5 分鐘到辦公室；Grab 約 10 分鐘</dd>
+          <dt>去機場</dt><dd>Grab 直接到第一航廈，約 50–60 分鐘</dd>
+          <dt>市中心</dt><dd>LRT 直達茨廠街（Pasar Seni，5 站）、佔美清真寺、甘榜峇魯、KLCC 雙子塔</dd>
+          <dt>附近</dt><dd>Mid Valley 商場、Bangsar Baru 餐廳和夜市都是 Grab 10 分鐘</dd>
+        </dl>
+        <div class="verdict">
+          <div class="ok"><b>可以住。</b>B 上班只要坐兩站，兩個人去機場都是 Grab 直達，舊城和雙子塔一條線直達。</div>
+          <div class="meh"><b>要注意：</b>到武吉免登、亞羅街要轉車或 Grab 約 20 分鐘；Bangsar South 是辦公區，晚上比較安靜，宵夜要叫車去 Bangsar。</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="list">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="6" width="20" height="28" rx="4" fill="#F4EDE0" stroke="#1E1A18" stroke-width="2.5"/><rect x="14" y="2" width="12" height="8" rx="2" fill="#E0115F" stroke="#1E1A18" stroke-width="2.5"/><path d="M14 18 h12 M14 24 h12 M14 30 h8" stroke="#14317A" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <div><div class="eyebrow">Main list</div><h2>主清單：排進行程的店</h2></div>
+    </div>
+    <p class="lead">必吃都排進去了：肉骨茶、mamak 宵夜（1/19）、椰漿飯 nasi lemak（1/20、1/22）、海南茶室咖椰吐司＋半熟蛋＋海南茶（1/21）、叫菜（1/22）、福建麵（1/22）、點心（1/24）。標籤是哪天哪一餐。</p>
+    <div class="places" id="places"></div>
+    <p style="margin-top:12px;font-size:13px;color:var(--ink-2);font-weight:700">營業時間以網路資料整理，出發前用 Google Maps 再確認一次，尤其是週一公休。</p>
+  </div>
+</section>
+
+<section id="options">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12 h20 l-2 20 a3 3 0 0 1 -3 3 h-10 a3 3 0 0 1 -3 -3Z" fill="#F4EDE0" stroke="#1E1A18" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 12 a8 5 0 0 1 16 0" fill="#C98A4B" stroke="#1E1A18" stroke-width="2.5"/><path d="M30 16 a4 4 0 0 1 0 8" fill="none" stroke="#1E1A18" stroke-width="2.5"/></svg>
+      <div><div class="eyebrow">Plan B</div><h2>Plan B 口袋名單</h2></div>
+    </div>
+    <p class="lead">下雨、排太久、或時間多出來的時候用，依區域分組。</p>
+    <div id="options-list"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="plate"><span class="r">KJ18</span><span class="b">KERINCHI</span></span>
+  <p style="margin-top:12px">2027.01.19 – 01.26 · A、B</p>
+</footer>
+
+<script>
+/* 地圖底圖：OpenStreetMap 資料（© OpenStreetMap 貢獻者，ODbL），2026/11/21 用 Overpass API 抓的主要道路、河流、軌道路線，投影成 SVG。要更新就重新產生，不要手改。 */
+var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":6368.331,"road":"M708 106 702 92M514 137 515 131M419 -46 416 -37 406 -22M427 351 430 352M243 394 273 374M810 465 806 456 797 446M797 446 807 457 810 465M797 446 792 441M820 424 824 415M820 427 818 431M795 456 787 462M795 455 810 443M564 -27 561 -24M561 -24 554 -2 553 13M570 -23 559 -27 549 -25M555 -27 562 -27 570 -23M578 -21 591 -19M433 332 432 337M727 346 740 357M412 447 411 453M386 417 375 455M170 248 194 259M117 249 111 251M333 27 344 29M686 230 681 249 685 266 685 273 680 288 667 301 669 316M766 410 760 400 757 390M810 443 818 431M387 -8 395 -14M682 26 666 30M485 16 492 12M502 4 504 2M492 13 486 16M470 48 470 54 466 60 451 66 447 70 443 80 441 88M687 208 691 197M701 164 702 161M693 190 693 193M544 191 541 191M568 207 584 212M514 138 515 147 521 157 519 166M519 114 516 131M516 131 514 138M515 131 519 114M507 30 490 14M17 95 1 95M44 34 55 37 65 47M344 30 332 28M131 34 147 31 171 37M171 37 182 39 193 37M642 265 637 273M632 256 646 266 657 279M57 240 65 241M100 248 71 242M76 263 83 248M83 248 77 264M85 240 83 248M83 248 84 240M78 206 76 192M132 35 125 40M171 39 148 32 132 35M237 31 258 33M728 348 726 346M440 86 446 70 451 66 461 62M314 -23 311 -13 313 -1 320 15 331 26M547 -26 552 -27M537 -20 533 -18M114 335 116 334M240 69 252 57M266 44 259 51M227 83 218 94 205 123M203 128 205 118 217 94M148 466 152 449M90 65 101 63M101 63 112 54M90 66 79 63M101 64 90 66M364 44 361 38 362 31 373 18M189 327 190 327M253 481 253 467 258 457M259 382 256 373M181 433 179 429M225 406 229 411M374 60 381 92M431 -74 425 -70 420 -64 418 -42 411 -30M751 370 748 365M763 404 777 425M584 212 590 215M201 444 197 444M272 -34 263 -33M391 -10 404 -22M569 -23 565 -24M701 168 697 180M22 79 27 46 24 39 13 21 14 8M41 142 25 116M26 116 42 142M45 146 51 156M513 -7 507 -1M-26 365 -7 366 5 360 10 354M11 354 5 361 -6 366 -26 366M19 340 22 336M26 332 49 306M23 337 13 351M46 240 11 236M11 236 47 239M-3 235 -17 233M50 306 27 332M262 219 250 208M251 208 264 219 279 218 294 221M293 222 286 221 276 223M276 223 269 223 262 219M294 221 300 225M232 189 242 199M269 222 264 224M298 193 304 183M264 223 268 222M246 203 251 208M328 333 330 330 329 326 320 321 316 315M332 154 331 161 329 165M246 238 258 228M235 248 228 258M228 258 223 264 217 268 210 269 204 267M328 166 312 175M284 215 269 222M312 174 327 166M427 344 423 347M416 350 409 351M422 347 425 345M419 348 422 347M323 322 329 325 330 328M316 315 316 303M319 295 316 312M311 238 314 242M433 152 428 157M428 157 427 159M427 159 426 167 430 177M428 156 432 152M426 159 428 156M441 88 438 105 439 114M432 152 434 149M438 145 443 139 444 132 437 111 440 86M436 149 433 152M425 168 426 159M393 112 404 128 411 136M348 118 362 124 377 118M521 220 515 219M522 219 533 221M562 242 569 245 575 251 578 259 578 270M533 222 523 221M447 195 444 192M511 214 517 218M505 210 501 207M499 203 502 206M442 189 448 194 457 198 466 200 488 199 499 203M157 443 155 447M72 275 67 286M52 302 68 281M232 190 206 164M204 136 204 152M547 437 557 443M546 438 542 436M526 418 512 395 487 374 476 369 452 366 439 359M542 434 547 437M616 339 608 355M632 279 621 297 618 312M583 467 584 456 581 450M585 455 584 467M593 421 597 418M586 461 582 459M582 459 569 451M583 458 586 460M581 450 576 443M862 33 849 28 837 28M763 33 769 33M796 29 807 25 830 27M780 35 788 33 796 29M787 -11 788 10M792 33 783 36M839 196 838 188M175 390 179 392M385 422 385 417M430 353 427 351M425 345 427 343M440 359 454 365 476 368 488 373 511 393 533 427 542 434M431 340 425 369M390 353 386 353M390 351 392 351M385 352 390 351M345 351 321 350 309 354M683 47 679 45M688 54 695 70M696 75 707 101M694 70 688 54M654 35 652 36M663 32 668 40 679 44M686 49 688 54M660 30 665 28M633 1 656 20M653 34 660 30M656 21 632 1M679 45 668 40 662 32M661 32 654 35M664 30 661 32M651 35 653 34M660 28 663 32M616 58 599 61M630 -1 624 -6M696 26 701 28M595 60 616 56 634 46M-14 95 -23 95M-23 95 -14 95M520 181 522 184M531 188 539 190M531 188 522 186M519 167 520 157 515 147 514 139M557 457 543 461 537 468 542 503 541 510M531 518 538 511 540 505 535 476 536 467 541 461 566 452 583 438M654 250 652 253M688 208 658 247M689 206 688 208M650 254 652 251M24 66 22 90M261 385 262 387M702 161 705 151M623 -7 631 -1M576 -21 570 -23M828 409 831 406M223 329 219 329M207 267 217 267 223 263 227 257M198 262 175 252M79 209 82 223M220 268 210 269 198 264M539 190 544 191M539 190 531 188M607 230 623 247M590 215 584 213M402 351 405 350M406 352 402 352M405 350 419 348M397 391 387 409M398 385 392 366M387 409 397 391M259 381 259 382M260 385 259 382M259 434 261 431M229 329 237 333M114 335 114 336M114 336 113 336M113 336 114 335M424 409 422 423M131 226 125 221M182 434 181 433M323 21 314 4 310 -14M332 28 331 27M331 26 333 27M252 58 240 70M203 152 203 136M204 156 205 160M307 236 303 231M299 226 293 222M182 434 181 433M180 432 177 427M178 427 176 424M175 422 174 416M145 239 134 242M126 220 143 235 159 242M114 212 114 211M125 221 124 220M125 219 126 220M146 -66 198 -49 221 -36 246 -34M66 173 74 180 76 192M51 156 52 158M76 192 78 199M53 159 57 165M64 47 57 39 46 35M79 63 76 62M78 62 80 63M80 63 90 65M112 54 101 64M112 54 123 40 131 34M711 137 708 145M705 151 710 136M708 145 705 154M389 -9 391 -10M506 0 509 -4M504 2 506 0M509 -3 507 -1M502 4 492 13M740 357 728 348M749 364 753 374M724 344 704 325M726 346 724 344M740 357 749 364M748 365 740 357M506 -1 514 -10M837 25 845 25 856 29M830 27 837 25M817 28 805 27M788 36 788 44M787 36 787 32M787 30 787 28M408 464 409 457M404 -19 401 -17M560 -30 563 -35 564 -52 576 -83M772 282 799 266M781 277 768 286M691 198 689 206M691 197 692 192M518 -12 516 -10M518 -12 528 -17M76 192 73 180 66 174M71 241 100 247M55 241 48 240M50 157 45 148M494 -35 505 -24M515 -26 518 -30M514 -26 515 -26M515 -25 511 -21M528 -17 531 -18M533 -18 531 -18M538 -21 544 -24M558 -26 560 -30M563 -29 564 -27M557 -26 546 -23M518 -13 527 -17M564 -27 568 -25M392 319 394 317M386 348 389 355M384 347 384 342 387 325 392 319M605 355 607 352M604 358 605 355M599 302 601 303M602 304 599 303M577 269 577 259 574 251 566 245 554 240M664 287 656 279M705 325 724 343M602 350 603 348M604 350 602 353M617 308 621 295M597 361 573 400 559 416M608 355 606 358M669 316 670 330 666 342M677 291 680 287 684 272 680 248 686 229M584 379 602 347 621 332 641 305 664 291 680 271 681 262 676 247 678 236 682 222 694 210 695 202M810 443 795 456M831 406 829 409M831 406 841 390M842 391 831 406M13 14 15 22 25 39 27 46M37 -10 35 -8M35 -9 37 -11M37 -11 44 -19 45 -28M261 -34 267 -35M246 -34 255 -34M255 -33 246 -33M246 -33 221 -36 198 -48 146 -65M214 32 204 36M536 453 542 440 555 419M561 446 564 448M564 448 559 446M571 451 583 458M697 180 695 188 697 202 696 209 685 219 677 245 682 262 680 271 664 292 641 306 623 332 603 347 594 364M546 -23 540 -21M166 434 190 421M310 353 321 350 338 350M398 385 398 390M623 248 608 233M658 246 687 208M-16 233 -8 234M190 328 184 328M219 329 223 329M190 327 219 329M219 329 190 328M666 342 669 329 668 316M666 342 664 347M663 347 666 342M698 176 700 169M425 369 424 375M606 361 609 377M652 364 659 354M634 389 619 408 612 413M480 6 503 25M709 320 692 323M756 294 804 263 806 259 805 254M603 413 607 405M692 323 678 328 674 335M820 219 800 228 797 231 806 260M799 242 796 233 799 227 832 213M48 -41 45 -20 40 -13M203 34 214 31M193 39 182 40 171 39M232 418 232 420M231 416 231 421M225 440 220 444M220 444 218 443M197 444 192 444M187 438 184 436M579 390 564 409M281 23 292 12M292 13 284 21M206 269 199 265M162 384 145 368M213 408 235 398M126 328 146 325M229 430 226 440M231 421 231 426M788 -29 788 -30M227 408 229 411M224 403 225 405M222 400 223 403M224 403 225 405M20 93 21 82M540 -21 538 -20M519 -13 517 -11M519 166 518 171M518 171 520 181M553 13 553 -2 557 -16M559 -25 558 -26M557 -16 558 -20M561 -24 559 -25M553 14 553 17M221 446 222 444 224 445M304 -45 289 -37M173 390 166 387M169 387 170 388M221 398 222 398M221 398 222 400M210 388 220 397M93 185 99 194M705 154 695 183M392 364 391 362M391 362 388 355M391 362 393 366M393 366 394 370M388 355 386 350M386 350 385 348M389 355 391 362M216 443 199 443M214 444 210 444M273 374 289 365M289 365 297 360M268 403 263 392M261 431 269 414 268 403M262 430 258 440M269 416 262 430M260 450 260 452M513 37 517 61M426 359 428 349 425 341M426 339 431 333M405 -23 410 -31M410 -31 417 -41 419 -63 424 -70 431 -74M404 -22 391 -9M411 -30 404 -22M515 -11 518 -12M516 -10 509 -3M644 262 650 254M633 277 642 265M637 273 632 279M737 308 732 309M823 254 820 256M818 256 822 254M806 260 803 264 773 283 757 295M751 299 745 305 737 308M736 307 748 301M805 254 802 249M835 213 829 215M759 293 772 282M700 321 712 317M674 335 674 346 672 351 668 354 647 359 639 370 627 380M607 369 605 363M396 351 402 351M846 246 823 254M825 252 846 245M619 385 614 390 609 402M626 380 635 374 647 359 668 353 671 351 674 345 674 329M585 431 580 436M580 436 585 431M580 436 576 443M576 443 581 449M576 443 576 440 580 436M787 26 787 16M786 462 795 455M818 431 820 424M818 431 810 443M582 385 570 402M788 436 797 446M784 431 788 436M177 398 180 393M177 396 178 395M204 386 210 388M185 387 192 384M180 393 183 390M183 390 185 387M194 384 204 386M470 39 470 48M470 48 469 40M486 16 476 23 471 31M473 25 485 16M531 -18 533 -19M531 -18 529 -17M529 -17 518 -12M531 -17 525 -15M533 -18 531 -17M518 171 518 169M519 181 518 171M427 343 431 333M432 311 438 303M533 195 533 205M143 365 162 383 168 387M140 362 117 340M-26 366 -28 365M-34 364 -26 365M176 400 177 398M120 217 116 213M123 219 114 212M318 317 323 322M391 321 388 325 384 342 385 347M432 337 431 340M259 382 261 385M174 409 175 405M422 417 422 416M431 329 431 316M473 281 485 276 502 262 510 246M532 191 532 190M531 227 525 237 512 243 504 262 486 276M433 332 427 344M518 169 519 167M699 84 698 81M697 78 694 70M116 213 114 212M517 61 526 84 525 93M320 275 319 295M199 37 198 38M620 405 631 391M662 350 650 368M574 395 582 383M286 -36 281 -35M499 -30 493 -35M167 248 155 241 145 239M141 363 140 362M141 364 141 363M409 -30 415 -38 417 -44M225 440 224 445M191 441 187 438M142 365 141 364M585 431 590 425M674 326 675 321 681 318 700 321M607 405 613 389 626 380M524 186 531 188M522 186 519 181M759 293 751 299M750 299 759 293M600 416 603 413M795 125 800 88 787 44 786 -13 788 -29 793 -43M788 32 788 36M251 358 251 359M245 345 240 337M305 357 282 370M556 197 559 200M544 191 553 195M536 -21 538 -21M533 -19 536 -21M644 263 642 265M642 265 644 262M344 120 339 122M363 124 359 124 350 119 344 120M722 315 719 316M732 308 736 307M51 159 50 157M66 174 51 159M534 188 534 190M517 -12 518 -13M509 -20 510 -18M509 -20 511 -22M517 -12 517 -11M509 -4 515 -11M787 46 787 36M571 400 574 395M568 403 571 400M557 416 568 403M686 229 686 227M686 227 686 225M668 316 666 302 669 298 677 291M687 227 686 230M635 386 634 389M636 384 635 386M637 382 636 384M640 379 637 382M643 376 640 379M648 370 647 372M650 368 648 370M647 372 643 376M664 347 662 350M638 377 641 374M636 381 638 377M659 354 662 350M650 366 652 364M645 371 650 366M641 374 645 371M631 391 632 388M632 388 635 383M635 383 636 381M558 457 557 457M612 413 600 420 575 447 558 457M662 350 663 347M652 251 654 249M654 249 658 246M550 193 546 192M594 364 589 371M560 415 558 416M558 416 556 420M564 409 560 415M567 406 564 409M570 402 567 406M583 382 582 385M589 371 583 382M623 247 632 256M590 215 607 230M580 386 582 383M582 383 584 379M557 416 578 387 585 374M559 200 560 201M559 201 556 197M556 197 553 195M584 213 571 208M553 195 550 193M546 192 544 191M628 53 626 54M639 45 628 53M652 36 639 45M840 211 835 213M843 209 840 211M832 213 835 212M801 245 799 242M829 215 820 219M652 253 650 254M650 254 644 263M787 -13 787 -11M787 -17 787 -13M787 -19 787 -17M790 -34 787 -19M840 195 841 200M839 184 840 195M843 168 839 184M841 200 839 196M713 319 709 320M716 317 713 319M719 316 716 317M727 312 722 315M732 309 729 311M729 311 727 312M750 299 756 294M757 295 751 299M839 183 841 172M577 273 577 269M583 290 579 282 577 273M593 300 590 298M596 302 595 301M374 457 369 469M369 467 374 457M712 317 715 315M715 315 718 314M718 314 721 312M729 309 732 308M725 310 729 309M721 312 725 310M820 256 797 268M571 400 580 386M582 385 579 390M605 348 604 350M824 415 828 409M835 212 843 209M838 188 839 183M548 439 546 438M547 433 543 440M551 427 547 433M557 419 551 427M771 34 780 35M750 33 763 33M717 36 729 37 750 33M708 31 710 33M707 31 708 31M701 28 704 29M690 25 696 26M704 29 707 31M684 24 690 25M681 24 684 24M665 28 681 24M767 35 761 34M761 34 747 35 727 39 714 37M783 36 767 35M793 32 792 33M805 27 793 32M689 27 682 26M697 29 693 27M700 30 697 29M704 32 700 30M707 34 704 32M709 35 707 34M602 225 590 215M92 187 89 183 83 181M22 108 26 116M22 110 21 99M787 32 787 30M786 -22 788 -29M786 -14 786 -22M786 -8 786 -14M787 14 787 12M571 208 559 201M512 -16 514 -15M515 -14 517 -12M510 -18 512 -16M507 -22 509 -20M515 -26 515 -25M559 446 548 439M631 -1 633 1M613 -14 619 -10M610 -15 613 -14M624 -6 622 -7M601 -17 598 -17M604 -16 601 -17M606 -16 604 -16M612 -13 606 -16M615 -12 612 -13M618 -10 615 -12M574 -21 569 -23M576 -21 574 -21M525 -15 519 -13M549 -25 542 -22M564 -37 563 -29M564 -43 564 -37M570 -23 578 -21M573 -23 577 -22M565 -41 564 -37M510 -17 510 -18M510 -18 509 -18M514 -13 510 -17M516 -11 514 -13M509 -18 506 -22M503 -25 499 -30M506 -22 503 -25M493 -35 482 -45M519 -33 518 -34M518 -34 518 -39M513 -24 514 -26M505 -24 507 -22M514 -15 515 -14M488 -40 494 -35M570 -24 572 -23M568 -25 570 -24M591 -19 592 -19M592 -19 610 -15M544 -24 549 -26M507 -1 506 0M622 -7 618 -10M589 -19 576 -21M592 -18 589 -19M598 -17 594 -18M471 0 463 -7 457 -19 443 -34M504 3 502 4M-45 363 -34 364M-34 365 -49 363M-28 365 -34 365M511 -22 513 -24M518 -41 518 -40M518 -40 519 -31M518 -39 517 -41M304 183 308 178M308 178 312 174M312 175 302 187M210 444 201 444M221 446 214 444M199 443 194 444 191 441M165 386 162 384M166 387 165 386M192 444 190 441M167 327 159 327M176 327 173 327M184 328 176 327M180 327 182 327M171 326 172 326M169 326 171 326M182 327 188 327M160 326 165 326M165 326 167 326M173 327 167 327M172 326 180 327M22 99 22 105M22 91 22 99M837 28 826 30 817 28M464 285 467 284M531 226 532 214M527 235 530 229M524 237 527 235M515 240 522 238M510 246 512 242M512 242 515 240M532 214 533 202 532 191M517 -11 516 -11M532 223 531 227M532 219 532 223M533 205 533 211M533 211 532 219M483 278 480 279M486 276 483 278M480 279 464 286 448 297M254 369 252 365M250 357 251 358M247 349 249 353M246 345 247 347M245 342 246 345M244 341 245 342M249 353 250 357M81 224 78 206M84 240 81 224M82 223 85 240M223 400 224 403M218 443 216 443M177 398 177 396M175 418 174 413M-17 233 -36 231M8 236 -3 235M11 236 8 236M192 384 194 384M-34 231 -16 233M8 235 11 236M-3 234 8 235M-42 230 -39 230M-39 230 -34 231M425 166 424 155M425 168 425 166M428 174 426 170M444 192 430 178M420 149 419 147M419 147 414 140M422 153 420 149M424 155 422 153M401 127 400 125M414 140 401 127M634 46 637 44M637 44 651 35M59 167 66 173M47 239 48 239M71 242 59 241M53 240 57 240M50 239 53 240M48 239 50 239M188 327 189 327M517 218 522 219M506 210 511 214M523 96 525 85 520 71M523 97 523 96M519 114 523 97M400 125 397 120M420 147 427 160 428 172 436 183M216 270 215 270M220 268 218 269M210 270 209 270M462 61 468 56 470 48M471 28 473 25M469 40 471 28M461 62 462 61M492 12 502 4M294 204 294 202M284 214 291 209 294 204M274 220 284 214M258 228 264 223M236 246 241 242M227 257 233 248M159 242 170 248M150 239 159 242M100 247 113 250 123 245M130 242 138 240M710 124 711 137M688 54 685 49M679 44 685 47M331 131 331 140M488 200 487 200M487 200 483 200M497 203 488 200M515 219 510 215M547 231 543 225 533 222M483 200 478 200M-37 95 -44 96M437 147 438 145M434 149 437 147M454 198 447 195M478 200 464 201 454 198M440 118 446 130M446 130 443 141 436 149M-40 95 -28 95M502 206 506 210M433 180 442 189M430 177 433 180M553 195 556 197M533 221 541 223 546 228M46 35 40 33M40 32 44 34M42 142 45 146M471 31 470 39M384 98 393 112M204 36 199 37M197 36 198 35M193 37 197 36M100 198 96 192M120 215 121 216M121 216 125 219M115 210 116 212M114 210 115 210M110 206 113 209M101 198 102 199M102 199 105 203M91 183 93 185M87 180 91 183M85 180 87 180M79 178 85 180M68 174 79 178M105 203 107 204M107 204 109 205M116 212 120 215M553 16 553 13M439 114 440 118M83 181 78 180M94 189 92 187M96 192 94 189M101 201 100 198M103 202 101 201M17 94 20 93M558 -20 559 -25M65 241 71 241M113 209 114 210M251 360 250 359M252 235 239 244M264 224 252 235M114 336 116 338M116 338 114 336M117 340 116 338M138 360 140 362M140 362 143 365M116 338 138 360M145 368 142 365M231 426 230 428M231 416 232 418M225 405 227 408M229 411 231 416M25 116 22 110M184 436 182 434M190 441 187 438M553 13 553 14M388 107 381 95M394 115 388 107M174 413 174 411M175 421 175 418M176 424 175 421M177 425 175 423M175 423 175 422M181 433 180 432M45 -39 45 -48M45 -28 45 -34M27 -3 35 -9M52 304 50 306M58 297 53 302M74 271 72 275M77 264 74 271M632 1 630 -1M116 334 114 336M563 -34 565 -52M268 222 274 220M199 262 207 267M165 248 163 247M176 254 165 248M178 255 176 254M163 247 153 242M172 251 167 248M175 252 172 251M123 245 125 244M125 244 130 242M49 306 52 302M22 336 26 332M17 342 19 340M15 345 17 342M13 349 15 345M12 351 13 349M10 354 12 351M13 351 11 354M27 332 23 337M53 302 52 304M70 279 71 276M68 281 70 279M71 276 76 263M19 1 27 -3M15 6 19 1M35 -8 19 2M368 352 361 352M370 352 368 352M376 352 370 352M409 351 406 352M433 331 433 332M208 165 217 175M206 164 203 155M203 153 203 152M204 152 204 156M21 93 21 87M21 99 21 93M15 7 13 14M236 333 233 332M237 334 236 333M233 332 223 329M237 333 239 335M239 335 244 341M223 329 229 329M157 326 160 326M154 326 157 326M146 325 154 326M125 328 126 328M122 329 125 328M120 330 122 329M116 334 120 330M148 326 127 328M159 327 157 327M295 199 298 193M294 202 295 199M217 175 232 189M304 230 309 236M303 231 299 226M204 267 202 265M254 370 254 369M258 379 259 381M309 236 311 238M262 387 264 391M107 250 100 248M111 251 107 250M134 242 125 244 117 249M118 332 116 334M119 332 118 332M122 329 119 332M267 400 268 402M268 402 270 408 269 416M436 -42 458 -20 465 -6 474 2M523 221 521 220M109 205 110 206M260 448 260 450M258 440 260 448M260 452 259 454M259 454 254 467 253 481M319 281 319 274M190 421 193 419M152 449 154 447M154 447 159 440M195 417 200 414M193 419 195 417M192 420 190 422M236 399 196 418M126 328 122 329M152 452 148 466M164 437 161 439M190 422 164 437M510 215 505 210M501 207 498 204M263 -33 255 -33M396 119 395 116M429 176 428 174M430 178 429 176M426 170 425 168M374 457 378 445M252 57 258 51M259 51 252 58M302 357 310 353M297 360 302 357M235 398 243 394M395 116 394 115M205 127 204 136M205 123 205 127M220 89 240 69M229 80 227 83M157 327 148 326M382 95 384 98M342 350 352 350M338 350 342 350M352 350 375 351M282 370 275 374M377 118 369 122M397 391 398 385M331 145 332 147M331 140 331 145M198 38 193 39M198 35 203 34M125 40 123 42M120 45 112 54M398 390 397 391M398 382 398 385M398 380 398 382M394 370 398 380M276 -34 272 -34M289 -37 286 -36M392 320 391 321M267 -35 270 -35M280 -38 288 -40M270 -35 272 -36M272 -36 276 -37M276 -37 279 -38M296 10 299 7M385 348 384 347M386 347 386 348M385 347 386 347M387 409 386 417M208 410 213 408M161 438 166 434M385 417 387 409M378 445 385 422M-39 231 -42 231M-36 231 -39 231M510 31 511 33M310 -14 314 -26M214 31 231 30M239 244 235 248M103 203 103 202M105 204 103 203M14 8 15 6M295 204 294 206M297 198 295 204M297 196 297 198M302 187 297 196M289 212 286 214M294 206 290 211M456 291 459 288M438 303 450 295M431 316 432 311M431 333 431 329M524 98 519 114M513 42 510 34M520 71 517 63M785 434 784 433M792 441 785 434M346 119 348 118M621 295 629 282M546 228 552 238 562 242M542 436 539 434M604 414 600 418M600 418 595 423M595 423 591 426M591 426 585 431M597 418 600 416M590 425 593 421M609 395 609 390M609 400 607 408M607 371 607 369M608 374 607 371M608 379 608 376M608 385 608 379M608 376 608 374M607 345 605 348M559 416 557 419M599 357 597 361M600 355 599 357M601 354 600 355M602 353 601 354M564 448 571 451M424 375 425 381M569 451 564 448M445 299 434 309 432 323M448 297 445 299M537 452 534 469M451 294 456 291M450 295 451 294M709 107 710 116M707 101 707 103M707 103 709 107M467 284 473 281M459 288 464 285M692 190 693 187M692 192 692 190M530 229 531 226M522 238 524 237M578 270 578 273M578 273 582 286M699 170 701 165M700 169 702 163M696 178 699 170M693 187 696 178M592 298 593 299M590 296 591 297M591 297 592 298M593 299 599 302M589 297 583 290M590 298 589 297M595 301 593 300M599 303 596 302M605 305 602 304M605 363 604 361M604 360 604 358M609 390 609 388M609 381 609 384M606 358 606 360M617 334 616 337M159 440 161 438M430 352 440 359M774 421 766 410M609 377 609 379M530 425 526 418M536 432 530 425M753 375 751 370M756 386 753 377M607 408 604 414M675 296 684 304M671 292 675 296M657 279 663 285M780 427 784 431M755 380 763 404M754 376 754 379M754 379 755 380M753 374 754 376M604 228 602 225M656 279 645 266 631 256M410 460 410 462M411 456 410 460M411 453 411 455M422 423 421 425M421 422 422 417M409 457 412 444 421 422M420 428 414 442M426 397 425 404M425 381 426 397M422 416 426 398 424 386M425 406 424 409M425 404 425 406M421 426 420 428M421 425 421 426M414 442 412 447M658 247 656 249M432 323 433 331M411 455 411 456M777 426 774 421M779 428 777 426M631 256 623 248M616 320 616 317M616 317 616 315M606 343 616 327M603 348 606 343M543 440 541 444M555 419 557 416M585 374 602 350M533 464 536 453M539 434 536 432M709 109 708 106M709 117 709 109M709 121 709 117M710 136 709 121M258 51 264 45M609 379 609 381M308 236 307 236M300 225 304 230M406 -22 404 -19M397 -16 409 -30M373 18 385 -5M386 -5 378 9M284 21 282 23M378 12 377 14M362 38 363 41M377 14 363 29 362 38M363 41 374 60M506 0 505 2M414 138 417 141M498 204 497 203M757 390 756 386M174 411 174 409M777 425 780 427M140 242 137 242M147 241 144 241M142 239 150 239M511 -21 510 -18M805 452 802 455 798 450 802 447 805 452M667 273 634 319 629 322 616 323 604 341M57 165 59 167M52 158 53 159M25 61 24 66M27 46 25 61M-9 94 7 94M178 395 178 392M425 341 426 339M423 347 421 348M250 358 250 357M503 25 510 31M223 403 224 403M177 427 177 425M179 429 178 427M508 389 532 424M199 443 197 444M788 25 787 26M114 211 105 204M791 58 788 50M792 61 791 58M794 66 792 61M787 16 787 14M788 16 788 21M557 443 561 446M829 409 823 418 820 427M788 25 788 32M798 -49 792 -39M792 -39 790 -34M518 -30 519 -33M519 -31 519 -30M519 -30 515 -26M517 -11 516 -10M396 -15 397 -16M821 -120 815 -90 804 -62 790 -36 788 -24 788 45 801 88 794 139M528 420 507 390 488 374 476 369M-83 76 -77 74 -73 68 -72 40 -67 34 -52 33 -38 36 -23 28 -12 33 0 33M527 -17 531 -18M238 335 237 334M167 326 169 326M698 81 697 78M695 70 696 75M685 49 683 47M685 47 686 49M480 -47 488 -40M285 215 284 215M286 214 285 215M241 242 246 238M200 414 208 410M196 418 192 420M100 196 101 198M99 194 100 196M175 405 175 403M175 403 175 402M178 392 173 390M522 184 524 186M666 30 664 30M658 25 660 28M656 20 658 25M658 25 656 21M659 26 658 25M662 32 659 26M693 27 689 27M257 375 258 377M256 373 257 375M258 377 258 379M262 390 260 385M263 392 262 390M76 62 70 55M0 33 3 32M232 420 231 426M250 359 250 358M252 363 253 364M695 202 692 194 698 176M588 295 590 296M748 301 750 299M789 273 786 274M794 270 789 273M316 312 318 317M695 183 694 187M693 193 691 198M694 187 693 190M392 366 392 364M234 30 237 31M231 30 234 30M583 451 585 455M581 449 583 451M397 120 396 119M65 47 73 58M73 58 75 59M75 59 78 62M364 45 364 44M366 47 364 45M371 55 366 47M381 95 377 75 371 55M209 270 206 269M213 270 210 270M215 270 213 270M144 241 143 241M149 241 147 241M153 242 149 241M140 241 140 242M143 241 140 241M802 249 801 245M816 257 818 256M339 122 336 124M194 259 198 261M138 240 142 239M229 257 228 259M228 259 221 267M221 267 220 268M290 211 289 212M217 94 220 89M39 -12 37 -10M330 26 323 21M292 12 296 10M378 9 378 12M391 -9 386 -5M392 -9 390 -8M203 155 203 153M553 -27 555 -27M549 -26 553 -27M556 -28 558 -29M552 -27 556 -28M544 -24 547 -26M205 160 208 165M565 -24 563 -25M240 199 232 190M250 208 244 202M242 199 246 203M608 233 604 228M560 201 568 207M682 303 676 298M676 298 669 291M669 291 666 288M161 439 157 443M259 455 259 453M259 453 260 450M258 457 259 455M48 240 46 240M59 241 55 241M123 42 122 43M122 43 120 45M401 -17 397 -13M397 -13 392 -9M788 23 788 25M788 21 788 23M788 11 788 12M787 12 787 10M787 10 786 -8M788 12 788 16M788 10 788 11M511 33 513 37M225 405 225 406M474 2 476 3M476 3 479 5M220 397 221 398M222 398 223 400M525 95 524 98M525 93 525 95M392 351 396 351M426 361 426 360M425 366 426 361M426 360 426 359M424 384 425 366M437 -40 435 -41M443 -34 437 -40M514 139 514 137M724 343 727 346M629 282 632 277M656 249 654 250M510 34 507 30M22 70 23 62M21 82 21 79M22 75 22 70M127 328 126 328M385 355 377 355M7 94 17 94M515 58 515 55M517 63 516 59M516 59 515 58M822 254 825 252M490 14 471 0M541 191 539 190M617 333 617 334M616 337 616 339M351 351 349 351M616 315 617 311M617 311 617 308M710 116 710 124M193 262 182 257M198 264 197 264M197 264 193 262M198 265 197 264M199 263 198 262M198 261 199 262M616 327 616 320M609 388 608 385M613 337 607 345M197 264 193 262M182 257 178 255M247 349 245 345M199 265 198 265M218 269 216 270M67 286 58 297M339 122 344 120M218 31 214 32M316 303 319 292 319 281M331 27 330 26M355 352 351 351M375 351 385 352M68 53 64 47M19 2 15 7M618 312 618 327M385 -5 389 -9M626 54 616 58M411 136 414 138M417 141 420 147M-35 95 -37 95M-28 95 -35 95M1 95 -9 95M666 288 664 287M663 285 671 292M694 316 682 303M684 304 695 316M704 325 694 316M698 318 705 325M577 -22 578 -21M70 55 68 53M786 274 781 277M619 -10 623 -7M256 372 256 373M256 373 254 370M260 450 258 440 259 434M788 50 787 46M560 -30 563 -29M330 162 333 155 332 128 334 125 339 122M327 166 330 162M788 44 789 47M789 47 790 49M123 219 122 219M124 220 123 219M122 219 120 217M247 347 247 349M618 327 618 329M377 354 391 356 402 354M402 355 385 355M434 356 420 350 402 355M402 354 421 350 434 355M230 428 229 430M251 359 252 363M226 440 225 440M168 387 169 387M174 416 174 413M332 147 332 154M479 5 480 6M369 122 363 124M78 199 79 209M385 353 376 352M179 392 185 387M505 2 504 3M175 402 176 400M275 374 236 399M336 124 331 131M329 165 328 166M769 33 771 34M788 -30 797 -49M531 189 532 187M533 191 532 190M534 187 534 188M532 187 534 187M532 190 531 189M534 190 533 191M533 191 533 195M731 203 728 207 723 207M757 163 748 164 745 168 731 203M722 207 728 207 731 203M612 327 616 323 629 322 632 320 666 273M361 352 355 352M386 353 385 353M402 352 390 353M515 55 513 42M253 364 256 372M252 364 251 360M252 365 252 364M787 28 787 26M264 391 267 400M223 447 222 447M224 445 223 447M222 447 221 446M559 -25 557 -26M701 165 701 164M594 -18 592 -18M542 -22 540 -21M723 207 712 204 707 205 697 214M672 265 667 273M697 214 689 224 678 256M604 341 552 421M552 421 547 428 541 429 533 426 528 420M438 358 434 356M326 335 328 333M554 240 547 231M297 9 292 13M240 70 229 80M203 136 203 128M784 433 779 428M248 353 247 349M250 357 248 353M240 337 238 335M170 388 175 390M495 379 508 389M476 368 485 371 495 379M476 369 466 368M463 367 476 368M434 355 447 363 456 366M466 368 450 365 438 358M255 -34 261 -34M632 277 633 277M395 -14 396 -15M424 386 424 384M582 286 588 295M314 -26 317 -34M244 202 240 199M674 329 674 326M799 266 816 257M797 268 794 270M627 380 619 385M233 248 236 246M710 33 717 36M714 37 709 35M309 354 305 357M349 351 345 351M421 348 416 350M155 447 152 452M381 92 382 95M280 -37 288 -38M279 -38 280 -38M276 -37 280 -37M280 -35 276 -34M281 -35 280 -35M288 -38 310 -49 317 -55M794 139 790 153 786 158 779 162M779 162 757 163M456 366 463 367M532 424 537 427 541 428 550 422M550 422 562 404M562 404 596 355 612 327M700 210 708 204 722 207M731 203 746 166 750 163 766 162M766 162 781 160 788 155 792 145 795 125M40 -13 39 -12M22 90 22 91M22 105 22 108M45 148 41 142M21 87 22 79M45 -34 45 -39M515 -10 513 -7M516 -10 515 -10M583 438 600 419 612 412M612 412 620 405M344 120 346 119M375 455 374 457M695 316 698 318M599 61 596 62M572 -23 573 -23M753 377 753 375M538 -20 537 -20M540 -21 537 -20M-8 234 -3 234M702 92 701 89M701 89 699 84M604 361 604 360M606 360 606 361M404 -22 405 -23M505 0 506 -1M539 447 537 452M541 444 539 447M-14 95 -9 94M-28 95 -23 95M-9 95 -14 95M-23 95 -28 95M677 256 689 222 700 210M666 273 677 256M678 256 672 265M16 32 11 30 2 34 -10 34 -23 29 -37 37 -50 34 -67 34 -71 41 -72 68 -76 73 -84 77","river":"M519 63 527 86 523 107 522 118 525 125 532 132 533 143M866 276 861 267 852 260 815 254 770 280 750 297 740 309 725 317 679 329 672 342M487 272 459 285 432 305 419 310 406 317 401 324 400 338 410 381 411 395 406 419 406 435 401 450 387 465 384 472 385 487 384 509 381 523 376 531M154 195 146 195 137 209 127 216M672 342 653 350 642 358 634 360 625 361 615 356 603 357 588 376 586 384 595 416 571 440 556 453 548 462 525 474 513 477 433 479 392 460M821 429 827 413 844 397 856 394 858 390 856 376 862 345 862 326 867 297 866 276M115 251 114 259 109 267 103 286 106 293 97 331 101 341 137 370 145 411 140 420 145 432M533 143 530 159 532 175 529 190 530 205 526 232 522 237 510 241 502 260 487 272M521 19 522 25M474 -532 472 -530 468 -528 463 -519 458 -514 454 -506 454 -497 428 -470 437 -444 437 -424 433 -414 424 -409 425 -402 409 -388 409 -373 410 -368 434 -364 439 -355 439 -325 446 -314 449 -280 435 -241 411 -217 407 -203 418 -188 424 -173 424 -166 434 -129 431 -90 433 -80 432 -73 435 -64 439 -61 445 -60 455 -52 475 -39 474 -23 479 -11 481 2 492 8 503 1M79 86 83 87 86 99 81 123 63 150 48 159 35 170 35 185 32 208 29 225 22 241 -12 285 -22 300 -36 301 -58 313 -62 327 -66 331 -68 340 -88 351 -97 368 -110 376 -127 377 -141 373 -155 373 -185 360 -210 328 -227 312 -234 301 -249 300 -258 291 -278 286M252 -13 251 -20 252 -38M252 -38 256 -56M235 36 234 32M332 334 336 337 347 339 369 349 380 349 389 347 403 347M884 -417 883 -415 886 -412 886 -404 876 -399 878 -396 886 -395 890 -384 887 -362 881 -349 883 -343 891 -343 895 -335 882 -324 877 -309 887 -301 896 -289 899 -277 903 -273 905 -260 908 -256 918 -249 919 -239 922 -236 921 -228 930 -219 936 -207 956 -174 956 -117 949 -88 928 -59 924 -50 919 -17 910 -4 900 1 892 11 871 8 861 13 852 13 840 26 827 29 805 26 781 35 753 33 725 38 716 36 704 31M443 150 447 154 450 161 456 165 461 176 468 185 472 196M704 31 696 28M696 28 680 25 667 28 651 36 622 55 593 63 574 82 572 90 563 107 542 120 541 127M503 1 506 1M506 1 513 6 519 15M541 127 539 133M539 133 533 143M568 -117 564 -98 565 -75 556 -53 547 -45 535 -42 528 -36 532 -22 532 -10 530 -3 519 10 519 15 521 19M522 25 520 35 516 44 516 53 519 63M234 32 239 1 243 -4M144 442 142 452 145 464 144 466M330 330 332 333M120 240 120 246 116 248 115 251M127 216 121 225 120 240M250 -38 252 -38M243 -4 249 -5 251 -10M251 -10 252 -13M472 196 472 203M463 257 453 278 458 282 459 285M146 433 144 442M145 432 146 433M332 333 332 334M329 329 330 330","rail":{"#e0115f":"M807 -65 795 -42 788 -18M788 -18 789 27 787 32 783 33 762 31 727 37 721 36M721 36 717 35M717 35 714 34M714 34 707 35M707 35 702 40 701 48M701 48 700 57 696 62 679 64M679 64 667 63 653 69 631 69 627 67 621 58 617 56 609 55 599 58 577 80 564 107 550 116 548 124 534 142 531 158M531 158 534 173M534 173 534 178M534 178 532 185M532 185 525 202 496 217 482 226M482 226 471 232M471 232 458 242 443 259 433 266 425 276 418 291 395 316 391 324M391 324 389 329M389 329 387 334M387 334 385 345 381 349 376 350 364 347M364 347 355 347M355 347 343 352 321 353M321 353 315 354M315 354 303 361 295 377M295 377 289 391 285 396 243 422 219 421 189 416 176 417M176 417 154 420M154 420 101 425 83 423 57 407 22 382 -36 369M-36 369 -60 364M-60 363 22 382 57 407 84 423 101 425 154 419M154 419 188 415 219 421 243 422 285 396 295 377M295 377 303 359 315 353M315 353 321 353M321 353 344 352 355 347M355 347 364 347M364 347 376 350 382 349 385 345 389 329M389 329 391 324M391 324 395 317 418 291 426 276 433 265 442 259 458 242 471 231M471 231 482 226M482 226 525 202 532 185M532 185 533 178M533 178 533 173M533 173 532 165M532 165 531 158M531 158 535 141 542 129 547 124 550 116 555 113M555 113 563 107 577 80 591 64 602 56 609 55 617 56 622 58 627 67 631 68 656 68 667 62 679 63M679 63 696 61 699 56 701 48M701 48 702 39M702 39 706 35M706 35 712 33M712 33 717 34M717 34 722 35M722 35 729 36M729 36 762 31 783 33 787 31 789 26 788 -18M788 -18 794 -41 807 -65","#7dba00":"M486 238 489 242M489 242 498 254M498 254 502 253M502 253 504 247M504 247 505 244M505 244 510 237 523 233 526 213M526 213 542 194 549 192 568 206 581 210 587 209 595 199 598 190 603 185 617 175 639 168 640 164 637 154M637 154 636 150M636 150 633 140 634 131 630 124M630 124 629 121M629 121 623 110 595 90M595 90 594 88M594 88 593 87M593 87 589 79 582 74M582 74 580 73M580 73 558 69M558 69 555 68M555 68 546 66 544 62 550 48 553 -1 558 -21 557 -24 554 -25 540 -21M540 -21 536 -20M540 -21 554 -26 557 -24 559 -21 553 -1 550 48 544 62 546 66 555 68M555 68 558 68M558 68 580 73M580 73 582 74M582 74 590 80 594 87M594 87 595 90M595 90 599 94 607 98 623 110 630 120M630 120 631 124M631 124 634 130 633 140 636 150M636 150 638 154M638 154 640 164 639 168 617 175 602 187 598 191 595 200 587 210 581 210 568 206 549 192 543 194 526 213M526 213 524 233 520 235 510 238 505 244M505 244 504 247M502 253 504 247M498 254 502 253M489 242 498 254","#ff0000":"M387 348 399 377 400 388 398 396 388 415 373 467 367 493 370 511 368 518 361 524 269 557M387 346 387 348M401 311 389 332 387 346M401 311 420 293 428 275M431 272 428 275M443 256 431 272M446 253 443 256M449 249 446 253M450 248 449 249M455 242 450 248M464 233 455 242M465 232 464 233M488 220 465 232M497 215 488 220M499 214 497 215M505 212 499 214M508 210 505 212M513 208 508 210M515 207 513 208M521 199 515 207M524 189 521 199M523 169 525 176 524 189M521 166 523 169M519 164 521 166M505 143 508 150 519 164M504 134 505 143M503 124 504 134M504 122 503 124M509 112 504 122M512 107 509 112M515 102 512 107M521 95 515 102M507 31 511 39 513 57 523 82 523 90 521 95M501 26 507 31M471 1 479 12 494 20 501 26M469 -2 471 1M469 -3 469 -2M457 -23 463 -15 469 -3M321 -114 355 -88 386 -79 397 -73 428 -51 457 -23M321 -114 356 -88 386 -79 397 -73 428 -51 457 -23M457 -23 466 -10M466 -10 467 -7M467 -7 468 -6M468 -6 469 -3M469 -3 471 1M471 1 479 12 493 19 502 26M502 26 507 31M507 31 511 39 513 56 523 82 523 90 521 95M521 95 516 103M516 103 512 107M512 107 509 112M509 112 504 122M504 122 504 124M504 124 504 134M504 134 505 143M505 143 509 151 519 163M519 163 521 166M521 166 523 169M523 169 526 176M526 176 526 185M526 185 522 199 518 204M518 204 516 206M516 206 508 211M508 211 505 212M488 220 476 226M476 226 465 232M431 272 426 281M426 281 425 282M425 282 420 293 402 311M389 332 402 311M387 346 389 332M387 346 387 348M387 348 399 378 400 388 398 396 388 415 373 467 367 493 370 511 368 518 361 524 269 557","#721422":"M533 -25 533 -33 537 -44 535 -52M533 -20 533 -25M521 19 521 9 534 -9 533 -20M523 25 521 19M526 53 527 47 522 37 524 30 523 25M525 59 526 53M528 83 523 68 525 59M528 85 528 83M539 129 533 121 523 115 528 85M542 133 539 129M573 160 562 155 542 133M580 168 573 160M584 174 580 168M598 188 584 174M607 195 598 188M628 211 607 195M639 221 628 211M642 225 639 221M653 236 642 225M662 276 665 259 665 251 660 242 653 236M661 278 662 276M662 288 661 278M664 293 662 288M672 313 664 293M672 321 672 313M671 336 672 321M671 341 671 336M669 345 671 341M624 405 669 345M623 407 624 405M629 478 606 459 602 447 607 423 623 407M623 407 607 422 601 446 602 452 606 459 629 478M624 405 623 407M669 345 624 405M670 341 669 345M664 296 671 316 670 341M664 296 663 292M661 278 663 292M662 276 661 278M664 263 662 276M664 258 664 263M661 245 664 251 664 258M653 236 661 245M641 226 653 236M639 221 641 226M628 211 639 221M607 195 628 211M598 189 607 195M584 174 598 189M580 168 584 174M573 160 580 168M542 133 562 155 573 160M539 129 542 133M525 59 523 68 528 88 523 113 525 118 532 122 539 129M526 53 525 59M523 25 524 30 522 37 526 47 526 53M521 19 523 25M533 -20 533 -6 521 10 521 19M532 -25 533 -20M535 -52 537 -44 533 -33 532 -25","#fe8e10":"M533 -25 533 -33 537 -44 535 -52M533 -20 533 -25M521 19 521 9 534 -9 533 -20M523 25 521 19M526 53 527 47 522 37 524 30 523 25M525 59 526 53M528 83 523 68 525 59M528 85 528 83M539 129 533 121 523 115 528 85M542 133 539 129M573 160 562 155 542 133M580 168 573 160M584 174 580 168M598 188 584 174M607 195 598 188M628 211 607 195M639 221 628 211M642 225 639 221M653 236 642 225M662 276 665 259 665 251 660 242 653 236M661 278 662 276M662 288 661 278M662 288 671 308 684 315 690 317M690 317 703 315M703 315 722 305M722 305 750 289M750 289 799 261M799 261 851 231M750 290 936 180 943 172 947 164 947 133M722 306 750 290M663 292 671 309 686 316 703 316 722 306M661 278 663 292M662 276 661 278M664 263 662 276M664 258 664 263M661 245 664 251 664 258M653 236 661 245M641 226 653 236M639 221 641 226M628 211 639 221M607 195 628 211M598 189 607 195M584 174 598 189M580 168 584 174M573 160 580 168M542 133 562 155 573 160M539 129 542 133M525 59 523 68 528 88 523 113 525 118 532 122 539 129M526 53 525 59M523 25 524 30 522 37 526 47 526 53M521 19 523 25M533 -20 533 -6 521 10 521 19M532 -25 533 -20M535 -52 537 -44 533 -33 532 -25","#008000":"M-288 -23 -307 11 -309 17 -307 24 -272 64 -255 78 -248 94 -231 119 -226 123 -218 126 -85 132 -77 128 -67 120 -55 101 -47 95 7 95 16 103 52 162 61 167 73 177 90 183 104 202 139 233 195 257M195 257 202 261M202 261 211 265 220 263 235 244 257 225 269 218M269 218 289 211 299 191 305 183 314 174 328 168 332 164 334 156 331 147 331 131 332 126 336 123 348 119 359 124 364 125 383 116 391 116 414 142 420 154M420 154 429 178 439 190 472 210 511 203 515 200 522 183 526 179 536 176 565 173 575 175 591 184 594 184 602 172 609 166 615 163M615 163 646 140 667 139 676 142 682 147 692 178M692 178 715 255 741 294 745 303 744 309M744 309 740 314 734 316M734 316 727 321M727 321 721 331 723 340 748 357 766 412 776 426 808 463 828 523 833 541 834 564 840 573 846 577 882 582 924 597 952 603 964 621 1007 657 1035 694 1039 711 1037 724 1036 745 1044 765 1043 793 1028 832 1007 873 1007 885 1012 895 1032 951 1037 985 1065 1046 1072 1054 1089 1061 1118 1097 1119 1106 1114 1125 1114 1136 1119 1143 1134 1151 1140 1159 1142 1170 1142 1194M1141 1194 1142 1170 1139 1159 1132 1150 1117 1142 1114 1135 1114 1125 1119 1106 1117 1096 1089 1061 1071 1054 1065 1046 1059 1031 1037 985 1032 951 1012 895 1006 883 1007 872 1028 832 1043 793 1043 765 1036 745 1036 724 1039 711 1035 694 1007 657 964 623 955 607 950 603 924 597 880 582 846 578 840 574 833 563 832 541 828 523 808 463 766 413 748 357 723 340 721 331 726 321M734 316 726 321M743 309 739 314 734 316M743 309 744 303 740 295 715 255 692 178M692 178 682 147 676 142 666 139 646 140 615 164M615 164 603 172 594 184 591 185 574 176 565 174 530 178 522 184 517 200 513 203 476 211 472 210 439 190 429 178 419 155M419 155 413 141 391 117 384 116 365 125 359 124 349 120 335 124 333 126 331 131 331 147 334 156 333 163 329 167 314 174 304 184 298 192 291 209 286 213 270 218 257 225 234 246 218 264 211 266 201 262M201 262 194 258M194 258 157 239 139 233 104 203 90 183 73 177 61 167 52 162 16 103 7 95 -47 96 -55 101 -67 120 -76 129 -85 132 -218 126 -227 123 -232 119 -248 94 -255 78 -273 64 -308 24 -309 17 -308 11 -288 -23","#800080":"M478 230 474 232M474 232 471 233M471 233 456 243M456 243 447 254M447 254 435 268 427 281 424 294 425 306M425 306 425 309M425 309 426 312M426 312 430 331M430 331 435 346M435 346 441 355M441 355 443 357M443 357 453 362 466 364M466 364 478 365 489 369 535 405M535 405 596 453M596 453 623 477 629 488 635 518 639 525 651 535M596 453 623 477 629 488 634 518 639 525 651 535M535 405 596 453M466 365 478 365 489 370 535 405M443 357 453 363 466 365M441 356 443 357M435 347 441 356M430 331 435 347M426 312 430 331M425 309 426 312M425 307 425 309M446 253 428 280 424 293 425 307M455 243 446 253M471 233 455 243M477 229 471 233","#0000ff":"M590 451 624 480M589 450 590 451M575 439 589 450M572 437 575 439M555 423 572 437M552 421 555 423M441 356 455 364 477 366 489 371 552 421M440 355 441 356M436 350 440 355M432 341 436 350M430 335 432 341M426 317 430 335M426 316 426 317M426 316 425 309M425 309 424 307M424 307 423 295 425 282M426 281 425 282M426 281 428 277M429 275 428 277M446 253 429 275M449 249 446 253M450 248 449 249M452 246 450 248M455 242 452 246M461 236 455 242M463 234 461 236M488 220 463 234M488 220 496 215M497 215 496 215M497 215 499 214M505 212 499 214M508 210 505 212M513 208 508 210M515 207 513 208M521 199 515 207M524 189 521 199M523 169 525 176 524 189M521 166 523 169M519 164 521 166M505 143 508 150 519 164M504 134 505 143M503 124 504 134M504 122 503 124M509 112 504 122M512 107 509 112M515 102 512 107M521 95 515 102M507 31 511 39 513 57 523 82 523 90 521 95M501 26 507 31M471 1 479 12 494 20 501 26M469 -2 471 1M469 -3 469 -2M468 -6 469 -3M467 -7 468 -6M467 -7 466 -14 467 -26M467 -26 472 -39M472 -39 473 -41M474 -41 473 -39M473 -39 467 -26M467 -26 467 -9M467 -9 469 -3M469 -3 471 1M471 1 479 12 493 19 502 26M502 26 507 31M507 31 511 39 513 56 523 82 523 90 521 95M521 95 516 103M516 103 512 107M512 107 509 112M509 112 504 122M504 122 504 124M504 124 504 134M504 134 505 143M505 143 509 151 519 163M519 163 521 166M521 166 523 169M523 169 526 176M526 176 526 185M526 185 522 199 518 204M518 204 516 206M516 206 508 211M508 211 505 212M505 212 497 215M461 236 488 220M452 246 431 272M431 272 429 275M428 277 423 292 424 307M424 307 425 309M425 309 427 321M427 321 430 334M430 334 432 341M432 341 440 355M440 355 441 356M441 356 455 364 477 366 489 370 552 421M552 421 555 423M555 423 572 437M572 437 575 439M575 439 589 450M589 450 590 451M590 451 591 452M591 452 616 472 625 482","#ffcc00":"M530 444 532 459 528 482 524 517 525 525M530 444 530 439M530 439 546 394 589 334 613 314 632 307 644 300 673 259 686 222 697 206 698 199 693 178M693 178 687 154M687 154 685 133 678 116 680 91M680 91 680 63 676 46M676 46 665 22 651 14 617 12 611 7 602 -9 593 -19 553 -31 545 -31 526 -25 497 -32 450 -71 445 -91 448 -106 447 -113M447 -114 448 -106 445 -91 450 -71 497 -32 526 -25 544 -31 553 -32 571 -28 591 -21 598 -15 611 7 617 12 651 14 665 21 677 45M677 45 680 63 680 91M680 91 679 116 685 133 687 154M687 154 693 178M693 178 698 200 697 206 696 209 686 222 673 260 641 303 632 308 613 314 590 335 547 394 530 439M530 439 530 444M530 444 533 459 528 485 526 524"}},"core":{"w":800,"h":702,"lo0":101.688,"la1":3.166,"sx":23529.412,"sy":23412.982,"road":"M815 424 802 422M461 284 457 280M816 296 792 244M101 408 106 389M226 -44 231 -40M795 516 785 555 770 592M686 65 671 57M262 454 268 457M594 743 593 742M721 3 706 2 689 5 676 8 659 15M231 -40 244 -34M246 -33 246 -31M-5 -36 21 -50M22 -48 -3 -33M774 684 767 681 765 678 763 670M755 643 747 641 743 638M739 670 746 654 752 631M790 509 794 500M760 604 758 614M671 420 661 415M168 351 167 354M174 358 182 367M167 354 157 349M211 610 201 608M300 666 360 686M103 413 102 428 107 447 111 456 123 473 127 484 127 498 122 517M120 325 108 389M108 389 103 413M106 389 118 325M77 16 39 -21 14 -41M275 464 279 463M418 600 410 611 403 635 383 666M241 158 225 153 213 147M322 168 324 168M222 485 204 489M250 480 261 478M360 686 381 696M789 526 783 549 776 568M529 376 521 374M596 742 601 747M812 655 804 659 783 681M128 577 131 579 133 583 131 588 128 590M245 -19 243 -8M158 553 159 563 152 592M127 716 105 710M131 713 172 718M171 721 133 717M90 695 104 704 112 708M69 680 56 666M46 654 59 664M128 590 124 596 114 630M-164 599 -141 620 -124 629 -108 635 -76 641 -20 638 4 640 25 645 46 654M757 150 756 147M724 80 708 70M745 105 749 116M742 104 766 163M771 180 781 212 810 279M765 164 740 105M615 35 607 40M648 24 661 45 669 52 685 61 709 69M733 86 742 104M639 18 656 11M538 -90 602 -37 622 -19M614 32 639 18M623 -15 614 -25 537 -89M708 70 679 61 666 53 658 44 646 25M642 23 615 35M653 18 642 23M605 37 614 32M639 8 648 24M476 120 424 127 413 131M654 31 663 44M660 49 645 23M769 1 788 9M398 126 433 118 475 112 494 103 541 74M626 -39 622 -33M122 572 130 584M164 597 194 605M163 599 141 593 133 589M118 519 124 501 125 484 122 475 111 459 105 447 100 432 100 419M794 642 827 651M773 639 681 613M741 671 648 797 633 813M744 663 741 671M681 613 654 602M408 500 399 495M335 475 364 481M269 475 259 482M244 435 262 454M268 459 273 462M244 438 232 426M469 549 478 564M464 283 478 295 497 304 504 310 518 326 527 348M526 156 514 161M743 139 720 139M751 135 748 127M794 500 805 462M238 429 242 429 255 414 262 409M231 425 222 416M222 416 218 411M272 465 266 462M493 589 512 617M168 519 162 527M177 508 168 519M240 481 250 480M168 516 179 503M183 499 193 491M193 491 204 487M769 165 776 180M547 157 529 156M758 137 753 138M616 -26 621 -21M532 372 537 371M194 605 212 608M193 606 163 599M380 698 358 688M157 349 158 346M17 749 53 699 60 695M541 534 532 537M385 659 400 637 408 609 418 596M372 696 373 714 384 743 387 762 379 788 361 825M368 687 371 674 379 664M524 349 515 327 503 312 494 305 471 293M669 415 691 423M824 409 815 439M805 462 821 408M815 439 805 471M789 219 815 282M792 498 813 433M776 204 772 201M343 175 354 180M353 182 342 177M354 180 367 187 376 194 391 213M342 177 337 175M203 396 192 382M194 381 203 393M161 525 168 516M606 -28 593 -40M645 23 639 15M648 22 654 31M643 13 648 22M841 660 822 651 793 644M653 638 640 637 632 631M631 589 610 572M754 633 744 663M752 631 755 611M703 432 699 430M725 436 736 439 752 436M568 516 572 524M127 345 137 344M124 348 122 351M137 346 128 347M143 342 158 346M148 102 156 106M-34 -260 -64 -197 -69 -178 -70 -157 -68 -137 -60 -108 -60 -91 -58 -82 -41 -50 -26 -31M357 1299 372 1274 410 1218 421 1189 425 1183 436 1174 457 1162 482 1139 497 1127 505 1117 516 1097 559 1038 567 1030 577 1022 635 990 653 976 669 960 710 903 715 888 716 870 710 853 698 826 697 815 705 774 721 723 730 709 736 703 760 683 764 678 766 672 768 648M632 631 630 624M776 568 767 589 766 596 766 619 773 648 769 673 761 686 731 711 725 723 706 774 700 807 701 824 705 837 714 853 718 870 718 886 713 904 671 961 655 978 637 992 578 1024 568 1033 518 1099 507 1119 501 1127 459 1164 437 1177 429 1184 423 1190 413 1219 394 1244M246 -33 254 -32M234 82 231 94M615 418 591 420M567 517 553 475M542 394 541 385M544 436 541 422 544 393 541 374 543 370M357 791 369 792 374 788 377 782 381 761 380 747 370 713 368 701 369 692 372 680 381 665M404 637 377 680 371 697 371 713 384 754 379 781 373 798M631 811 648 793 739 670M541 385 533 373M570 524 567 517M740 633 742 625M747 620 755 620 759 623 762 627M742 637 740 633M793 644 773 639M778 553 786 527M-23 -72 27 -36 63 -3M510 160 518 157M420 211 413 215M478 564 493 589M526 536 549 529M468 551 449 525 439 518M476 564 468 551M157 218 157 216M262 412 255 417 248 425 244 431 244 435M347 377 358 373 415 365M610 382 654 408M541 435 539 424 539 411M204 489 192 494 183 502M157 216 156 197M122 517 117 533M117 533 117 548 122 572M128 590 125 590 121 588M-28 679 -40 682 -49 689M121 587 120 581M120 581 123 577 128 577M226 -44 231 -38M246 -41 246 -33M254 -32 297 -46M560 368 572 367 586 371M392 223 390 221M689 132 680 132 672 133 646 144M399 231 404 241 412 250 439 262 454 273M395 222 392 223M556 158 547 157M593 167 556 158M805 471 782 547 768 580M110 631 122 597 121 588M-51 688 -46 683 -36 678 72 657 90 653 103 643 110 631M114 630 111 640 107 645M395 222 396 225M396 225 399 231M315 169 313 168M96 41 103 67 106 104 114 131M157 349 137 346M158 346 158 336M158 346 168 351M121 345 124 345M624 580 644 594 661 603M675 609 794 642M381 665 385 659M176 109 177 107M188 126 210 141M196 -14 198 -42M232 423 238 429M212 405 203 396M151 616 147 638 141 649M130 660 104 677M390 221 385 210 377 199 368 191 353 182M402 218 412 213M532 372 530 366M213 143 235 154 251 156M210 141 208 144M192 382 169 355M205 395 213 404M-3 -33 -38 -11 -48 1 -58 21M-50 -1 -33 -18 -5 -36M479 363 481 362M479 363 476 362M115 535 116 527M120 572 115 550 115 535M170 625 173 647 172 662M289 464 335 475M817 421 822 422M821 426 820 430M246 -31 244 -34M527 154 529 153M529 153 555 155 596 165M529 156 526 156M173 120 157 110M173 120 174 117M201 285 202 300 197 309M158 328 157 305M186 195 187 214M155 175 159 157 170 130M137 649 145 634 148 615M167 610 167 606M165 742 159 760 152 770 143 778 129 786 103 792 93 800 88 809 75 855 70 864 65 870 -1 920M74 691 55 699 22 745M116 527 118 519M780 215 776 204M773 193 765 164M759 436 757 436M218 411 212 405M411 216 395 222M427 360 434 358M193 243 196 260M180 334 177 338M172 346 168 351M636 147 649 139 672 130M190 131 186 129M208 144 186 195M114 131 145 215 145 229 143 249M327 173 323 171M509 481 491 495M495 167 510 160M504 165 485 175M412 213 423 208M432 205 423 210M707 65 724 74 736 86 740 93M790 133 794 133M512 617 518 655 525 664 535 673M762 658 760 648 755 643M137 589 145 593 164 597M133 589 125 581 120 572M803 482 795 516M498 600 476 564M594 740 596 742M593 742 590 738M518 658 515 653 511 629M770 592 765 616M260 160 251 158M251 158 241 158M251 156 263 157M264 157 304 162M257 632 268 641M212 608 234 615 246 622M393 226 392 223M395 231 393 226M418 600 413 609M464 564 431 589M418 596 421 593M429 587 461 563M548 453 568 516M553 475 548 458M510 543 505 544M494 548 475 557M499 543 505 541M527 348 531 359M531 359 533 365M528 360 524 349M530 366 528 361M177 597 178 602 175 606M562 526 570 524M600 560 585 545M786 135 770 135M545 450 541 435M548 458 547 454M539 411 542 394M533 365 537 371M763 663 762 658M763 670 763 663M762 627 766 643 773 654M732 748 734 739M734 739 734 732M738 740 733 751M261 478 266 474M259 482 250 482M379 664 385 659M733 442 722 439M779 430 775 431M802 422 787 427M821 426 815 424M777 426 800 419M769 430 772 428M723 436 725 436M232 616 220 612M439 518 436 517M421 593 429 587M436 517 425 510M684 424 671 420M722 439 703 432M266 462 260 457M266 474 273 467M715 432 723 436M276 467 269 475M271 459 277 460M381 696 403 712 444 753M549 684 563 696 594 740M329 391 323 394M434 361 405 368M283 462 289 464M399 495 387 488M387 488 383 487M402 493 420 504M378 483 385 484M382 486 373 485M364 481 378 483M373 485 289 467M783 681 778 684 774 684M778 659 785 668 785 675 783 681M841 660 828 656 812 655M268 641 272 644M268 644 254 632M254 632 245 624M358 688 310 672M245 624 232 616M220 612 211 610M551 690 548 688M590 738 569 709M372 689 372 696M376 678 372 689M367 699 367 694M371 725 367 710M547 682 549 684M535 673 546 681M522 100 512 106M563 73 522 100M607 40 563 73M413 215 411 216M391 213 394 220M394 220 395 222M394 220 402 218M390 221 394 220M612 569 624 580M609 566 612 569M604 559 609 566M594 548 604 559M583 538 594 548M574 528 583 538M692 427 684 424M699 430 692 427M262 409 266 407M648 416 642 416M658 415 654 415M654 415 648 416M328 389 331 387M316 394 328 389M314 395 316 394M276 404 291 401M618 418 615 418M641 416 618 418M585 422 581 425M575 430 571 433M581 425 575 430M431 589 420 599M383 666 376 678M232 426 231 425M231 422 232 423M223 414 231 422M475 557 464 564M379 748 371 725M420 504 432 511M367 710 367 699M425 510 408 500M439 515 450 523 457 532M501 604 498 600M509 616 507 611M568 436 555 446M570 434 568 436M531 464 521 472M535 461 531 464M540 457 535 461M475 507 472 510M482 502 475 507M514 478 509 481M521 472 514 478M621 -31 616 -26M616 -26 613 -22M481 549 499 543M478 551 481 549M472 555 478 551M572 529 565 531M549 529 562 526M549 532 541 534M558 531 549 532M565 531 558 531M537 371 558 368M586 371 596 374M815 21 823 27M811 19 815 21M788 9 801 14M750 -3 769 1M801 14 811 19M725 -5 750 -3M717 -5 725 -5M656 11 682 1 696 -3 717 -5M1011 32 982 31 958 34 899 47 884 49 855 46 837 41M745 4 721 3M776 14 758 7M785 18 776 14M800 25 785 18M812 31 800 25M819 34 812 31M724 83 712 74M759 140 769 165M749 116 753 125M744 103 745 105M753 125 757 134M758 137 759 140M769 135 758 137M789 135 786 135M797 135 789 135M424 735 401 713 380 698M756 147 753 140M770 135 769 135M753 138 743 139M499 546 494 548M283 466 276 466M457 532 469 549M624 -40 628 -46M310 672 292 664 268 644M156 106 174 117M136 97 148 102M195 1 196 -14M184 80 190 52 195 1M629 -42 626 -39M639 15 637 11M593 -40 588 -44M612 -23 606 -28M625 -7 613 -22M637 11 625 -7M238 429 244 435M121 588 121 587M514 370 532 372M162 737 167 692M167 692 172 649 167 622 167 610M166 728 165 742M169 711 166 728M172 662 171 681M171 681 169 711M785 208 789 219M776 180 785 208M137 344 140 343M541 74 552 67M552 67 605 37M112 708 130 713M73 677 90 695M133 258 138 252 140 245 143 220 136 195 125 168M134 260 133 258M133 263 134 260M118 325 133 263M691 61 707 65M665 47 680 57 691 61M823 363 824 409M740 105 730 87M709 69 720 73 730 81M712 74 686 65M7 643 1 642M1 642 -13 641M38 654 18 645 7 643M105 710 87 697M221 754 216 743 208 735 190 725 172 721M-13 641 -31 642M148 105 145 104M-31 -6 -47 4 -58 21M82 686 98 677M-31 642 -82 644 -107 640 -121 636M59 664 73 677M107 645 95 653M95 653 84 657 12 671M246 622 257 632M172 718 185 721 199 725 206 730 220 745M140 343 143 342M148 615 149 600M155 537 156 530M149 600 149 599M244 -34 246 -33M244 -34 244 -46M231 -38 240 -28M246 -31 245 -21M243 12 235 74M244 1 243 12M245 -21 245 -16M250 -30 246 -31M285 162 276 161M276 161 260 160M518 157 527 154M189 226 191 234M196 260 197 264M197 264 200 282M191 234 192 241M187 214 189 226M184 328 180 334M213 404 223 414M182 367 192 379M192 379 194 381M628 157 627 158M627 155 636 147M596 165 610 163 626 156M646 144 628 157M627 158 613 165 598 167M235 74 234 82M133 717 127 716M514 161 504 165M-26 -31 -23 -26 -22 -17 -26 -10 -31 -6M200 282 201 285M197 309 184 328M87 697 69 680M56 666 44 657M186 129 173 120M208 144 190 131M157 223 157 218M12 671 6 673M6 673 -28 679M60 695 75 688M177 338 172 346M170 130 173 120M245 -16 244 1M85 21 90 29M211 137 210 141M218 123 216 128M321 171 315 169M314 165 322 168M759 156 757 150M751 135 757 134M732 135 751 135M723 135 732 135M671 57 665 53M138 265 129 292 120 325M98 61 93 40 87 30M125 168 114 139M128 347 124 348M471 293 463 285M454 273 461 279M820 301 821 334M810 279 812 284M812 284 820 301M757 603 760 594M755 611 757 603M160 749 162 737M783 531 789 512M786 527 793 504M772 559 783 531M760 594 772 559M548 688 537 678M240 -28 245 -21M172 721 171 721M149 592 154 574M75 688 82 686M97 682 87 687M152 606 151 616M158 533 157 542M156 559 156 554M154 574 156 559M432 744 424 735M179 503 183 499M221 483 240 481M211 485 221 483M269 408 262 412M279 406 272 407M323 394 279 406M234 484 222 485M250 482 234 484M262 454 268 459M260 457 244 438M87 687 74 691M266 407 269 406M819 387 819 378M819 378 819 368M820 398 819 387M818 308 816 296M819 336 818 308M819 350 819 336M821 408 822 392 819 350M464 360 452 358M415 365 427 360M765 616 762 627M324 168 332 171M323 171 321 171M157 110 148 105M174 117 176 109M174 117 181 122M213 147 208 144M304 162 314 165M263 157 264 157M210 141 213 143M44 657 38 654M204 487 211 485M626 156 627 155M637 593 631 589M156 197 155 175M332 -45 297 -44 263 -32 250 -30M63 -3 85 21M398 236 395 231M420 599 418 600M432 511 438 514M463 281 464 283M383 487 382 486M818 435 807 471M813 433 813 432M512 372 507 371M512 370 514 370M507 369 512 370M507 371 485 365M504 368 507 369M775 431 769 433M769 433 764 434M764 434 759 436M758 434 764 432M764 432 769 430M757 436 752 438M757 434 758 434M274 466 275 464M816 441 803 480 782 556 769 587M413 609 404 637M505 544 499 546M513 542 510 543M505 541 509 540M509 540 514 539M514 539 520 537M520 537 526 536M491 495 482 502M392 487 402 493M597 375 605 379M605 379 610 382M596 374 597 375M703 135 689 132M752 438 733 442M752 436 757 434M800 419 807 418 817 421M822 422 821 426M815 424 817 421M776 204 773 193M766 163 771 180M730 87 724 80M730 81 733 86M773 654 778 659M385 484 390 486M390 486 392 487M753 138 751 135M757 134 765 132M757 134 758 137M748 127 731 92 724 83M765 132 790 133M753 140 753 138M596 168 593 167M598 167 596 168M720 139 714 137M714 137 703 135M463 285 461 284M457 280 442 267 410 251 403 244 398 236M337 175 327 173M528 361 528 360M158 298 158 296M158 296 157 223M158 301 158 298M157 305 158 302M158 302 158 301M183 502 177 508M313 168 285 162M158 336 158 328M130 584 137 589M367 694 368 687M181 122 188 126M231 94 230 97M230 97 218 123M659 15 653 18M632 -3 639 8M622 -19 632 -3M630 -3 623 -15M634 3 630 -3M646 25 634 3M611 -31 615 -27M595 -44 611 -31M615 -27 616 -26M613 -22 612 -23M612 -23 615 -27M617 -31 624 -40M615 -27 617 -31M758 7 745 4M768 648 755 619 762 588 778 553M826 363 827 405 816 441M768 580 762 596M758 614 754 633M762 596 760 604M272 644 289 659 300 666M463 561 472 555M461 563 463 561M622 -33 621 -31M621 -21 643 13M772 428 777 426M817 421 818 414M818 414 820 398M813 432 815 424M822 421 822 422M820 430 818 435M90 29 96 41M140 257 138 265M143 249 140 257M100 419 101 408M87 30 77 16M693 620 683 621 672 624 653 638M742 637 725 628M679 617 659 608 654 602M743 638 742 637M725 628 712 625M693 620 679 617M712 625 693 620M654 602 637 593M277 460 283 462M268 457 271 459M289 467 283 466M279 463 283 462M273 462 275 464M274 466 272 465M273 467 274 466M276 466 274 466M276 466 276 467M275 464 276 466M106 118 104 109M114 139 108 124M108 124 106 118M807 471 803 482M610 572 600 560M827 651 834 652M546 681 547 682M554 691 548 686M554 691 551 690M201 608 193 606M572 529 570 524M550 449 548 452M555 446 550 449M547 449 544 436M545 454 540 457M572 524 574 528M570 524 572 524M574 528 572 529M585 545 572 529M571 433 570 434M642 416 641 416M546 453 545 454M546 684 537 678M548 686 546 684M537 678 525 668 518 658M507 611 501 604M510 618 509 616M511 629 510 618M821 334 822 351 823 363M548 452 548 453M547 454 546 453M546 453 545 450M548 452 547 449M548 452 546 453M332 171 343 175M661 603 669 605M569 709 561 697 554 691M512 106 491 116 476 120M434 358 435 358M442 358 436 360M435 358 440 357M436 360 434 361M830 134 797 135M821 337 826 363M654 408 658 410M661 412 669 415M440 357 442 358M834 652 842 655M438 514 439 515M405 368 396 370M391 370 354 376 345 380 329 391M396 370 391 370M203 393 205 395M742 625 747 620M791 500 792 498M672 130 688 128 723 135M476 362 464 360M481 362 485 363M485 365 479 363M485 363 490 364M490 364 504 368M452 358 450 357M450 357 442 358M762 166 759 156M772 201 762 166M541 385 529 376M533 373 532 372M521 374 512 372M558 368 560 368M660 415 658 415M124 345 127 345M165 602 166 596M172 607 167 606M174 594 177 597M169 594 174 594M167 606 165 602M166 596 169 594M175 606 172 607M172 607 169 613 170 625M331 387 347 377M308 396 314 395M291 401 308 396M269 406 276 404M442 197 443 196M443 196 451 192M440 198 442 197M443 199 438 201M456 189 466 184M457 191 443 199M466 185 457 191M472 180 483 174M484 175 482 176M483 174 495 167M482 176 473 182M485 175 484 175M178 101 182 87M178 103 178 101M177 106 178 103M177 107 177 106M769 587 765 602M104 109 98 61M658 410 661 412M661 415 660 415M589 420 585 422M591 420 589 420M168 351 174 358M169 355 167 354M192 241 193 243M157 542 158 547M158 527 161 525M104 677 100 680M789 512 790 509M868 668 830 658 817 658 810 659 802 663 773 694M773 694 750 720 745 730 732 770 709 835 703 847M156 551 155 537M532 537 513 542M787 427 779 430M691 423 715 432M461 279 463 281M665 53 660 49M663 44 665 47M438 201 432 205M432 203 440 198M451 192 456 189M182 86 184 80M182 87 182 86M823 27 836 36 849 39M837 41 819 34M794 133 830 133M843 134 830 134M830 133 843 132M423 208 432 203M466 184 472 180M473 182 466 185M423 210 420 211M130 713 131 713M785 680 801 662 816 656 830 657 867 667M413 131 403 135M156 554 156 551M158 551 158 553M158 547 158 551M131 655 137 649M100 676 119 665 131 655M135 655 130 660M141 649 135 655M149 599 149 597M152 600 152 606M152 592 152 600M149 597 149 592M157 529 158 527M156 530 157 529M160 530 158 533M162 527 160 530M792 244 788 235M788 235 780 215M669 605 675 609M216 128 211 137M243 -8 244 -1M740 93 744 103M272 407 269 408M702 847 708 835 718 801 747 722 785 680M100 680 97 682M98 677 100 676","river":"M119 136 134 170 145 199 151 223 146 256 134 298 131 322 132 342 136 355 141 365 148 372 160 381 167 393 172 412 171 431M171 431 158 492 159 503 165 527 167 548 166 562 160 584 158 606 162 643 162 658 146 758 139 769 131 776 102 782 87 792 81 800 63 850 56 862 50 868 2 906M127 -23 132 -3M1461 -1626 1458 -1620 1460 -1617 1470 -1608 1472 -1587 1471 -1577 1468 -1575 1455 -1571 1435 -1566 1432 -1562 1438 -1548 1444 -1547 1463 -1549 1471 -1544 1484 -1514 1484 -1504 1479 -1478 1478 -1462 1475 -1451 1473 -1437 1474 -1425 1454 -1388 1451 -1376 1455 -1363 1459 -1356 1466 -1354 1483 -1358 1489 -1356 1502 -1326 1498 -1320 1490 -1315 1480 -1311 1454 -1283 1452 -1278 1451 -1261 1440 -1245 1437 -1236 1436 -1228 1447 -1220 1450 -1216 1459 -1207 1473 -1200 1474 -1193 1487 -1185 1507 -1157 1516 -1129 1515 -1116 1517 -1112 1518 -1110 1530 -1102 1533 -1098 1535 -1087 1535 -1060 1538 -1049 1549 -1033 1572 -1020 1586 -1008 1588 -999 1586 -992 1589 -972 1599 -966 1601 -962 1598 -943 1599 -932 1610 -916 1632 -900 1638 -883 1652 -856 1667 -831 1680 -816 1709 -759 1727 -732 1728 -706 1727 -645 1730 -629 1729 -572 1725 -547 1726 -524 1718 -477 1712 -459 1701 -416 1688 -393 1625 -312 1608 -278 1603 -266 1602 -254 1600 -202 1589 -157 1570 -132 1557 -108 1551 -104 1530 -96 1520 -91 1514 -80 1501 -63 1491 -53 1485 -52 1466 -60 1434 -61 1422 -66 1415 -66 1399 -55 1377 -47 1368 -47 1350 -49 1344 -47 1312 -14 1305 -1 1302 2 1278 8 1251 13 1197 4 1172 3 1151 8 1105 31 1082 36 1068 36 1020 30 982 29 944 34 893 46 875 47 843 40 824 33 802 20M802 20 772 8M772 8 758 3 739 0 714 -1 696 0 665 8 604 39 552 75 498 109 483 115 471 118 422 125 410 128 390 137 375 149 342 189 322 207 319 215 316 237 306 258 281 300 266 312 236 326 218 338 206 348 204 353 202 372M72 -90 78 -87 98 -71 119 -39M202 372 201 380 195 395M195 395 184 415 171 431M298 -524 296 -497 289 -474 286 -456 290 -390 290 -370 286 -358 276 -346 269 -332 254 -289 245 -276 224 -259 217 -256 180 -250 157 -234 151 -226 151 -216 162 -191 166 -174 170 -146 169 -131 165 -116 160 -106 127 -69 121 -59 119 -39 127 -23M132 -3 132 8 125 36 110 67 108 90 110 101 113 119 119 136","rail":{"#e0115f":"M848 35 835 32M835 32 823 32 810 36M810 36 800 44 793 54 790 66 789 84M789 84 787 106 784 114 777 127 770 133 749 140 709 140M709 140 682 136 663 137 651 141 630 155 614 159 589 160 550 157 531 158 523 157 516 153 496 121 481 112 467 109 450 109 426 114 413 121 405 127 374 155 335 202 309 260 283 300 272 312 240 328 234 334 225 361 197 394 190 409 176 429 164 488M164 488 165 498 172 524 173 542M173 542 174 559M174 559 172 573 167 588M167 588 151 637 142 650 116 664 96 676 36 704 -15 737M-15 737 -56 758M-56 757 -16 736M-16 736 35 703 88 680 109 667 141 650 147 644 151 637 158 611 167 587M167 587 170 575 171 559M171 559 170 542M170 542 168 511M168 511 164 496 164 488M164 488 174 436 178 425 189 409 196 392 204 380 224 361 233 333 239 327 253 321M253 321 271 311 283 300 308 260 317 239 323 221 330 206 334 201 358 174 374 154 386 142 407 124 426 113 450 107 463 107 482 111 493 117 497 121 517 152 523 156 531 157 550 155 571 157 622 156 629 154 650 140 663 136 682 135 709 139M709 139 749 137 769 132 775 126 783 114 785 106 788 84M788 84 789 66 794 49M794 49 802 39 809 34M809 34 822 30 829 29M829 29 849 33","#7dba00":"M69 803 75 790 86 779 97 775 124 772 131 768 135 764 140 751 146 689M146 689 147 683 152 677 172 661 185 643 206 621 219 615 231 612 242 616 289 655 302 663 349 678 357 679 371 676 380 669 401 639 405 629 408 613 412 605 429 588 481 550 554 528 561 524 565 516 566 510 555 474M555 474 550 459M550 459 545 442 540 420 543 386 529 361M529 361 526 350M526 350 516 326 502 310 494 304 474 294 442 265 413 253 406 247 399 237M399 237 396 231M396 231 394 225M394 225 387 210 379 199 364 187 351 180M351 180 343 176M343 176 295 162 263 159M263 159 251 157M251 157 239 156 219 149 214 144 212 135 213 131 226 103 234 81 242 14 245 -98 265 -171 264 -176 260 -182 253 -186 248 -187 223 -183 196 -172M196 -172 222 -183 248 -188 253 -187 261 -182 264 -176 265 -171 246 -98 245 -33 243 14 234 81 233 88 213 134 215 143 220 148 239 155 251 157M251 157 263 158M263 158 295 161 343 175M343 175 351 179M351 179 374 193 382 202 387 209 394 225M394 225 400 237M400 237 404 244 414 252 432 259 442 265 474 294 494 304 502 309 516 326 527 349M527 349 530 361M530 361 543 386 540 420 544 436 551 459M551 459 556 474M556 474 566 510 566 517 562 523 554 529 481 551 425 593 416 600 410 610 405 631 400 640 381 669 370 677 359 680 350 679 302 664 288 656 242 617 231 613 225 613 212 618 206 621 198 629 172 661 152 677 146 689M146 689 140 754 138 762 133 768 125 772 97 776 87 780 78 787 70 804","#ff0000":"M5 714 -28 728 -56 743 -73 754 -80 760M37 697 5 714M46 693 37 697M70 684 46 693M80 680 70 684M98 670 91 675 80 680M103 667 98 670M127 638 121 651 103 667M138 601 127 638M134 528 136 533 142 554 142 585 138 601M127 518 134 528M119 508 127 518M69 431 79 459 119 508M64 399 69 431M62 362 61 374 64 399M64 356 62 362M82 316 71 336 64 356M94 300 82 316M107 283 94 300M126 256 107 283M75 20 84 32 91 51 94 95 98 115 133 209 135 218 134 238 126 256M55 2 75 20M-58 -90 -44 -65 -27 -49 -16 -42 13 -30 29 -22 55 2M-56 -89 -44 -66 -27 -49 -15 -43 24 -25 34 -18 56 1M56 1 75 19M75 19 84 32 92 50 95 94 98 113 135 209 136 229 135 238 126 257M126 257 107 283M107 283 94 300M94 300 83 317M83 317 72 336 64 356M64 356 63 362M63 362 62 373 65 399M65 399 70 431M70 431 76 451 83 463 120 507M120 507 128 517M128 517 135 528M135 528 142 543 144 553M144 553 146 573 145 585M145 585 141 602 130 639 124 648 117 656M117 656 110 662M110 662 95 674 80 681M80 681 70 684M5 714 -39 739M-39 739 -80 760","#721422":"M129 -23 125 -45 126 -59 132 -68 164 -106 174 -126 175 -142 172 -166M134 -3 129 -23M147 103 150 88 149 78 135 55 132 42 138 16 134 -3M142 122 147 103M152 210 137 168 135 158 135 145 142 122M153 219 152 210M193 381 170 353 144 340 136 328 134 319 135 308 154 235 153 219M205 395 193 381M318 495 305 484 287 479 279 475 205 395M345 523 318 495M360 545 345 523M411 599 387 578 360 545M442 623 411 599M520 680 442 623M560 719 548 702 520 680M571 735 560 719M612 774 586 754 571 735M570 735 586 756 611 774M559 720 570 735M520 681 547 703 559 720M442 624 520 681M410 600 442 624M359 546 386 579 410 600M344 524 359 546M317 496 344 524M204 395 238 431 277 474 283 479 306 486 317 496M193 382 204 395M141 122 135 141 134 156 136 167 151 209 153 228 151 245 136 299 133 316 134 323 136 331 142 339 150 344 168 353 193 382M146 103 141 122M133 -3 137 16 131 35 131 43 134 55 147 78 149 88 146 103M129 -23 133 -3M171 -166 175 -138 170 -117 161 -103 129 -65 125 -58 124 -47 129 -23","#fe8e10":"M129 -23 125 -45 126 -59 132 -68 164 -106 174 -126 175 -142 172 -166M134 -3 129 -23M147 103 150 88 149 78 135 55 132 42 138 16 134 -3M142 122 147 103M152 210 137 168 135 158 135 145 142 122M153 219 152 210M193 381 170 353 144 340 136 328 134 319 135 308 154 235 153 219M205 395 193 381M318 495 305 484 287 479 279 475 205 395M345 523 318 495M360 545 345 523M411 599 387 578 360 545M442 623 411 599M520 680 442 623M560 719 548 702 520 680M571 735 560 719M612 774 586 754 571 735M570 735 586 756 611 774M559 720 570 735M520 681 547 703 559 720M442 624 520 681M410 600 442 624M359 546 386 579 410 600M344 524 359 546M317 496 344 524M204 395 238 431 277 474 283 479 306 486 317 496M193 382 204 395M141 122 135 141 134 156 136 167 151 209 153 228 151 245 136 299 133 316 134 323 136 331 142 339 150 344 168 353 193 382M146 103 141 122M133 -3 137 16 131 35 131 43 134 55 147 78 149 88 146 103M129 -23 133 -3M171 -166 175 -138 170 -117 161 -103 129 -65 125 -58 124 -47 129 -23","#008000":"M-244 474 -226 531 -211 561 -172 605 -151 623 -132 634 -105 646 -53 678 -38 678 7 671 42 664 92 652 102 646 106 642 115 623 125 590 129 581 145 566 161 558 184 552 257 545 289 544 324 551 385 584 397 583 408 573 426 537 451 515 473 507M473 507 587 420 640 417 664 418 698 428 711 437 718 446 757 562M757 562 822 768 833 807 837 830 840 843 888 917 916 957 936 988 950 1020 950 1031 946 1043M944 1042 948 1030 947 1021 934 989 839 844 824 788 756 562M756 562 718 446 710 437 698 428 659 418 641 417 586 421 473 508M473 508 452 517 427 538 409 575 397 584 385 586 323 554 289 547 257 547 227 553 184 556 161 561 145 567 130 582 125 593 111 641 109 645 99 651 84 657 42 667 -38 681 -53 680 -105 647 -152 624 -174 607 -212 562 -228 531 -247 475","#800080":"","#0000ff":"M5 716 -53 748 -72 756 -84 765M5 716 37 698M38 697 37 698M38 697 46 693M70 684 46 693M80 680 70 684M98 670 91 675 80 680M103 667 98 670M127 638 121 651 103 667M138 601 127 638M134 528 136 533 142 554 142 585 138 601M127 518 134 528M119 508 127 518M69 431 79 459 119 508M64 399 69 431M62 362 61 374 64 399M64 356 62 362M82 316 71 336 64 356M94 300 82 316M107 283 94 300M126 256 107 283M75 20 84 32 91 51 94 95 98 115 133 209 135 218 134 238 126 256M55 2 75 20M-58 -90 -44 -65 -27 -49 -16 -42 13 -30 29 -22 55 2M-56 -89 -44 -66 -27 -49 -15 -43 24 -25 34 -18 56 1M56 1 75 19M75 19 84 32 92 50 95 94 98 113 135 209 136 229 135 238 126 257M126 257 107 283M107 283 94 300M94 300 83 317M83 317 72 336 64 356M64 356 63 362M63 362 62 373 65 399M65 399 70 431M70 431 76 451 83 463 120 507M120 507 128 517M128 517 135 528M135 528 142 543 144 553M144 553 146 573 145 585M145 585 141 602 130 639 124 648 117 656M117 656 110 662M110 662 95 674 80 681M80 681 70 685M70 685 38 697M-94 774 -77 760 -51 751 -24 737 5 716","#ffcc00":"M161 1521 174 1472 207 1379 219 1353 376 1136 407 1106 466 1059 536 1036 569 1018 581 1007 614 960 641 927 684 860 689 850 733 721 771 675 775 662 777 640 773 613 762 578 759 561M759 561 748 524 736 471M736 471 733 415 729 395 708 344 706 333 711 242M711 242 713 139 709 114 702 83 699 74M699 74 685 37 657 -14 641 -26 604 -42 496 -43 487 -44 480 -48 456 -68 446 -83 424 -128 414 -142 398 -161 391 -165 383 -168 322 -185 274 -201 246 -208 229 -209 214 -206 146 -184 133 -185 47 -206 38 -211 -37 -277 -117 -335 -134 -353 -147 -390 -153 -428 -153 -435 -144 -468 -142 -484 -142 -494 -146 -510M-144 -511 -141 -494 -141 -483 -143 -467 -151 -435 -152 -428 -145 -390 -132 -353 -117 -336 -35 -279 39 -213 48 -208 122 -190 144 -187 213 -209 228 -212 246 -211 291 -202 309 -197 338 -185 383 -170 398 -161 410 -150 426 -129 447 -88 458 -69 467 -60 481 -49 497 -47 584 -45 604 -43 641 -27 658 -15 687 37 699 73M699 73 709 114 713 139 711 243M711 243 711 307 709 332 711 343 732 394 734 414 737 471M737 471 749 524 760 561M760 561 763 578 774 613 779 640 776 662 772 676 735 722 715 777 687 862 661 903 616 960 583 1008 570 1020 537 1039 467 1060 408 1107 380 1138 222 1356 209 1380 176 1472 162 1521"}}};</script>
+<script>
+(function(){
+  'use strict';
+  var NAME = {xk:'A', xh:'B', jw:'JW'};
+  var EVERY = ['xk','xh'];
+  var ALLP = ['xk','xh','jw'];
+  var TR = {
+    lrt:['LRT','tr-lrt'], mrt:['MRT','tr-mrt'], rail:['機場快線','tr-rail'], ktm:['KTM 火車','tr-ktm'],
+    grab:['Grab','tr-grab'], car:['開車','tr-car'], bus:['巴士','tr-car'], boat:['遊船','tr-boat'], walk:['步行','tr-walk'], plane:['飛機','tr-plane']
+  };
+  var M = 'https://www.google.com/maps/search/?api=1&query=';
+  function map(q){ return M + encodeURIComponent(q); }
+  function people(it){ return it.who === 'trio' ? ALLP : (it.who === 'all' || it.who === 'two') ? EVERY : it.who.split(','); }
+
+  var DAYS = [
+    {
+      d:'1/19', w:'二', k:'抵達 · JW 晚餐',
+      title:'抵達日（晚上 JW 一起）',
+      note:'A 15:15、B 16:45 先後到吉隆坡第一航廈，在入境大廳會合，一起坐 Grab 直接到飯店，約 50–60 分鐘。到飯店大約 19:00，只剩晚上，不排景點，到 Mid Valley 跟 JW 會合，JW 先換錢，再一起吃肉骨茶，最後到 Bangsar 吃 mamak 宵夜。',
+      items:[
+        {t:'10:15', who:'xk', tr:'plane', name:'桃園 T2 起飛', p:'星宇 A330-900neo，15:15 到吉隆坡第一航廈。'},
+        {t:'11:05', who:'xh', tr:'plane', name:'仁川 T1 起飛', p:'馬航 A330-300，含 25 公斤托運，16:45 到吉隆坡第一航廈。'},
+        {split:'機場會合'},
+        {t:'15:15', who:'xk', tr:'plane', name:'A 抵達 KLIA T1', p:'入境前要先在網路上填好 MDAC 數位入境卡。領行李後在入境大廳辦 SIM 卡或開 eSIM，換一點令吉現金，等 B。', q:'KLIA Terminal 1'},
+        {t:'16:45', who:'xh', tr:'plane', name:'B 抵達 KLIA T1', p:'入境、領行李約 40 分鐘。先跟 A 約好在入境大廳哪個出口等。', q:'KLIA Terminal 1'},
+        {t:'17:40', who:'two', tr:'grab', must:true, name:'KLIA T1 → 住處', p:'入境大廳照 Grab 指標到上車處，直接坐到 Bangsar South 的飯店，約 50–60 分鐘，下班時間會塞。', q:'KLIA Terminal 1'},
+        {t:'18:45', who:'two', tr:'walk', name:'住處入住', p:'14:00 後可入住。放好行李，洗把臉。', pt:'home'},
+        {split:'第一頓晚餐'},
+        {t:'19:15', who:'two', tr:'grab', name:'住處 → Mid Valley', p:'Grab 約 10 分鐘。', q:'Mid Valley Megamall'},
+        {t:'19:30', who:'trio', tr:'walk', must:true, name:'Mid Valley 會合、JW 換錢', p:'在 Mid Valley Megamall 跟 JW 會合，JW 先去商場裡的換錢店換錢。', q:'money changer Mid Valley Megamall'},
+        {t:'20:00', who:'trio', tr:'walk', must:true, name:'肉骨茶 bak kut teh 晚餐', p:'Mid Valley 附近吃。藥材湯底配白飯、油條、功夫茶。', q:'bak kut teh Mid Valley'},
+        {t:'21:30', who:'trio', tr:'grab', must:true, name:'宵夜：mamak 拉茶＋roti canai', p:'Mid Valley 坐 Grab 約 10 分鐘到 Bangsar。拉茶 teh tarik 配印度煎餅 roti canai，mamak 檔多數開到很晚。', q:'mamak Bangsar'},
+        {t:'22:30', who:'two', tr:'grab', name:'回住處', p:'Grab 約 10 分鐘。', pt:'home'}
+      ]
+    },
+    {
+      d:'1/20', w:'三', k:'黑風洞 · 雙子塔',
+      title:'黑風洞＋雙子塔夜景（兩人自己逛）',
+      note:'大寶森節（1/22）前兩天去黑風洞，人比平常多但還走得動；1/21、1/22 人潮最多，不要排。早上叫 Grab 直接去，中午回飯店休息。傍晚坐 LRT 不用轉車直達甘榜峇魯，走 Saloma 橋看夕陽、看雙子塔和噴泉，再坐同一條線回飯店。',
+      items:[
+        {t:'07:30', who:'all', tr:'grab', name:'住處 → 黑風洞', p:'Grab 約 30–40 分鐘，最簡單。早點去比較涼，人也少。', alt:'坐火車：Kerinchi 坐 LRT 3 站到 KL Sentral，轉 KTM Komuter 往 Batu Caves，終點站就是黑風洞，約 45 分鐘。'},
+        {t:'08:15', who:'all', tr:'walk', must:true, name:'黑風洞 Batu Caves', p:'272 階彩虹階梯，上面是石灰岩洞裡的印度廟。膝蓋要遮住，沒穿長褲可以在入口租圍巾。小心猴子搶食物和塑膠袋。節前已經開始有信徒背著卡瓦第上山，廣場會搭起攤位。', q:'Batu Caves', alt:'不要排 1/21、1/22：大寶森節前一天晚上到正日，黑風洞會有上百萬人，周邊封路。'},
+        {t:'10:00', who:'all', tr:'walk', name:'黑風洞 印度素食早餐', p:'廣場旁的素食餐廳，thosai 薄餅、印度炸餅、拉茶。', q:'Batu Caves vegetarian restaurant'},
+        {t:'11:00', who:'all', tr:'grab', name:'回住處休息', p:'Grab 約 30–40 分鐘。中午最熱、午後常下雷陣雨，在飯店睡個午覺，或去頂樓泳池。', pt:'home'},
+        {t:'13:00', who:'all', tr:'grab', name:'Mid Valley 午餐、逛街', p:'Grab 約 10 分鐘。商場裡什麼都吃得到，Village Grocer 超市先看一下手信。不想出門就在飯店附近吃。', q:'Mid Valley Megamall'},
+        {t:'17:00', who:'all', tr:'lrt', name:'Kerinchi → Kampung Baru', p:'LRT 往 Gombak 方向直達 9 站，約 20 分鐘，不用轉車。'},
+        {t:'17:30', who:'all', tr:'walk', must:true, name:'甘榜峇魯 椰漿飯 nasi lemak', p:'市中心的馬來村，木造高腳屋後面就是雙子塔。先點一份椰漿飯分著吃。', q:'nasi lemak Kampung Baru'},
+        {t:'18:45', who:'all', tr:'walk', must:true, name:'Saloma Link 天橋 看夕陽', p:'從甘榜峇魯走到 KLCC 的行人天橋，日落約 19:20，雙子塔亮燈，橋本身晚上會變色。', q:'Saloma Link'},
+        {t:'19:30', who:'all', tr:'walk', must:true, name:'雙子塔、KLCC 公園', p:'走到 KLCC 公園拍雙子塔全景。Suria KLCC 商場裡有紀伊國屋書店和美食街，晚餐在這裡解決最簡單。', q:'Petronas Twin Towers', alt:'想上觀景台：Petronas Twin Towers 的 Skybridge 要先在官網訂時段，週一休。'},
+        {t:'20:00', who:'all', tr:'walk', must:true, name:'KLCC 湖畔音樂噴泉', p:'Lake Symphony 晚上 20:00 起有幾個場次，在 Suria KLCC 後面的平台看。場次出發前再查一次。', q:'KLCC Park Lake Symphony'},
+        {t:'21:00', who:'all', tr:'lrt', name:'KLCC → Kerinchi 回飯店', p:'KLCC 站坐 LRT 往 Putra Heights 方向直達，約 25 分鐘。', pt:'home'}
+      ]
+    },
+    {
+      d:'1/21', w:'四', k:'舊城 · 亞羅街',
+      title:'舊城區散步（兩人自己逛）',
+      note:'坐 LRT 不用轉車直達 Pasar Seni，舊城景點都在走路 10 分鐘內：海南茶室早餐、鬼仔巷、茨廠街、中央藝術坊、佔美清真寺、獨立廣場。午休後去 GMBB 文創商場，晚上走到亞羅街吃宵夜攤。',
+      items:[
+        {t:'08:30', who:'all', tr:'lrt', name:'Kerinchi → Pasar Seni', p:'LRT 往 Gombak 方向 5 站，約 12 分鐘。'},
+        {t:'09:00', who:'all', tr:'walk', must:true, name:'海南茶室早餐', p:'鬼仔巷一帶。海南茶室三件套：咖椰吐司、半生熟蛋、海南茶（咖啡加茶），也有椰漿飯。熱門的店常要排隊，早點到。', q:'kaya toast Kwai Chai Hong'},
+        {t:'09:50', who:'all', tr:'walk', must:true, name:'鬼仔巷 Kwai Chai Hong', p:'戰前老屋後巷，復古壁畫和 3D 互動裝置，過年前後常有節慶燈飾。周邊老屋改的咖啡廳、餐酒館很多。', q:'Kwai Chai Hong'},
+        {t:'10:20', who:'all', tr:'walk', name:'茨廠街 → 關帝廟、馬里安曼印度廟', p:'走路 5 分鐘內。馬里安曼廟是大寶森節銀車出發的地方，節前一天廟裡會很熱鬧，進去要脫鞋。', q:'Sri Mahamariamman Temple Kuala Lumpur'},
+        {t:'10:50', who:'all', tr:'walk', must:true, name:'中央藝術坊 Central Market', p:'1937 年的裝飾藝術風格老市場，裡面是三大族群的手工藝和文創市集，蠟染布、錫器、手信都在這買。旁邊的 Annexe 大樓有民族藝術館和小型展覽。冷氣很強，順便躲太陽。', q:'Central Market Kuala Lumpur'},
+        {t:'11:45', who:'all', tr:'walk', must:true, name:'佔美清真寺 Masjid Jamek', p:'中央藝術坊走約 8 分鐘，在兩條河交會處，吉隆坡就是在這裡起家的。要穿長袖長褲，門口會借長袍、頭巾。禮拜時間不開放。', q:'Masjid Jamek Kuala Lumpur', alt:'River of Life：清真寺前的河岸步道，晚上有藍色燈光和水霧。'},
+        {t:'12:10', who:'all', tr:'walk', must:true, name:'獨立廣場 Dataran Merdeka', p:'蘇丹阿都沙末大樓、旗桿、KL City Gallery 門口的 I ♥ KL 拍照點。中午很曬，拍完就走。', q:'Dataran Merdeka'},
+        {t:'12:45', who:'all', tr:'lrt', must:true, name:'海南雞扒午餐', p:'Masjid Jamek 站坐 LRT 往 Gombak 一站到 Dang Wangi；或 Grab 約 10 分鐘。老茶餐室吃海南雞扒 chicken chop、豬肉捲 roti babi、咖椰吐司。', q:'Hainanese chicken chop Dang Wangi'},
+        {t:'14:00', who:'all', tr:'lrt', name:'回住處休息', p:'Dang Wangi 坐 LRT 往 Putra Heights 直達 Kerinchi，約 20 分鐘。', pt:'home'},
+        {t:'16:30', who:'all', tr:'grab', must:true, name:'GMBB 文創商場', p:'Grab 約 20 分鐘，Jalan Robertson。全馬第一座文創商場，整棟都是本地插畫家、獨立設計品牌、手作工坊和小畫廊。', q:'GMBB Kuala Lumpur'},
+        {t:'18:30', who:'all', tr:'walk', name:'Pavilion KL', p:'GMBB 走約 10 分鐘，武吉免登最大的商場，過年前有大型新春佈置。逛累了就往亞羅街走。', q:'Pavilion Kuala Lumpur'},
+        {t:'19:30', who:'all', tr:'walk', must:true, name:'亞羅街 Jalan Alor 晚餐', p:'Pavilion 走約 8 分鐘。烤雞翅、炒粿條、沙爹，有榴槤攤。', q:'Jalan Alor'},
+        {t:'21:30', who:'all', tr:'grab', name:'回住處', p:'Grab 約 20 分鐘，最簡單。', pt:'home', alt:'坐車：Bukit Bintang 站坐 MRT 到 Pasar Seni，轉 LRT 到 Kerinchi，約 35 分鐘。'}
+      ]
+    },
+    {
+      d:'1/22', w:'五', k:'大寶森節 · JW 加入',
+      title:'大寶森節（吉隆坡放假，JW 一起）',
+      note:'吉隆坡和雪蘭莪今天放大寶森節假，JW 請假一起玩，09:30 直接在 Village Park 會合。黑風洞會有上百萬人，1/20 已經去過，今天不要靠近。早上吃椰漿飯、逛 Mid Valley，中午在 Brickfields 小印度吃蕉葉飯，午休後去天后宮看燈籠，晚上叫菜吃煮炒，最後回茨廠街吃金蓮記福建麵。',
+      items:[
+        {t:'09:30', who:'trio', tr:'grab', must:true, name:'Village Park 椰漿飯早餐', p:'Damansara Uptown，住處坐 Grab 約 15 分鐘。很多人推薦的 nasi lemak，炸雞一定要加。人多但翻桌快。', q:'Village Park Restaurant Damansara Uptown'},
+        {t:'11:00', who:'trio', tr:'grab', name:'Mid Valley Megamall / The Gardens', p:'Grab 約 15 分鐘。兩個商場連在一起，Village Grocer 超市可以先買手信。', q:'Mid Valley Megamall'},
+        {t:'12:45', who:'trio', tr:'grab', must:true, name:'Brickfields 小印度 蕉葉飯', p:'Mid Valley Grab 約 10 分鐘。蕉葉飯 banana leaf rice，用手吃，飯和咖哩可以一直加。今天是大寶森節，這一帶很有過節氣氛，花環攤、印度甜點店都開。', q:'banana leaf rice Brickfields'},
+        {t:'14:00', who:'two', tr:'grab', name:'回住處午休', p:'Grab 約 10 分鐘，明天要早起去馬六甲。', pt:'home'},
+        {t:'16:30', who:'trio', tr:'grab', must:true, name:'天后宮 Thean Hou Temple', p:'住處坐 Grab 約 10 分鐘，山坡上的三層中式廟宇，過年前會掛滿紅燈籠。待到天黑亮燈最好拍。', q:'Thean Hou Temple'},
+        {t:'19:00', who:'trio', tr:'grab', must:true, name:'叫菜（煮炒 tze char）', p:'天后宮 Grab 約 15 分鐘，在 Pudu 一帶。三個人叫四道菜配白飯剛好。', q:'tze char Pudu'},
+        {t:'20:45', who:'trio', tr:'grab', must:true, name:'茨廠街夜市＋金蓮記福建麵', p:'Grab 約 10 分鐘。晚上的茨廠街跟早上完全不一樣。金蓮記的黑色福建炒麵晚上才開，三個人分一盤當宵夜。', q:'Kim Lian Kee Jalan Petaling'},
+        {t:'22:15', who:'two', tr:'lrt', name:'回住處', p:'Pasar Seni 坐 LRT 往 Putra Heights 5 站到 Kerinchi。', pt:'home'}
+      ]
+    },
+    {
+      d:'1/23', w:'六', k:'馬六甲 · JW 一起',
+      title:'馬六甲一日遊（JW 一起）',
+      note:'JW 一起去，三個人從 TBS 總站坐 KKKL Express，10:00 出發、12:36 到 Melaka Sentral，回程 20:30 出發、23:06 回到 TBS。馬六甲古城開車很塞、很難停車，坐巴士比較輕鬆。中午到先吃雞飯粒，下午逛雞場街、娘惹文物館、荷蘭紅屋、聖保羅山，傍晚坐遊船，晚上逛雞場街夜市再坐巴士回吉隆坡。今天是大寶森節連假週末，三個人的來回票先在 redBus 買好。',
+      items:[
+        {t:'09:20', who:'two', tr:'grab', name:'住處 → TBS 巴士總站', p:'Grab 約 10 分鐘到 Terminal Bersepadu Selatan（TBS）。', q:'Terminal Bersepadu Selatan', alt:'坐車：Kerinchi 坐 LRT 3 站到 KL Sentral，轉 KLIA Transit 或 KTM 一站到 Bandar Tasik Selatan，約 40 分鐘。'},
+        {t:'09:40', who:'jw', tr:'grab', name:'JW 到 TBS 會合', p:'09:40 在 TBS 巴士月台附近會合，一起上 10:00 的車。', q:'Terminal Bersepadu Selatan'},
+        {t:'10:00', who:'trio', tr:'bus', must:true, name:'KKKL Express：TBS → Melaka Sentral', p:'10:00 開、12:36 到，約 RM 20，Executive 2+1 座位。週末票很快賣完，先在 redBus 買好來回票。到了 Melaka Sentral 再 Grab 約 15 分鐘到古城。', alt:'想省事：包 Grab 或包車一日來回，三個人分攤也不算貴；但古城區塞車、難停車，下車點要先講好。'},
+        {t:'13:00', who:'trio', tr:'walk', must:true, name:'中華茶室 雞飯粒 午餐', p:'雞場街口，海南雞飯捏成球。週末排隊很長，賣完就收，營業日出發前查。', q:'Chung Wah Chicken Rice Ball Melaka', alt:'排太久：附近還有好幾家雞飯粒。'},
+        {t:'13:45', who:'trio', tr:'walk', name:'煎蕊 Cendol 消暑', p:'椰糖、椰奶、綠色粉條加刨冰，雞場街上好幾家。', q:'cendol Jonker Street Melaka'},
+        {t:'14:15', who:'trio', tr:'walk', name:'峇峇娘惹文物館', p:'荷蘭街上的娘惹老宅，看土生華人的家具和生活。', q:'Baba & Nyonya Heritage Museum Melaka'},
+        {t:'15:15', who:'trio', tr:'walk', must:true, name:'雞場街 Jonker Street', p:'過河就到。老店、古董、娘惹糕、白咖啡。', q:'Jonker Street Melaka'},
+        {t:'15:45', who:'trio', tr:'walk', must:true, name:'荷蘭紅屋廣場', p:'基督教堂、Stadthuys 紅色建築群和鐘樓，馬六甲的明信片畫面。河邊有掛滿花、放音樂的三輪車。', q:'Dutch Square Melaka'},
+        {t:'16:15', who:'trio', tr:'walk', must:true, name:'聖保羅山 → 古城門 A Famosa', p:'紅屋旁邊的小山，山頂是聖保羅教堂遺址，下山就是葡萄牙時期留下的古城門，約 45 分鐘。', q:"St. Paul's Hill Melaka"},
+        {t:'17:00', who:'trio', tr:'walk', name:'河邊咖啡館休息', p:'走了一下午，沿馬六甲河找間咖啡館坐一下。', q:'Melaka River Walk'},
+        {t:'17:45', who:'trio', tr:'boat', must:true, name:'馬六甲河遊船', p:'約 45 分鐘，沿河經過壁畫和老倉庫，傍晚到天黑最漂亮。', q:'Melaka River Cruise'},
+        {t:'18:30', who:'trio', tr:'walk', must:true, name:'雞場街夜市 Jonker Walk', p:'只有週五到週日晚上，整條雞場街變成夜市，晚餐邊走邊吃，逛到約 19:45。', q:'Jonker Street Melaka'},
+        {t:'19:45', who:'trio', tr:'grab', name:'雞場街 → Melaka Sentral', p:'Grab 約 15 分鐘。到櫃台把網路票換成登車證，至少提早 15 分鐘到。'},
+        {t:'20:30', who:'trio', tr:'bus', must:true, name:'KKKL Express：Melaka Sentral → TBS', p:'20:30 開、23:06 到 TBS（Terminal Bersepadu Selatan），約 RM 20。'},
+        {t:'23:10', who:'two', tr:'grab', name:'TBS → 回住處', p:'Grab 約 10 分鐘。', pt:'home'},
+        {t:'23:10', who:'jw', tr:'grab', name:'JW 從 TBS 回家', p:'在 TBS 解散。'}
+      ]
+    },
+    {
+      d:'1/24', w:'日', k:'A 回台北',
+      title:'A 回台北',
+      note:'早上睡晚一點，吃點心當早午餐。A 13:00 出發去機場。B 下午在 Bangsar 晃晃，傍晚逛 Bangsar 週日夜市。',
+      items:[
+        {t:'09:30', who:'all', tr:'grab', must:true, name:'點心 dim sum 早午餐', p:'A 中午要出發，在 Bangsar 或 Mid Valley 附近吃。蝦餃、燒賣、腸粉配一壺茶。', q:'dim sum Bangsar'},
+        {t:'11:30', who:'xk', tr:'walk', name:'A 收行李', p:'房間 B 繼續住，不用辦退房。', pt:'home'},
+        {t:'13:00', who:'xk', tr:'grab', name:'住處 → 機場 KLIA T1', p:'從住處直接 Grab 到第一航廈，約 50–60 分鐘。', q:'KLIA Terminal 1'},
+        {t:'14:00', who:'xk', tr:'plane', name:'抵達 KLIA T1', p:'星宇櫃台大約起飛前 1 小時關。機場也買得到 Beryl\'s 和白咖啡，但超市比較便宜。', q:'KLIA Terminal 1'},
+        {t:'16:25', who:'xk', tr:'plane', name:'回台北班機起飛', p:'21:15 到桃園第二航廈。'},
+        {t:'13:00', who:'xh', tr:'grab', name:'Bangsar 咖啡店、Bangsar Village', p:'Telawi 一帶的咖啡店、選物店。', q:'Bangsar Village'},
+        {t:'15:30', who:'xh', tr:'grab', name:'B 回飯店休息', p:'明天開始上班。', pt:'home'},
+        {t:'18:00', who:'xh', tr:'grab', must:true, name:'Bangsar 週日夜市', p:'週日傍晚在 Bangsar Baru 擺攤，炒粿條、沙爹、椰子水、水果。', q:'Bangsar Sunday Night Market', pend:'確切位置和時間出發前再查一次。'},
+        {t:'20:30', who:'xh', tr:'grab', name:'回住處', p:'Grab 約 10 分鐘。', pt:'home'}
+      ]
+    },
+    {
+      d:'1/25', w:'一', k:'B 上班',
+      title:'B 上班第一天',
+      note:'B 到 Bangsar 辦公室上班，從 Kerinchi 坐 LRT 兩站。下班後在附近吃晚餐。週一很多老店公休，吃之前先查。',
+      items:[
+        {t:'08:30', who:'xh', tr:'lrt', name:'Kerinchi → Bangsar 上班', p:'LRT 往 Gombak 方向 2 站，約 5 分鐘，出站走約 5 分鐘到辦公室。尖峰很擠，或 Grab 約 10 分鐘。'},
+        {t:'09:00', who:'xh', tr:'walk', name:'到辦公室', p:'Bangsar 站附近。', q:'LRT Bangsar'},
+        {t:'12:30', who:'xh', tr:'walk', name:'午餐', p:'大樓和 Bangsar 站附近很多餐廳，跟同事一起吃。'},
+        {t:'18:30', who:'xh', tr:'grab', must:true, name:'下班晚餐', p:'可以跟同事一起吃。', pend:'1/22 沒去成天后宮，可以今晚去看燈籠，再到 Brickfields 吃飯；兩個地方離辦公室都只要 Grab 5–10 分鐘。'},
+        {t:'21:00', who:'xh', tr:'grab', name:'回住處整理行李', p:'明天上班前就退房。', pt:'home'}
+      ]
+    },
+    {
+      d:'1/26', w:'二', k:'上班 · 回首爾',
+      title:'上班後直接去機場',
+      note:'早上退房，行李帶到辦公室。下班後在 Bangsar 吃最後一頓，20:15 從 Bangsar 直接坐 Grab 去機場，約 50–60 分鐘。',
+      items:[
+        {t:'08:00', who:'xh', tr:'walk', name:'住處退房', p:'退房時間 12:00，上班前就退。先問同事行李能不能放辦公室。', pt:'home', alt:'辦公室不方便放：寄放在住處櫃台，下班 Grab 回來拿再去機場，多 20–30 分鐘。'},
+        {t:'08:20', who:'xh', tr:'grab', name:'Grab 到辦公室', p:'帶著行李坐 Grab 比較方便，約 10 分鐘。'},
+        {t:'09:00', who:'xh', tr:'walk', name:'上班最後一天', p:'Bangsar 辦公室。', q:'LRT Bangsar'},
+        {t:'18:00', who:'xh', tr:'grab', must:true, name:'最後一頓晚餐', p:'辦公室附近或 Bangsar Baru，Grab 約 5 分鐘。20:15 前要出發去機場。', q:'Jalan Telawi Bangsar'},
+        {t:'20:15', who:'xh', tr:'grab', name:'Bangsar → 機場 KLIA T1', p:'起飛前約 3 小時出發，Grab 直接到第一航廈，約 50–60 分鐘。行李放在住處的話，先回住處拿再直接去機場。'},
+        {t:'21:15', who:'xh', tr:'plane', name:'抵達 KLIA T1', p:'馬航櫃台大約起飛前 1 小時關，提早 2 小時到。', q:'KLIA Terminal 1'},
+        {t:'23:15', who:'xh', tr:'plane', name:'回首爾班機起飛', p:'1/27（三）06:30 到仁川第一航廈。'}
+      ]
+    }
+  ];
+
+  var TODO = [
+    ['填 MDAC 數位入境卡', 'A、B 都要，抵達前 3 天內在馬來西亞移民局官網填，免費'],
+    ['住處訂房確認', '1/19–1/24 兩人，1/24–1/26 B 一人；告訴飯店 19:00 左右到'],
+    ['B 問辦公室能不能放行李', '1/26 下班直接去機場'],
+    ['買馬六甲來回巴士票（三張）', 'KKKL Express：1/23（六）TBS 10:00 去、Melaka Sentral 20:30 回，每張約 RM 20，在 redBus 買，週末先買'],
+    ['下載 Grab', '綁信用卡，吉隆坡叫車主要靠它'],
+    ['換令吉現金', '小販、夜市、黑風洞多收現金，每人先準備 RM300–500'],
+    ['LRT、MRT 怎麼刷', '出發前確認信用卡能不能感應進站；不行就在車站買 Touch \'n Go 卡'],
+    ['英規三腳轉接頭', '跟香港一樣是 BS1363'],
+    ['寺廟、清真寺服裝', '黑風洞、佔美清真寺要遮膝蓋和肩膀，帶一件薄長褲或圍巾'],
+    ['雨具、防曬、防蚊', '1 月午後常有雷陣雨'],
+    ['JW 1/22（五）請假', '大寶森節一起玩，1/23（六）一起去馬六甲'],
+    ['查大寶森節資訊', '1/22 吉隆坡放假，黑風洞 1/21–1/22 封路、人潮最多；1/20 去之前也看一下新聞']
+  ];
+
+  var SHOP = [
+    ['白咖啡', '舊街場 OldTown、益昌 Aik Cheong 三合一'],
+    ['Beryl\'s 巧克力', '提拉米蘇杏仁口味最多人買'],
+    ['咖椰醬', '超市罐裝，或 1/21 在海南茶室買自製的'],
+    ['泡麵', 'MyKuali 檳城白咖哩麵、Mamee、Maggi 咖哩麵'],
+    ['肉骨茶包', '超市就有，回家自己煮'],
+    ['蠟染布、文創小物', '中央藝術坊（1/21）、GMBB（1/21）']
+  ];
+
+  var PLACES = [
+    ['肉骨茶 bak kut teh','1/19 晚 JW','bak kut teh Mid Valley'],
+    ['mamak 拉茶＋roti canai','1/19 宵夜 JW','mamak Bangsar'],
+    ['海南茶室早餐','1/21 早','kaya toast Kwai Chai Hong'],
+    ['海南雞扒 chicken chop','1/21 午','Hainanese chicken chop Dang Wangi'],
+    ['椰漿飯 nasi lemak','1/20 傍晚','nasi lemak Kampung Baru'],
+    ['GMBB 文創商場','1/21 下午','GMBB Kuala Lumpur'],
+    ['烤雞翅 亞羅街','1/21 晚','chicken wings Jalan Alor'],
+    ['Village Park 椰漿飯','1/22 早 JW','Village Park Restaurant Damansara Uptown'],
+    ['蕉葉飯 banana leaf rice','1/22 午','banana leaf rice Brickfields'],
+    ['叫菜（煮炒 tze char）','1/22 晚','tze char Pudu'],
+    ['金蓮記 福建麵','1/22 宵夜','Kim Lian Kee Jalan Petaling'],
+    ['中華茶室 雞飯粒','1/23 午 馬六甲 JW','Chung Wah Chicken Rice Ball Melaka'],
+    ['點心 dim sum','1/24 早午餐','dim sum Bangsar']
+  ];
+
+  var OPTIONS = [
+    {area:'近郊一日遊', fit:'換掉 1/22 或 1/23', items:[
+      ['雲頂高原 Genting Highlands','開車約 1 小時，涼快約 20°C，纜車、賭場、主題樂園、Outlet'],
+      ['布城 Putrajaya','粉紅清真寺、湖景'],['巴生肉骨茶','Klang 發源地，早上吃'],['瓜雪螢火蟲','1/22 滿月，螢火蟲比較暗']
+    ]},
+    {area:'舊城 · 茨廠街', fit:'1/21 · 1/22 晚', items:[
+      ["Merchant's Lane",'老屋咖啡廳'],['Old China Café','娘惹菜'],['Kasturi Walk','中央藝術坊旁邊的小販街'],['River of Life','晚上的藍色河岸'],['Madras Lane Curry Laksa','茨廠街市場內 早上']
+    ]},
+    {area:'KLCC · 武吉免登', fit:'1/20 晚 · 1/21 晚', items:[
+      ['Lot 10 Hutong','老字號小販美食街'],['Heli Lounge Bar','頂樓停機坪 看夕陽'],['Bijan Bar & Restaurant','馬來菜 要訂位'],['Changkat Bukit Bintang','酒吧街'],
+      ['Petronas Twin Towers Skybridge','要先訂 週一休'],['KL Tower','觀景台'],['The Exchange TRX','新商場 頂樓公園'],['ICC Pudu','小販早餐'],['Aquaria KLCC','水族館 下雨用'],['Merdeka 118','觀景台開放狀況出發前查']
+    ]},
+    {area:'Bangsar · Mid Valley', fit:'1/19 · 1/24–1/26', items:[
+      ["Devi's Corner",'印度餐 開很晚'],['APW Bangsar','老印刷廠改的咖啡、市集'],['Bangsar Village','超市 選物'],['The Gardens Mall','Mid Valley 旁']
+    ]},
+    {area:'實用', fit:'隨時', items:[
+      ['Village Grocer Bangsar Village','超市 買手信'],['Batu Caves KTM station','黑風洞火車站']
+    ]}
+  ];
+
+  /* 地圖點：座標來自 OpenStreetMap Nominatim，少數幾點是估的 */
+  var MPTS = [
+    {q:'Bangsar South', b:'住處', la:3.114, lo:101.665, home:true},
+    {q:'LRT Bangsar', b:'辦公室', la:3.128, lo:101.678},
+    {q:'KL Sentral', b:'KL Sentral', la:3.1340967, lo:101.6865338},
+    {q:'kaya toast Kwai Chai Hong', b:'海南茶室', la:3.1413488, lo:101.6976799},
+    {q:'Kwai Chai Hong', b:'鬼仔巷', la:3.1416091, lo:101.6977314},
+    {q:'Sri Mahamariamman Temple Kuala Lumpur', b:'印度廟', la:3.1434383, lo:101.6962607},
+    {q:'Central Market Kuala Lumpur', b:'中央藝術坊', la:3.1445997, lo:101.6955316},
+    {q:'Masjid Jamek Kuala Lumpur', b:'佔美清真寺', la:3.149999, lo:101.6969257},
+    {q:'Dataran Merdeka', b:'獨立廣場', la:3.1487691, lo:101.6936377},
+    {q:'Hainanese chicken chop Dang Wangi', b:'雞扒', la:3.1564828, lo:101.7003022},
+    {q:'nasi lemak Kampung Baru', b:'甘榜峇魯', la:3.1624468, lo:101.7044457},
+    {q:'Saloma Link', b:'Saloma 橋', la:3.1608812, lo:101.7090489},
+    {q:'Petronas Twin Towers', b:'雙子塔', la:3.1579679, lo:101.7112048},
+    {q:'KLCC Park Lake Symphony', b:'噴泉', la:3.1555803, lo:101.7147801},
+    {q:'Jalan Alor', b:'亞羅街', la:3.1455473, lo:101.7084901},
+    {q:'Lot 10 Hutong', b:'Lot 10', la:3.1463524, lo:101.7119751},
+    {q:'GMBB Kuala Lumpur', b:'GMBB', la:3.1427, lo:101.7055},
+    {q:'Pavilion Kuala Lumpur', b:'Pavilion', la:3.149154, lo:101.7129531},
+    {q:'Heli Lounge Bar', b:'Heli Lounge', la:3.1511863, lo:101.7098465},
+    {q:'Bijan Bar & Restaurant', b:'Bijan', la:3.1484, lo:101.7062},
+    {q:'Changkat Bukit Bintang', b:'Changkat', la:3.1476819, lo:101.707536},
+    {q:'Village Park Restaurant Damansara Uptown', b:'Village Park', la:3.1377593, lo:101.6233892},
+    {q:'Mid Valley Megamall', b:'Mid Valley', la:3.1176552, lo:101.6773741},
+    {q:'Thean Hou Temple', b:'天后宮', la:3.1218431, lo:101.6876446},
+    {q:'Little India Brickfields', b:'小印度', la:3.128973, lo:101.6839509},
+    {q:'banana leaf rice Brickfields', b:'蕉葉飯', la:3.1293, lo:101.6850},
+    {q:'tze char Pudu', b:'煮炒', la:3.1381, lo:101.7108},
+    {q:'Kim Lian Kee Jalan Petaling', b:'金蓮記', la:3.1443421, lo:101.6975031},
+    {q:'mamak Bangsar', b:'mamak', la:3.1286395, lo:101.6692782},
+    {q:'Jalan Telawi Bangsar', b:'Telawi', la:3.1294861, lo:101.6701439},
+    {q:'Bangsar Village', b:'Bangsar Village', la:3.1295964, lo:101.670846},
+    {q:'Bangsar Sunday Night Market', b:'週日夜市', la:3.1306, lo:101.6716},
+    {q:'Batu Caves', b:'黑風洞', la:3.2377959, lo:101.6813757},
+    {q:'KLIA Terminal 1', b:'機場 T1', la:2.7456, lo:101.7072},
+    {q:'Dutch Square Melaka', b:'馬六甲 紅屋', la:2.1942, lo:102.2487},
+    {q:"St. Paul's Hill Melaka", b:'聖保羅山', la:2.1922, lo:102.2499},
+    {q:'Jonker Street Melaka', b:'雞場街', la:2.1957, lo:102.2467},
+    {q:'Chung Wah Chicken Rice Ball Melaka', b:'中華茶室', la:2.1950, lo:102.2475},
+    {q:'cendol Jonker Street Melaka', b:'Cendol', la:2.1966, lo:102.2460},
+    {q:'Baba & Nyonya Heritage Museum Melaka', b:'娘惹文物館', la:2.1960, lo:102.2452},
+    {q:'Melaka River Walk', b:'河邊', la:2.1980, lo:102.2478},
+    {q:'Melaka River Cruise', b:'遊船', la:2.1995, lo:102.2480}
+  ];
+
+  var state = {day:0, who:'all'};
+  try { var s = JSON.parse(localStorage.getItem('kl-trip-view')||'{}'); if (s.day in DAYS) state.day = s.day; if (s.who) state.who = s.who; } catch(e){}
+  var hm = location.hash.match(/^#day([1-8])$/); if (hm) state.day = +hm[1] - 1;
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderTabs(){
+    document.getElementById('daytabs').innerHTML = DAYS.map(function(d,i){
+      return '<button type="button" class="daytab" role="tab" id="tab-'+i+'" aria-selected="'+(i===state.day)+'" aria-controls="daypanel" data-i="'+i+'">'+
+        '<div class="d">'+esc(d.d)+'</div><div class="w">星期'+esc(d.w)+'</div><div class="k">'+esc(d.k)+'</div></button>';
+    }).join('');
+  }
+
+  function whoTags(ps){
+    if (ps.length === 3) return '<span class="tag who-all">三人</span>';
+    if (ps.length === 2 && ps.indexOf('jw') < 0) return '<span class="tag who-all">兩人</span>';
+    return ps.map(function(p){ return '<span class="tag who-'+p+'">'+NAME[p]+'</span>'; }).join('');
+  }
+
+  function renderDay(){
+    var d = DAYS[state.day];
+    var html = '<div class="day-title"><h3>'+esc(d.title)+'</h3><p>'+esc(d.note)+'</p></div><ol class="tl">';
+    var shown = 0;
+    d.items.forEach(function(it){
+      if (it.split){ if (state.who === 'all') html += '<li class="split">'+esc(it.split)+'</li>'; return; }
+      var ps = people(it);
+      if (state.who !== 'all' && ps.indexOf(state.who) < 0) return;
+      shown++;
+      var tr = TR[it.tr];
+      var dw = (ps.length === 3 || (ps.length === 2 && ps.indexOf('jw') < 0)) ? 'all' : ps.length === 1 ? ps[0] : 'mix';
+      html += '<li class="ev" data-who="'+dw+'" style="animation-delay:'+(Math.min(shown,12)*35)+'ms">'+
+        '<div class="t">'+esc(it.t)+'</div><span class="dot" aria-hidden="true"></span>'+
+        '<div class="card"><div class="tags">'+whoTags(ps)+
+          (tr ? '<span class="tag '+tr[1]+'">'+tr[0]+'</span>' : '')+
+          (it.must ? '<span class="tag must">必去</span>' : '')+
+        '</div><h4>'+esc(it.name)+'</h4>'+
+        (it.p ? '<p>'+esc(it.p)+'</p>' : '')+
+        (it.pend ? '<p class="alt pend"><b>待定</b> '+esc(it.pend)+'</p>' : '')+
+        (it.alt ? '<p class="alt"><b>Plan B</b> '+esc(it.alt)+'</p>' : '')+
+        (it.q ? '<div class="links"><a href="'+map(it.q)+'" target="_blank" rel="noopener">在 Google Maps 打開 ↗</a></div>' : '')+
+        '</div></li>';
+    });
+    html += '</ol>';
+    if (!shown) html += '<p class="tl-empty">這天沒有'+NAME[state.who]+'的行程。</p>';
+    document.getElementById('daypanel').innerHTML = html;
+    document.querySelectorAll('.daytab').forEach(function(b){ b.setAttribute('aria-selected', String(+b.dataset.i === state.day)); });
+    document.querySelectorAll('.filter button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.who === state.who)); });
+    try { localStorage.setItem('kl-trip-view', JSON.stringify(state)); } catch(e){}
+  }
+
+  document.getElementById('daytabs').addEventListener('click', function(e){
+    var b = e.target.closest('.daytab'); if (!b) return;
+    state.day = +b.dataset.i; renderDay();
+  });
+  document.querySelector('.filter').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    state.who = b.dataset.who; renderDay();
+  });
+
+  function checklist(id, items, key){
+    var done = {};
+    try { done = JSON.parse(localStorage.getItem(key)||'{}') || {}; } catch(e){ done = {}; }
+    var ul = document.getElementById(id+'list');
+    function count(){
+      var n = items.filter(function(_,i){ return done[i]; }).length;
+      document.getElementById(id+'-count').textContent = n + ' / ' + items.length + ' 完成';
+    }
+    function render(){
+      ul.innerHTML = items.map(function(t,i){
+        return '<li><label><input type="checkbox" data-i="'+i+'"'+(done[i]?' checked':'')+'><span class="tx">'+esc(t[0])+'<span class="sub">'+esc(t[1])+'</span></span></label></li>';
+      }).join('');
+      count();
+    }
+    ul.addEventListener('change', function(e){
+      var cb = e.target; if (cb.type !== 'checkbox') return;
+      done[cb.dataset.i] = cb.checked;
+      try { localStorage.setItem(key, JSON.stringify(done)); } catch(e2){}
+      count();
+    });
+    document.getElementById(id+'-reset').addEventListener('click', function(){
+      done = {};
+      try { localStorage.removeItem(key); } catch(e){}
+      render();
+    });
+    return render;
+  }
+  var renderTodo = checklist('todo', TODO, 'kl-trip-todo');
+  var renderShop = checklist('shop', SHOP, 'kl-trip-shop');
+
+  document.getElementById('places').innerHTML = PLACES.map(function(p){
+    return '<a class="place" href="'+map(p[2])+'" target="_blank" rel="noopener"><span class="area">'+esc(p[1])+'</span>'+esc(p[0])+'</a>';
+  }).join('');
+  document.getElementById('options-list').innerHTML = OPTIONS.map(function(g){
+    return '<div class="opt-group"><h3>'+esc(g.area)+'<span class="fit">'+esc(g.fit)+'</span></h3><div class="places">'+
+      g.items.map(function(p){
+        return '<a class="place" href="'+map(p[0])+'" target="_blank" rel="noopener">'+esc(p[0])+'<span class="note">'+esc(p[1])+'</span></a>';
+      }).join('')+'</div></div>';
+  }).join('');
+
+  /* 地圖 */
+  var PTQ = {}; MPTS.forEach(function(p){ PTQ[p.q] = p; });
+  var HOME = MPTS[0];
+  var RIDE = {lrt:1, mrt:1, rail:1, ktm:1, grab:1, car:1, boat:1, plane:1};
+  var mapView = 'all', mapOpen = false;
+  try { var mv = localStorage.getItem('kl-map-view'); if (mv === 'core' || mv === 'all') mapView = mv; } catch(e){}
+
+  function ptFor(it){ return it.pt === 'home' ? HOME : (it.q ? (PTQ[it.q] || null) : null); }
+  function routeOf(dayIdx, who){
+    var seq = [];
+    DAYS[dayIdx].items.forEach(function(it){
+      if (it.split || people(it).indexOf(who) < 0) return;
+      var p = ptFor(it); if (!p) return;
+      if (seq.length && seq[seq.length-1].p === p) return;
+      seq.push({p:p, tr:it.tr});
+    });
+    if (seq.length && who !== 'jw' && dayIdx > 0 && seq[0].p !== HOME) seq.unshift({p:HOME, tr:'walk'});
+    return seq;
+  }
+
+  function renderMap(){
+    if (!mapOpen || typeof MAPBASE === 'undefined') return;
+    var V = MAPBASE[mapView];
+    function X(lo){ return (lo - V.lo0) * V.sx; }
+    function Y(la){ return (V.la1 - la) * V.sy; }
+    var fs = Math.round(V.w / 30), r = Math.max(5, Math.round(V.w / 80)), sw = Math.max(3, V.w / 140);
+    document.getElementById('map-title').textContent = DAYS[state.day].d + ' 星期' + DAYS[state.day].w + ' 路線';
+
+    var whos = state.who === 'all' ? ALLP : [state.who];
+    var segs = {}, used = {};
+    whos.forEach(function(w){
+      var seq = routeOf(state.day, w);
+      seq.forEach(function(s){ used[s.p.q] = true; });
+      for (var i = 1; i < seq.length; i++){
+        var a = seq[i-1].p, b = seq[i].p, key = a.q + '>' + b.q;
+        if (!segs[key]) segs[key] = {a:a, b:b, ws:[], dash:!!RIDE[seq[i].tr]};
+        if (segs[key].ws.indexOf(w) < 0) segs[key].ws.push(w);
+      }
+    });
+
+    var svg = '<svg viewBox="0 0 '+V.w+' '+V.h+'" role="img" aria-label="吉隆坡地圖與當天路線" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect class="land" x="0" y="0" width="'+V.w+'" height="'+V.h+'"/>' +
+      '<path class="river" d="'+V.river+'"/>' +
+      '<path class="road" d="'+V.road+'"/>';
+    Object.keys(V.rail).forEach(function(col){ svg += '<path class="mtr" stroke="'+col+'" d="'+V.rail[col]+'"/>'; });
+
+    var lines = '', cases = '';
+    Object.keys(segs).forEach(function(k){
+      var s = segs[k], cls = s.ws.length > 1 ? 'both' : s.ws[0];
+      var x1 = X(s.a.lo).toFixed(1), y1 = Y(s.a.la).toFixed(1), x2 = X(s.b.lo).toFixed(1), y2 = Y(s.b.la).toFixed(1);
+      var da = s.dash ? ' stroke-dasharray="'+(sw*2.4).toFixed(1)+' '+(sw*1.6).toFixed(1)+'"' : '';
+      cases += '<line class="rt case" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke-width="'+(sw+3).toFixed(1)+'"/>';
+      lines += '<line class="rt '+cls+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke-width="'+sw.toFixed(1)+'"'+da+'/>';
+    });
+    svg += cases + lines;
+
+    var boxes = [], dots = '', labels = '', off = [];
+    function hit(b){ for (var i = 0; i < boxes.length; i++){ var o = boxes[i]; if (b.x < o.x+o.w && b.x+b.w > o.x && b.y < o.y+o.h && b.y+b.h > o.y) return true; } return b.x < 2 || b.y < 2 || b.x+b.w > V.w-2 || b.y+b.h > V.h-2; }
+    function inView(x,y){ return !(x < 6 || y < 6 || x > V.w-6 || y > V.h-6); }
+    var pts = MPTS.slice().sort(function(a,b){ return (used[b.q]?1:0) - (used[a.q]?1:0); });
+    pts.forEach(function(p){
+      var x = X(p.lo), y = Y(p.la);
+      if (!inView(x,y)){ if (used[p.q]) off.push(p); return; }
+      boxes.push({x:x-r, y:y-r, w:2*r, h:2*r});
+    });
+    pts.forEach(function(p){
+      var x = X(p.lo), y = Y(p.la);
+      if (!inView(x,y)) return;
+      var on = !!used[p.q], cls = p.home ? 'dot home' : (on ? 'dot on' : 'dot dim');
+      var lab = '';
+      if (on || p.home){
+        var tw = 0; for (var c = 0; c < p.b.length; c++) tw += /[\x00-\x7f]/.test(p.b[c]) ? fs*0.6 : fs;
+        var th = fs;
+        var tries = [
+          {x:x+r+3, y:y-th/2, ax:'start', tx:x+r+3, ty:y+th*0.36},
+          {x:x-r-3-tw, y:y-th/2, ax:'end', tx:x-r-3, ty:y+th*0.36},
+          {x:x-tw/2, y:y-r-3-th, ax:'middle', tx:x, ty:y-r-3-th*0.15},
+          {x:x-tw/2, y:y+r+2, ax:'middle', tx:x, ty:y+r+2+th*0.85}
+        ];
+        for (var i = 0; i < tries.length; i++){
+          var t = tries[i], bx = {x:t.x, y:t.y, w:tw, h:th};
+          if (!hit(bx)){ boxes.push(bx); lab = '<text class="lb" x="'+t.tx.toFixed(1)+'" y="'+t.ty.toFixed(1)+'" text-anchor="'+t.ax+'" font-size="'+fs+'" stroke-width="'+(fs/4).toFixed(1)+'">'+esc(p.b)+'</text>'; break; }
+        }
+      }
+      var item = '<a href="'+map(p.q)+'" target="_blank" rel="noopener"><title>'+esc(p.b)+'</title><circle class="'+cls+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on||p.home ? r : r*0.7).toFixed(1)+'" stroke-width="'+(r/3).toFixed(1)+'"/></a>';
+      if (on || p.home) labels += item + lab; else dots += item;
+    });
+    svg += dots + labels + '<text class="osm" x="6" y="'+(V.h-6)+'" font-size="'+Math.round(fs*0.7)+'">© OpenStreetMap 貢獻者</text></svg>';
+    document.getElementById('map-svg').innerHTML = svg;
+    document.getElementById('map-off').innerHTML = off.map(function(p){
+      return '<a href="'+map(p.q)+'" target="_blank" rel="noopener">'+esc(p.b)+'（不在這個範圍）</a>';
+    }).join('');
+    document.querySelectorAll('.map-views button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === mapView)); });
+  }
+
+  document.getElementById('map-toggle').addEventListener('click', function(){
+    mapOpen = !mapOpen;
+    this.setAttribute('aria-expanded', String(mapOpen));
+    document.getElementById('map-toggle-tx').textContent = mapOpen ? '收起地圖' : '看地圖';
+    document.getElementById('map-wrap').hidden = !mapOpen;
+    renderMap();
+  });
+  document.querySelector('.map-views').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    mapView = b.dataset.v;
+    try { localStorage.setItem('kl-map-view', mapView); } catch(err){}
+    renderMap();
+  });
+  var renderDayBase = renderDay;
+  renderDay = function(){ renderDayBase(); renderMap(); };
+
+  /* 記帳：存在這支手機（kl-exp、kl-rates），兩人用帳本代碼合併 */
+  var M_KEY = 'kl-exp', R_KEY = 'kl-rates';
+  var M_DAYS = ['出發前','1/19','1/20','1/21','1/22','1/23','1/24','1/25','1/26'];
+  var M_CATS = ['餐飲','交通','購物','門票','住宿','其他'];
+  var M_CATC = {'餐飲':'var(--red)','交通':'var(--blue)','購物':'var(--pink)','門票':'var(--green)','住宿':'var(--cyan)','其他':'var(--ink-2)'};
+  var M_PM = {cash:'現金', card:'刷卡', tng:'TNG', grab:'Grab'};
+  var M_SP = {all:'兩人平分', trio:'三人平分', xk:'只算 A', xh:'只算 B', jw:'只算 JW'};
+  function mLoad(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+  function mSave(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  var book = mLoad(M_KEY, {items:[], del:[]});
+  if (!book || !Array.isArray(book.items)) book = {items:[], del:[]};
+  if (!Array.isArray(book.del)) book.del = [];
+  var rates = mLoad(R_KEY, {tw:7.4, kr:330});
+  if (!(rates && rates.tw > 0 && rates.kr > 0)) rates = {tw:7.4, kr:330};
+  var mFilter = 'all';
+  var form = {c:'MYR', by:'xk', sp:'all', pm:'cash'};
+
+  function rm(e){ return e.c === 'TWD' ? e.a / rates.tw : e.c === 'KRW' ? e.a / rates.kr : e.a; }
+  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  function money(n){ return 'RM' + (Math.round(n*100)/100).toLocaleString('en-US', {maximumFractionDigits:2}); }
+  function cur(e){ return e.c === 'TWD' ? 'NT$' + fmt(e.a) : e.c === 'KRW' ? '₩' + fmt(e.a) : 'NT$' + fmt(e.a * rates.tw); }
+  function msg(t){ var el = document.getElementById('m-msg'); el.textContent = t; clearTimeout(msg.t); msg.t = setTimeout(function(){ el.textContent = ''; }, 3500); }
+  function shareOf(sp){ return sp === 'all' ? EVERY : sp === 'trio' ? ALLP : [sp]; }
+  function todayDay(){
+    var now = new Date(Date.now() + 8*3600000).toISOString().slice(0,10);
+    if (now < '2027-01-19') return '出發前';
+    if (now > '2027-01-26') return '1/26';
+    return '1/' + (+now.slice(8,10));
+  }
+
+  document.getElementById('m-cat').innerHTML = M_CATS.map(function(c){ return '<option>'+c+'</option>'; }).join('');
+  document.getElementById('m-day').innerHTML = M_DAYS.map(function(d){ return '<option'+(d===todayDay()?' selected':'')+'>'+d+'</option>'; }).join('');
+  document.getElementById('m-rate-tw').value = rates.tw;
+  document.getElementById('m-rate-kr').value = rates.kr;
+
+  function renderMoney(){
+    var items = book.items.slice().sort(function(a,b){ return (M_DAYS.indexOf(b.d) - M_DAYS.indexOf(a.d)) || (b.ts - a.ts); });
+    var shown = mFilter === 'all' ? items : items.filter(function(e){ return e.d === mFilter; });
+    var tot = shown.reduce(function(s,e){ return s + rm(e); }, 0);
+    document.getElementById('m-lb').textContent = mFilter === 'all' ? '全部支出' : mFilter + ' 支出';
+    document.getElementById('m-rm').textContent = money(tot);
+    document.getElementById('m-twd').textContent = 'NT$' + fmt(tot * rates.tw);
+    document.getElementById('m-krw').textContent = '₩' + fmt(tot * rates.kr);
+
+    /* 分帳永遠用全部的帳算 */
+    var paid = {xk:0, xh:0, jw:0}, owe = {xk:0, xh:0, jw:0};
+    items.forEach(function(e){
+      var v = rm(e), sh = shareOf(e.sp);
+      paid[e.by] += v;
+      sh.forEach(function(p){ owe[p] += v / sh.length; });
+    });
+    var rows = ALLP.filter(function(p){ return p !== 'jw' || paid.jw || owe.jw; }).map(function(p){
+      return '<div class="row"><span class="tag who-'+p+'">'+NAME[p]+'</span>付了 <b>'+money(paid[p])+'</b>，該出 <b>'+money(owe[p])+'</b></div>';
+    }).join('');
+    var bal = ALLP.map(function(p){ return {p:p, v:paid[p]-owe[p]}; });
+    var cred = bal.filter(function(x){ return x.v > 0.5; }).sort(function(a,b){ return b.v-a.v; });
+    var debt = bal.filter(function(x){ return x.v < -0.5; }).sort(function(a,b){ return a.v-b.v; });
+    var moves = [];
+    debt.forEach(function(d){
+      var left = -d.v;
+      cred.forEach(function(c){
+        if (left < 0.5 || c.v < 0.5) return;
+        var amt = Math.min(left, c.v);
+        moves.push(NAME[d.p] + ' 給 ' + NAME[c.p] + ' ' + money(amt) + '（NT$' + fmt(amt*rates.tw) + '）');
+        left -= amt; c.v -= amt;
+      });
+    });
+    rows += '<div class="settle">' + (moves.length ? moves.join('<br>') : '目前不用找錢') + '</div>';
+    document.getElementById('m-split').innerHTML = rows;
+
+    var chips = [['all','全部']].concat(M_DAYS.map(function(d){ return [d,d]; }));
+    document.getElementById('m-days').innerHTML = chips.map(function(c){
+      return '<button type="button" data-d="'+c[0]+'" aria-pressed="'+(mFilter===c[0])+'">'+c[1]+'</button>';
+    }).join('');
+
+    var by = {};
+    shown.forEach(function(e){ by[e.k] = (by[e.k]||0) + rm(e); });
+    var keys = Object.keys(by).sort(function(a,b){ return by[b]-by[a]; });
+    document.getElementById('m-brk-wrap').hidden = !keys.length;
+    document.getElementById('m-brk').innerHTML = keys.map(function(k){
+      var pct = tot ? by[k]/tot*100 : 0;
+      return '<div class="b"><span>'+esc(k)+'</span><span class="bar"><i style="width:'+pct.toFixed(1)+'%;background:'+(M_CATC[k]||'var(--cyan)')+'"></i></span><span class="v">'+money(by[k])+' · '+Math.round(pct)+'%</span></div>';
+    }).join('');
+
+    document.getElementById('m-list').innerHTML = shown.length ? shown.map(function(e){
+      return '<li><span class="t">'+esc(e.t || e.k)+'</span>'+
+        '<span class="m">'+esc(e.d)+' · '+esc(e.k)+' · '+NAME[e.by]+'付 · '+M_SP[e.sp]+' · '+(M_PM[e.pm]||'')+'</span>'+
+        '<span class="a"><b>'+money(rm(e))+'</b><small>'+cur(e)+'</small></span>'+
+        '<button type="button" class="del" data-id="'+esc(e.id)+'">刪除</button></li>';
+    }).join('') : '<li class="mempty" style="border:0;background:none;display:block">'+(mFilter==='all'?'還沒有記帳，在上面記第一筆。':'這天還沒有記帳。')+'</li>';
+  }
+
+  document.getElementById('m-days').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    mFilter = b.dataset.d; renderMoney();
+  });
+  document.querySelectorAll('.seg').forEach(function(seg){
+    seg.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      form[seg.dataset.f] = b.dataset.v;
+      seg.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+  document.getElementById('m-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var a = parseFloat(document.getElementById('m-amt').value);
+    if (!(a > 0)) { msg('先填金額'); document.getElementById('m-amt').focus(); return; }
+    book.items.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+      a: a, c: form.c, by: form.by, sp: form.sp, pm: form.pm,
+      k: document.getElementById('m-cat').value,
+      d: document.getElementById('m-day').value,
+      t: document.getElementById('m-note').value.trim(),
+      ts: Date.now()
+    });
+    mSave(M_KEY, book);
+    document.getElementById('m-amt').value = '';
+    document.getElementById('m-note').value = '';
+    msg('記好了'); renderMoney();
+  });
+  document.getElementById('m-list').addEventListener('click', function(e){
+    var b = e.target.closest('.del'); if (!b) return;
+    if (!b.classList.contains('armed')) {
+      b.classList.add('armed'); b.textContent = '再按一次刪除';
+      setTimeout(function(){ if (b.isConnected) { b.classList.remove('armed'); b.textContent = '刪除'; } }, 3000);
+      return;
+    }
+    var id = b.dataset.id;
+    book.items = book.items.filter(function(x){ return x.id !== id; });
+    if (book.del.indexOf(id) < 0) book.del.push(id);
+    mSave(M_KEY, book); renderMoney(); msg('刪掉了');
+  });
+  ['tw','kr'].forEach(function(k){
+    document.getElementById('m-rate-'+k).addEventListener('change', function(){
+      var v = parseFloat(this.value);
+      if (v > 0) { rates[k] = v; mSave(R_KEY, rates); renderMoney(); msg('匯率更新了'); } else { this.value = rates[k]; }
+    });
+  });
+
+  function copyText(text, okMsg){
+    var ta = document.getElementById('m-code');
+    function fallback(){ ta.value = text; ta.focus(); ta.select(); msg('沒辦法自動複製，已選取，請手動複製'); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ msg(okMsg); }, fallback);
+      else fallback();
+    } catch(e){ fallback(); }
+  }
+  document.getElementById('m-export').addEventListener('click', function(){
+    if (!book.items.length && !book.del.length) { msg('還沒有記帳'); return; }
+    var json = JSON.stringify({v:1, items:book.items, del:book.del});
+    copyText('KLTRIP1:' + btoa(unescape(encodeURIComponent(json))), '代碼複製好了，傳給對方');
+  });
+  document.getElementById('m-merge').addEventListener('click', function(){
+    var raw = document.getElementById('m-code').value.trim();
+    var m = raw.match(/KLTRIP1:([A-Za-z0-9+\/=]+)/);
+    if (!m) { msg('找不到帳本代碼，整段貼上再試一次'); return; }
+    var other;
+    try { other = JSON.parse(decodeURIComponent(escape(atob(m[1])))); } catch(e){ msg('代碼不完整，請對方重新複製'); return; }
+    if (!other || !Array.isArray(other.items)) { msg('代碼不完整，請對方重新複製'); return; }
+    var del = book.del.slice();
+    (other.del || []).forEach(function(id){ if (del.indexOf(id) < 0) del.push(id); });
+    var seen = {}, merged = [], added = 0;
+    book.items.forEach(function(x){ seen[x.id] = 1; });
+    book.items.concat(other.items.filter(function(x){
+      var ok = x && x.id && !seen[x.id] && x.a > 0 && M_DAYS.indexOf(x.d) >= 0 && NAME[x.by] && M_SP[x.sp];
+      if (ok) added++;
+      return ok;
+    })).forEach(function(x){ if (del.indexOf(x.id) < 0) merged.push(x); });
+    book = {items: merged, del: del};
+    mSave(M_KEY, book);
+    document.getElementById('m-code').value = '';
+    renderMoney(); msg('合併好了，多了 ' + added + ' 筆');
+  });
+  document.getElementById('m-tsv').addEventListener('click', function(){
+    if (!book.items.length) { msg('還沒有記帳'); return; }
+    var rows = [['日期','分類','備註','金額','幣別','令吉','誰付','分攤','付款'].join('\t')];
+    book.items.forEach(function(e){
+      rows.push([e.d, e.k, e.t, e.a, e.c, rm(e).toFixed(2), NAME[e.by], M_SP[e.sp], M_PM[e.pm]||''].join('\t'));
+    });
+    copyText(rows.join('\n'), '表格複製好了，可以貼到試算表');
+  });
+  var clearBtn = document.getElementById('m-clear');
+  clearBtn.addEventListener('click', function(){
+    if (!book.items.length) { msg('本來就是空的'); return; }
+    if (!clearBtn.classList.contains('armed')) {
+      clearBtn.classList.add('armed'); clearBtn.textContent = '再按一次清空（無法復原）';
+      setTimeout(function(){ clearBtn.classList.remove('armed'); clearBtn.textContent = '清空所有記帳'; }, 3000);
+      return;
+    }
+    book.items.forEach(function(x){ if (book.del.indexOf(x.id) < 0) book.del.push(x.id); });
+    book.items = [];
+    mSave(M_KEY, book);
+    clearBtn.classList.remove('armed'); clearBtn.textContent = '清空所有記帳';
+    renderMoney(); msg('清空了');
+  });
+  renderMoney();
+
+  /* 倒數：1/19 10:15 台北時間（A 起飛） */
+  var target = new Date('2027-01-19T10:15:00+08:00').getTime();
+  var endTrip = new Date('2027-01-27T06:30:00+09:00').getTime();
+  function pad(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    var now = Date.now(), diff = target - now, note = document.getElementById('cd-note');
+    function zero(t){ document.getElementById('cd-d').textContent = '0'; document.getElementById('cd-h').textContent = '00'; document.getElementById('cd-m').textContent = '00'; note.textContent = t; }
+    if (now > endTrip) return zero('旅程已結束');
+    if (diff <= 0) return zero('旅程進行中');
+    document.getElementById('cd-d').textContent = Math.floor(diff/86400000);
+    document.getElementById('cd-h').textContent = pad(Math.floor(diff%86400000/3600000));
+    document.getElementById('cd-m').textContent = pad(Math.floor(diff%3600000/60000));
+    note.textContent = '距離 1/19 10:15 A 起飛';
+  }
+  tick(); setInterval(tick, 30000);
+
+  renderTabs(); renderDay(); renderTodo(); renderShop();
+})();
+</script>
+</body>
+</html>
