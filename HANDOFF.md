@@ -13,3 +13,6 @@
 4. `git commit` → `git push`，約 1 分鐘後網頁更新。
 
 記帳、清單都存在手機 localStorage（kl- 前綴），不依賴 claude.ai。
+
+## 韓文版
+`ko/index.html`（https://jwwonggg.github.io/KualaLumpur/ko/）是從公開版翻譯的獨立檔，不會自動跟著更新：中文版改了行程，這份也要手動改同一段。q:、座標、時間、kl- 儲存鍵要和中文版一致。中文頁的「한국어」連結由 deid.py 加上。
