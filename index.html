@@ -507,7 +507,7 @@ footer .plate{font-size:15px;color:var(--ink)}
         </div>
         <div class="local">
           <p><b>1/19（二）</b>晚上在 Mid Valley 會合，JW 先換錢，再一起吃肉骨茶、到 Bangsar 吃 mamak 宵夜。</p>
-          <p><b>1/22（五）</b>大寶森節吉隆坡放假，JW 請假一起玩一整天，09:30 在 Village Park 會合。</p>
+          <p><b>1/22（五）</b>大寶森節吉隆坡放假，JW 請假一起上雲頂，08:30 在 Village Park 會合。</p>
           <p><b>1/23（六）</b>一起坐 KKKL 巴士去馬六甲，09:40 在 TBS 會合坐 10:00 的車；回程 20:30 從 Melaka Sentral 出發，23:06 回到 TBS 解散。</p>
           <p>其他天還沒定，確定了再加進來。</p>
         </div>
@@ -730,7 +730,7 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
   var ALLP = ['xk','xh','jw'];
   var TR = {
     lrt:['LRT','tr-lrt'], mrt:['MRT','tr-mrt'], rail:['機場快線','tr-rail'], ktm:['KTM 火車','tr-ktm'],
-    grab:['Grab','tr-grab'], car:['開車','tr-car'], bus:['巴士','tr-car'], boat:['遊船','tr-boat'], walk:['步行','tr-walk'], plane:['飛機','tr-plane']
+    grab:['Grab','tr-grab'], car:['開車','tr-car'], bus:['巴士','tr-car'], boat:['遊船','tr-boat'], cable:['纜車','tr-boat'], walk:['步行','tr-walk'], plane:['飛機','tr-plane']
   };
   var M = 'https://www.google.com/maps/search/?api=1&query=';
   function map(q){ return M + encodeURIComponent(q); }
@@ -796,17 +796,19 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
       ]
     },
     {
-      d:'1/22', w:'五', k:'大寶森節 · JW 加入',
-      title:'大寶森節（吉隆坡放假，JW 一起）',
-      note:'吉隆坡和雪蘭莪今天放大寶森節假，JW 請假一起玩，09:30 直接在 Village Park 會合。黑風洞會有上百萬人，1/20 已經去過，今天不要靠近。早上吃椰漿飯、逛 Mid Valley，中午在 Brickfields 小印度吃蕉葉飯，午休後去天后宮看燈籠，晚上叫菜吃煮炒，最後回茨廠街吃金蓮記福建麵。',
+      d:'1/22', w:'五', k:'雲頂 · JW 加入',
+      title:'雲頂高原（大寶森節放假，JW 一起）',
+      note:'吉隆坡和雪蘭莪今天放大寶森節假，JW 請假一起玩，08:30 直接在 Village Park 會合。吃完椰漿飯就上雲頂，坐纜車、看清水岩廟，16:30 下山，傍晚去天后宮看燈籠，晚上叫菜吃煮炒，最後回茨廠街吃金蓮記福建麵。黑風洞周邊封路又有上百萬人，上下山都可能塞車，要早出門。山上約 20°C，帶一件外套。',
       items:[
-        {t:'09:30', who:'trio', tr:'grab', must:true, name:'Village Park 椰漿飯早餐', p:'Damansara Uptown，住處坐 Grab 約 15 分鐘。很多人推薦的 nasi lemak，炸雞一定要加。人多但翻桌快。', q:'Village Park Restaurant Damansara Uptown'},
-        {t:'11:00', who:'trio', tr:'grab', name:'Mid Valley Megamall / The Gardens', p:'Grab 約 15 分鐘。兩個商場連在一起，Village Grocer 超市可以先買手信。', q:'Mid Valley Megamall'},
-        {t:'12:45', who:'trio', tr:'grab', must:true, name:'Brickfields 小印度 蕉葉飯', p:'Mid Valley Grab 約 10 分鐘。蕉葉飯 banana leaf rice，用手吃，飯和咖哩可以一直加。今天是大寶森節，這一帶很有過節氣氛，花環攤、印度甜點店都開。', q:'banana leaf rice Brickfields'},
-        {t:'14:00', who:'two', tr:'grab', name:'回住處午休', p:'Grab 約 10 分鐘，明天要早起去馬六甲。', pt:'home'},
-        {t:'16:30', who:'trio', tr:'grab', must:true, name:'天后宮 Thean Hou Temple', p:'住處坐 Grab 約 10 分鐘，山坡上的三層中式廟宇，過年前會掛滿紅燈籠。待到天黑亮燈最好拍。', q:'Thean Hou Temple'},
-        {t:'19:00', who:'trio', tr:'grab', must:true, name:'叫菜（煮炒 tze char）', p:'天后宮 Grab 約 15 分鐘，在 Pudu 一帶。三個人叫四道菜配白飯剛好。', q:'tze char Pudu'},
-        {t:'20:45', who:'trio', tr:'grab', must:true, name:'茨廠街夜市＋金蓮記福建麵', p:'Grab 約 10 分鐘。晚上的茨廠街跟早上完全不一樣。金蓮記的黑色福建炒麵晚上才開，三個人分一盤當宵夜。', q:'Kim Lian Kee Jalan Petaling'},
+        {t:'08:30', who:'trio', tr:'grab', must:true, name:'Village Park 椰漿飯早餐', p:'Damansara Uptown，住處坐 Grab 約 15 分鐘。很多人推薦的 nasi lemak，炸雞一定要加。人多但翻桌快。', q:'Village Park Restaurant Damansara Uptown'},
+        {t:'09:30', who:'trio', tr:'car', must:true, name:'Village Park → 雲頂纜車站', p:'平常約 1 小時，今天放假抓鬆一點。坐到 Awana 纜車站，Genting Highlands Premium Outlets 就在旁邊。', q:'Awana SkyWay Genting Highlands', alt:'山上回程 Grab 可能難叫，建議先包車來回。'},
+        {t:'11:00', who:'trio', tr:'cable', must:true, name:'Awana SkyWay 纜車 → 清水岩廟', p:'普通車廂單程約 RM11，中途在 Chin Swee 站下車不用加錢。山腰的中式廟宇，有九層寶塔，常常有雲霧。', q:'Chin Swee Caves Temple', pend:'纜車偶爾會停駛保養，出發前到雲頂官網查。'},
+        {t:'12:30', who:'trio', tr:'cable', must:true, name:'山頂午餐、SkyAvenue', p:'再坐纜車到山頂。SkyAvenue 商場吃午餐、逛街，想看賭場也在這一帶。今天不排主題樂園，要玩得花一整天。', q:'SkyAvenue Genting Highlands'},
+        {t:'16:00', who:'trio', tr:'cable', name:'坐纜車下到 Awana 站', p:'放假日可能要排隊，別拖太晚。', q:'Awana SkyWay Genting Highlands'},
+        {t:'16:30', who:'trio', tr:'car', name:'下山回吉隆坡', p:'平常約 1 小時，塞車抓 2 小時，直接到天后宮。', alt:'塞太久就跳過天后宮，直接去吃晚餐。'},
+        {t:'18:30', who:'trio', tr:'car', must:true, name:'天后宮 Thean Hou Temple', p:'山坡上的三層中式廟宇，過年前會掛滿紅燈籠。日落約 19:20，天快黑亮燈時最好拍。', q:'Thean Hou Temple'},
+        {t:'19:30', who:'trio', tr:'grab', must:true, name:'叫菜（煮炒 tze char）', p:'天后宮 Grab 約 15 分鐘，在 Pudu 一帶。三個人叫四道菜配白飯剛好。', q:'tze char Pudu'},
+        {t:'20:45', who:'trio', tr:'grab', must:true, name:'茨廠街夜市＋金蓮記福建麵', p:'Grab 約 10 分鐘。晚上的茨廠街跟早上完全不一樣。金蓮記的黑色福建炒麵晚上才開，三個人分一盤當宵夜。', alt:'累了就跳過，明天還要去馬六甲。', q:'Kim Lian Kee Jalan Petaling'},
         {t:'22:15', who:'two', tr:'lrt', name:'回住處', p:'Pasar Seni 坐 LRT 往 Putra Heights 5 站到 Kerinchi。', pt:'home'}
       ]
     },
@@ -857,7 +859,7 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
         {t:'08:30', who:'xh', tr:'lrt', name:'Kerinchi → Bangsar 上班', p:'LRT 往 Gombak 方向 2 站，約 5 分鐘，出站走約 5 分鐘到辦公室。尖峰很擠，或 Grab 約 10 分鐘。'},
         {t:'09:00', who:'xh', tr:'walk', name:'到辦公室', p:'Bangsar 站附近。', q:'LRT Bangsar'},
         {t:'12:30', who:'xh', tr:'walk', name:'午餐', p:'大樓和 Bangsar 站附近很多餐廳，跟同事一起吃。'},
-        {t:'18:30', who:'xh', tr:'grab', must:true, name:'下班晚餐', p:'可以跟同事一起吃。', pend:'1/22 沒去成天后宮，可以今晚去看燈籠，再到 Brickfields 吃飯；兩個地方離辦公室都只要 Grab 5–10 分鐘。'},
+        {t:'18:30', who:'xh', tr:'grab', must:true, name:'下班晚餐', p:'可以跟同事一起吃。', pend:'可以到 Brickfields 小印度吃蕉葉飯；1/22 沒去成天后宮，也可以今晚先去看燈籠。兩個地方離辦公室都只要 Grab 5–10 分鐘。'},
         {t:'21:00', who:'xh', tr:'grab', name:'回住處整理行李', p:'明天上班前就退房。', pt:'home'}
       ]
     },
@@ -888,8 +890,10 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
     ['英規三腳轉接頭', '跟香港一樣是 BS1363'],
     ['寺廟、清真寺服裝', '黑風洞、佔美清真寺要遮膝蓋和肩膀，帶一件薄長褲或圍巾'],
     ['雨具、防曬、防蚊', '1 月午後常有雷陣雨'],
-    ['JW 1/22（五）請假', '大寶森節一起玩，1/23（六）一起去馬六甲'],
-    ['查大寶森節資訊', '1/22 吉隆坡放假，黑風洞 1/21–1/22 封路、人潮最多；1/20 去之前也看一下新聞']
+    ['JW 1/22（五）請假', '一起上雲頂，1/23（六）一起去馬六甲'],
+    ['查大寶森節資訊', '1/22 吉隆坡放假，黑風洞 1/21–1/22 封路、人潮最多；1/20 去之前也看一下新聞'],
+    ['訂 1/22 雲頂來回包車', '三個人，09:30 Village Park 上車，16:30 Awana 纜車站回程，送到天后宮'],
+    ['查雲頂纜車有沒有停駛', '1/22 前到 Resorts World Genting 官網看 Awana SkyWay 公告']
   ];
 
   var SHOP = [
@@ -910,7 +914,7 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
     ['GMBB 文創商場','1/21 下午','GMBB Kuala Lumpur'],
     ['烤雞翅 亞羅街','1/21 晚','chicken wings Jalan Alor'],
     ['Village Park 椰漿飯','1/22 早 JW','Village Park Restaurant Damansara Uptown'],
-    ['蕉葉飯 banana leaf rice','1/22 午','banana leaf rice Brickfields'],
+    ['雲頂纜車、清水岩廟','1/22 JW','Awana SkyWay Genting Highlands'],
     ['叫菜（煮炒 tze char）','1/22 晚','tze char Pudu'],
     ['金蓮記 福建麵','1/22 宵夜','Kim Lian Kee Jalan Petaling'],
     ['中華茶室 雞飯粒','1/23 午 馬六甲 JW','Chung Wah Chicken Rice Ball Melaka'],
@@ -918,8 +922,8 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
   ];
 
   var OPTIONS = [
-    {area:'近郊一日遊', fit:'換掉 1/22 或 1/23', items:[
-      ['雲頂高原 Genting Highlands','開車約 1 小時，涼快約 20°C，纜車、賭場、主題樂園、Outlet'],
+    {area:'近郊一日遊', fit:'換掉 1/23', items:[
+      
       ['布城 Putrajaya','粉紅清真寺、湖景'],['巴生肉骨茶','Klang 發源地，早上吃'],['瓜雪螢火蟲','1/22 滿月，螢火蟲比較暗']
     ]},
     {area:'舊城 · 茨廠街', fit:'1/21 · 1/22 晚', items:[
@@ -930,6 +934,7 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
       ['Petronas Twin Towers Skybridge','要先訂 週一休'],['KL Tower','觀景台'],['The Exchange TRX','新商場 頂樓公園'],['ICC Pudu','小販早餐'],['Aquaria KLCC','水族館 下雨用'],['Merdeka 118','觀景台開放狀況出發前查']
     ]},
     {area:'Bangsar · Mid Valley', fit:'1/19 · 1/24–1/26', items:[
+      ['Brickfields 蕉葉飯','banana leaf rice，用手吃，1/25 晚上可以去'],
       ["Devi's Corner",'印度餐 開很晚'],['APW Bangsar','老印刷廠改的咖啡、市集'],['Bangsar Village','超市 選物'],['The Gardens Mall','Mid Valley 旁']
     ]},
     {area:'實用', fit:'隨時', items:[
@@ -972,6 +977,9 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
     {q:'Bangsar Village', b:'Bangsar Village', la:3.1295964, lo:101.670846},
     {q:'Bangsar Sunday Night Market', b:'週日夜市', la:3.1306, lo:101.6716},
     {q:'Batu Caves', b:'黑風洞', la:3.2377959, lo:101.6813757},
+    {q:'Awana SkyWay Genting Highlands', b:'雲頂纜車站', la:3.404, lo:101.778},
+    {q:'Chin Swee Caves Temple', b:'清水岩廟', la:3.414, lo:101.786},
+    {q:'SkyAvenue Genting Highlands', b:'SkyAvenue', la:3.423, lo:101.793},
     {q:'KLIA Terminal 1', b:'機場 T1', la:2.7456, lo:101.7072},
     {q:'Dutch Square Melaka', b:'馬六甲 紅屋', la:2.1942, lo:102.2487},
     {q:"St. Paul's Hill Melaka", b:'聖保羅山', la:2.1922, lo:102.2499},
@@ -1085,7 +1093,7 @@ var MAPBASE = {"all":{"w":800,"h":420,"lo0":101.612,"la1":3.17,"sx":6400.0,"sy":
   /* 地圖 */
   var PTQ = {}; MPTS.forEach(function(p){ PTQ[p.q] = p; });
   var HOME = MPTS[0];
-  var RIDE = {lrt:1, mrt:1, rail:1, ktm:1, grab:1, car:1, boat:1, plane:1};
+  var RIDE = {lrt:1, mrt:1, rail:1, ktm:1, grab:1, car:1, boat:1, cable:1, plane:1};
   var mapView = 'all', mapOpen = false;
   try { var mv = localStorage.getItem('kl-map-view'); if (mv === 'core' || mv === 'all') mapView = mv; } catch(e){}
 
